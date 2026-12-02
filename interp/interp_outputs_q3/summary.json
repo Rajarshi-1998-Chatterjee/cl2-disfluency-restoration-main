@@ -1,0 +1,443 @@
+{
+  "model": "imradhe/cl2-disfluency-restoration-models/restorer",
+  "classes": 311,
+  "slots": 3,
+  "default_bias": 2.0,
+  "windows": 1500,
+  "bias_sweep": [
+    {
+      "bias": -1.0,
+      "gap P/R/F1": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "typed P/R/F1": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "bias": 0.0,
+      "gap P/R/F1": [
+        0.194,
+        0.014,
+        0.026
+      ],
+      "typed P/R/F1": [
+        0.129,
+        0.007,
+        0.013
+      ]
+    },
+    {
+      "bias": 1.0,
+      "gap P/R/F1": [
+        0.201,
+        0.101,
+        0.134
+      ],
+      "typed P/R/F1": [
+        0.09,
+        0.033,
+        0.048
+      ]
+    },
+    {
+      "bias": 2.0,
+      "gap P/R/F1": [
+        0.221,
+        0.338,
+        0.267
+      ],
+      "typed P/R/F1": [
+        0.088,
+        0.11,
+        0.098
+      ]
+    },
+    {
+      "bias": 3.0,
+      "gap P/R/F1": [
+        0.196,
+        0.663,
+        0.303
+      ],
+      "typed P/R/F1": [
+        0.077,
+        0.238,
+        0.116
+      ]
+    }
+  ],
+  "type_recall": [
+    {
+      "gold type": "FILLER_HESITATION",
+      "gaps": 860,
+      "inserted anything": 0.34651162790697676,
+      "right type": 0.24069767441860465,
+      "exact unit": 0.17790697674418604,
+      "gold uses pointer": 0.0,
+      "pred pointer": 0.05581395348837209,
+      "most common wrong type": "none"
+    },
+    {
+      "gold type": "FILLER_DM",
+      "gaps": 528,
+      "inserted anything": 0.4071969696969697,
+      "right type": 0.19507575757575757,
+      "exact unit": 0.08522727272727272,
+      "gold uses pointer": 0.0,
+      "pred pointer": 0.08901515151515152,
+      "most common wrong type": "none"
+    },
+    {
+      "gold type": "FILLER_BACKCHANNEL",
+      "gaps": 252,
+      "inserted anything": 0.31746031746031744,
+      "right type": 0.031746031746031744,
+      "exact unit": 0.011904761904761904,
+      "gold uses pointer": 0.0,
+      "pred pointer": 0.14285714285714285,
+      "most common wrong type": "none"
+    },
+    {
+      "gold type": "REPETITION",
+      "gaps": 601,
+      "inserted anything": 0.2778702163061564,
+      "right type": 0.15474209650582363,
+      "exact unit": 0.15474209650582363,
+      "gold uses pointer": 1.0,
+      "pred pointer": 0.15474209650582363,
+      "most common wrong type": "none"
+    },
+    {
+      "gold type": "REPAIR",
+      "gaps": 4,
+      "inserted anything": 0.5,
+      "right type": 0.0,
+      "exact unit": 0.0,
+      "gold uses pointer": 1.0,
+      "pred pointer": 0.25,
+      "most common wrong type": "none"
+    },
+    {
+      "gold type": "none (no insertion)",
+      "gaps": 25698,
+      "inserted anything": 0.10475523387034011,
+      "right type": NaN,
+      "exact unit": NaN,
+      "gold uses pointer": NaN,
+      "pred pointer": NaN,
+      "most common wrong type": NaN
+    }
+  ],
+  "gap_detection_baselines": [
+    {
+      "model": "restorer",
+      "overall AUC": 0.7921935651026946,
+      "FILLER_HESITATION": 0.7842437548790008,
+      "FILLER_DM": 0.8346537220222074,
+      "FILLER_BACKCHANNEL": 0.8043278571135097,
+      "REPETITION": 0.7612729851727628,
+      "REPAIR": NaN,
+      "FALSE_START": NaN
+    },
+    {
+      "model": "right word only",
+      "overall AUC": 0.6996789281003526,
+      "FILLER_HESITATION": 0.6489355794478745,
+      "FILLER_DM": 0.7360549419180444,
+      "FILLER_BACKCHANNEL": 0.7892600353342373,
+      "REPETITION": 0.7001315021535325,
+      "REPAIR": NaN,
+      "FALSE_START": NaN
+    },
+    {
+      "model": "left + right word",
+      "overall AUC": 0.7127790115480901,
+      "FILLER_HESITATION": 0.6676114186360088,
+      "FILLER_DM": 0.7488854031947988,
+      "FILLER_BACKCHANNEL": 0.7998902408245437,
+      "REPETITION": 0.7068306010928962,
+      "REPAIR": NaN,
+      "FALSE_START": NaN
+    }
+  ],
+  "gap_detection_context": [
+    {
+      "context kept": "\u00b10 words",
+      "FILLER_HESITATION": 0.708822463768116,
+      "FILLER_DM": 0.674702380952381,
+      "FILLER_BACKCHANNEL": 0.6854947916666667,
+      "REPETITION": 0.6129861111111111,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.6708
+    },
+    {
+      "context kept": "\u00b11 words",
+      "FILLER_HESITATION": 0.7323731884057971,
+      "FILLER_DM": 0.7539047619047619,
+      "FILLER_BACKCHANNEL": 0.7306770833333334,
+      "REPETITION": 0.6935185185185185,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.72716875
+    },
+    {
+      "context kept": "\u00b12 words",
+      "FILLER_HESITATION": 0.7830072463768116,
+      "FILLER_DM": 0.7978571428571428,
+      "FILLER_BACKCHANNEL": 0.7649479166666666,
+      "REPETITION": 0.712037037037037,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.765325
+    },
+    {
+      "context kept": "\u00b13 words",
+      "FILLER_HESITATION": 0.7943659420289855,
+      "FILLER_DM": 0.8118571428571428,
+      "FILLER_BACKCHANNEL": 0.7913020833333333,
+      "REPETITION": 0.7252083333333333,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.77961875
+    },
+    {
+      "context kept": "\u00b15 words",
+      "FILLER_HESITATION": 0.8108967391304348,
+      "FILLER_DM": 0.8207619047619048,
+      "FILLER_BACKCHANNEL": 0.81328125,
+      "REPETITION": 0.7364351851851851,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.793353125
+    },
+    {
+      "context kept": "\u00b110 words",
+      "FILLER_HESITATION": 0.8160869565217391,
+      "FILLER_DM": 0.8331428571428572,
+      "FILLER_BACKCHANNEL": 0.81140625,
+      "REPETITION": 0.741087962962963,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.79955
+    },
+    {
+      "context kept": "full",
+      "FILLER_HESITATION": 0.8205072463768116,
+      "FILLER_DM": 0.8352619047619048,
+      "FILLER_BACKCHANNEL": 0.8015625,
+      "REPETITION": 0.7463425925925926,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.801975
+    },
+    {
+      "context kept": "left only",
+      "FILLER_HESITATION": 0.7509963768115943,
+      "FILLER_DM": 0.766154761904762,
+      "FILLER_BACKCHANNEL": 0.7566666666666667,
+      "REPETITION": 0.6984490740740741,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.740934375
+    },
+    {
+      "context kept": "right only",
+      "FILLER_HESITATION": 0.7220742753623188,
+      "FILLER_DM": 0.7337619047619047,
+      "FILLER_BACKCHANNEL": 0.6960416666666667,
+      "REPETITION": 0.6810069444444444,
+      "REPAIR": NaN,
+      "FALSE_START": NaN,
+      "all insertions": 0.711425
+    }
+  ],
+  "top_heads": [
+    {
+      "group": "FILLER_HESITATION",
+      "top heads (even windows)": "L6H11, L7H4, L7H0, L6H3, L8H11, L7H9",
+      "largest drop": 0.13024133960405984,
+      "overlap with tagger Q1 heads": 0
+    },
+    {
+      "group": "FILLER_DM",
+      "top heads (even windows)": "L6H11, L7H4, L6H3, L8H1, L6H9, L3H5",
+      "largest drop": 0.20258551518122356,
+      "overlap with tagger Q1 heads": 1
+    },
+    {
+      "group": "FILLER_BACKCHANNEL",
+      "top heads (even windows)": "L7H0, L6H11, L5H10, L7H4, L6H9, L7H11",
+      "largest drop": 0.20807915528615314,
+      "overlap with tagger Q1 heads": 1
+    },
+    {
+      "group": "REPETITION",
+      "top heads (even windows)": "L9H6, L8H1, L8H11, L9H11, L7H4, L7H0",
+      "largest drop": 0.08853274027506511,
+      "overlap with tagger Q1 heads": 0
+    },
+    {
+      "group": "REPAIR/FALSE_START",
+      "top heads (even windows)": "L8H8, L11H8, L8H1, L7H4, L6H8, L9H11",
+      "largest drop": 0.17082172632217407,
+      "overlap with tagger Q1 heads": 0
+    },
+    {
+      "group": "none (no insertion)",
+      "top heads (even windows)": "L4H3, L4H6, L4H11, L7H2, L5H3, L0H10",
+      "largest drop": 0.0036617686929336438,
+      "overlap with tagger Q1 heads": 2
+    }
+  ],
+  "ablation_heldout": [
+    {
+      "group": "FILLER_HESITATION",
+      "k": 5,
+      "test gaps": 66,
+      "recall, no ablation": 0.12121212121212122,
+      "drop, top-k": "+0.06 [+0.01, +0.13]",
+      "drop, random-k": "+0.00 [+0.00, +0.01]"
+    },
+    {
+      "group": "FILLER_HESITATION",
+      "k": 10,
+      "test gaps": 66,
+      "recall, no ablation": 0.12121212121212122,
+      "drop, top-k": "+0.09 [+0.03, +0.17]",
+      "drop, random-k": "+0.02 [+0.00, +0.04]"
+    },
+    {
+      "group": "FILLER_HESITATION",
+      "k": 20,
+      "test gaps": 66,
+      "recall, no ablation": 0.12121212121212122,
+      "drop, top-k": "+0.11 [+0.04, +0.18]",
+      "drop, random-k": "+0.01 [-0.03, +0.05]"
+    },
+    {
+      "group": "FILLER_DM",
+      "k": 5,
+      "test gaps": 79,
+      "recall, no ablation": 0.06329113924050633,
+      "drop, top-k": "+0.00 [-0.04, +0.04]",
+      "drop, random-k": "+0.01 [-0.01, +0.03]"
+    },
+    {
+      "group": "FILLER_DM",
+      "k": 10,
+      "test gaps": 79,
+      "recall, no ablation": 0.06329113924050633,
+      "drop, top-k": "+0.03 [-0.01, +0.08]",
+      "drop, random-k": "-0.00 [-0.03, +0.03]"
+    },
+    {
+      "group": "FILLER_DM",
+      "k": 20,
+      "test gaps": 79,
+      "recall, no ablation": 0.06329113924050633,
+      "drop, top-k": "+0.05 [+0.01, +0.10]",
+      "drop, random-k": "-0.01 [-0.05, +0.03]"
+    },
+    {
+      "group": "FILLER_BACKCHANNEL",
+      "k": 5,
+      "test gaps": 88,
+      "recall, no ablation": 0.011363636363636364,
+      "drop, top-k": "+0.00 [+0.00, +0.00]",
+      "drop, random-k": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "group": "FILLER_BACKCHANNEL",
+      "k": 10,
+      "test gaps": 88,
+      "recall, no ablation": 0.011363636363636364,
+      "drop, top-k": "+0.01 [+0.00, +0.03]",
+      "drop, random-k": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "group": "FILLER_BACKCHANNEL",
+      "k": 20,
+      "test gaps": 88,
+      "recall, no ablation": 0.011363636363636364,
+      "drop, top-k": "+0.01 [+0.00, +0.03]",
+      "drop, random-k": "+0.00 [-0.01, +0.01]"
+    },
+    {
+      "group": "REPETITION",
+      "k": 5,
+      "test gaps": 83,
+      "recall, no ablation": 0.18072289156626506,
+      "drop, top-k": "+0.05 [+0.01, +0.10]",
+      "drop, random-k": "-0.01 [-0.02, +0.00]"
+    },
+    {
+      "group": "REPETITION",
+      "k": 10,
+      "test gaps": 83,
+      "recall, no ablation": 0.18072289156626506,
+      "drop, top-k": "+0.11 [+0.05, +0.19]",
+      "drop, random-k": "+0.00 [-0.01, +0.02]"
+    },
+    {
+      "group": "REPETITION",
+      "k": 20,
+      "test gaps": 83,
+      "recall, no ablation": 0.18072289156626506,
+      "drop, top-k": "+0.13 [+0.07, +0.21]",
+      "drop, random-k": "+0.01 [-0.02, +0.04]"
+    },
+    {
+      "group": "none (no insertion)",
+      "k": 5,
+      "test gaps": 64,
+      "recall, no ablation": 0.90625,
+      "drop, top-k": "+0.02 [+0.00, +0.05]",
+      "drop, random-k": "+0.00 [+0.00, +0.01]"
+    },
+    {
+      "group": "none (no insertion)",
+      "k": 10,
+      "test gaps": 64,
+      "recall, no ablation": 0.90625,
+      "drop, top-k": "+0.03 [+0.00, +0.08]",
+      "drop, random-k": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "group": "none (no insertion)",
+      "k": 20,
+      "test gaps": 64,
+      "recall, no ablation": 0.90625,
+      "drop, top-k": "+0.05 [+0.00, +0.10]",
+      "drop, random-k": "+0.01 [-0.01, +0.04]"
+    }
+  ],
+  "pointer_generalisation": [
+    {
+      "word to the right": "original",
+      "gaps": 601,
+      "predicts REPETITION|=COPY0": 0.15474209650582363,
+      "inserts anything": 0.2778702163061564,
+      "P(COPY0) mean": 0.06462086737155914
+    },
+    {
+      "word to the right": "common word",
+      "gaps": 601,
+      "predicts REPETITION|=COPY0": 0.24459234608985025,
+      "inserts anything": 0.40765391014975044,
+      "P(COPY0) mean": 0.08020386099815369
+    },
+    {
+      "word to the right": "nonce",
+      "gaps": 601,
+      "predicts REPETITION|=COPY0": 0.0,
+      "inserts anything": 0.415973377703827,
+      "P(COPY0) mean": 0.011418482288718224
+    }
+  ]
+}

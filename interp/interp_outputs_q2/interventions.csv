@@ -1,0 +1,9 @@
+class,intervention,runs,P(class) before,after,change [95% CI],still tagged,tagged before
+REPETITION,insert filler 'uh' between copies,140,0.8493044,0.8455939,"-0.00 [-0.02, +0.01]",0.85,0.85
+REPETITION,insert content word 'dog' between copies,140,0.8493044,0.044207674,"-0.81 [-0.86, -0.75]",0.06428571428571428,0.85
+REPAIR,control: delete last word,52,0.38339204,0.3114991,"-0.07 [-0.13, -0.02]",0.2692307692307692,0.36538461538461536
+REPAIR,delete cue words,46,0.37578997,0.007941769,"-0.37 [-0.47, -0.27]",0.0,0.3695652173913043
+FALSE_START,delete partial word,44,0.6627402,0.0009977199,"-0.66 [-0.74, -0.57]",0.0,0.8409090909090909
+FALSE_START,complete the partial word,44,0.6627402,0.001361066,"-0.66 [-0.75, -0.57]",0.0,0.8409090909090909
+FALSE_START,restart word -> 'dog',42,0.68172884,0.055319395,"-0.63 [-0.71, -0.53]",0.07142857142857142,0.8571428571428571
+FALSE_START,control: last word -> 'dog',53,0.5775749,0.48338398,"-0.09 [-0.16, -0.04]",0.5849056603773585,0.7358490566037735

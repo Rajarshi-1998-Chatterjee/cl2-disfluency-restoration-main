@@ -1,0 +1,23 @@
+{
+  "audio": "data/nptel/wav16k/english_001.wav",
+  "seconds": 1937.0,
+  "chunks": 176,
+  "asr_words": 4209,
+  "windows": 354,
+  "predicted_units": 434,
+  "predicted_by_type": {
+    "REPETITION": 98,
+    "NOISE": 155,
+    "FILLER_HESITATION": 42,
+    "PARTIAL_WORD": 75,
+    "FILLER_DM": 53,
+    "REPAIR": 4,
+    "FILLER_BACKCHANNEL": 7
+  },
+  "inserted_tokens": 279,
+  "skipped_types": [],
+  "none_bias": 0.0,
+  "ckpt": "ckpt/seq_colab",
+  "whisper": "mlx-community/whisper-large-v3-turbo",
+  "elapsed_s": 6.8
+}

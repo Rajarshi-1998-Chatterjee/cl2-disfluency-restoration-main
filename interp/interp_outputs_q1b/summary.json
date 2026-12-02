@@ -1,0 +1,343 @@
+{
+  "model": "imradhe/cl2-disfluency-restoration-models/tagger",
+  "q1_heads": [
+    [
+      3,
+      0
+    ],
+    [
+      7,
+      1
+    ],
+    [
+      7,
+      8
+    ],
+    [
+      5,
+      5
+    ],
+    [
+      5,
+      0
+    ],
+    [
+      9,
+      10
+    ],
+    [
+      4,
+      3
+    ],
+    [
+      9,
+      8
+    ],
+    [
+      6,
+      0
+    ],
+    [
+      6,
+      6
+    ],
+    [
+      8,
+      9
+    ],
+    [
+      11,
+      8
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      7,
+      2
+    ],
+    [
+      7,
+      10
+    ]
+  ],
+  "partial_copies": [
+    {
+      "condition": "copy3",
+      "P(disfl) R1": 0.9881207346916199,
+      "P(disfl) R2": 0.9899519681930542,
+      "P(disfl) R3": 0.9921740293502808,
+      "tagged (any R word)": 1.0,
+      "most common tag at R": "REPETITION 900"
+    },
+    {
+      "condition": "sub3",
+      "P(disfl) R1": 0.02161043882369995,
+      "P(disfl) R2": 0.012669980525970459,
+      "P(disfl) R3": 0.038994550704956055,
+      "tagged (any R word)": 0.0,
+      "most common tag at R": "O 900"
+    },
+    {
+      "condition": "sub2",
+      "P(disfl) R1": 0.0185164213180542,
+      "P(disfl) R2": 0.007736027240753174,
+      "P(disfl) R3": 0.043736398220062256,
+      "tagged (any R word)": 0.0033333333333333335,
+      "most common tag at R": "O 897, REPETITION 3"
+    },
+    {
+      "condition": "sub1",
+      "P(disfl) R1": 0.011565148830413818,
+      "P(disfl) R2": 0.02090740203857422,
+      "P(disfl) R3": 0.05815917253494263,
+      "tagged (any R word)": 0.0033333333333333335,
+      "most common tag at R": "O 899, REPAIR 1"
+    },
+    {
+      "condition": "first_only",
+      "P(disfl) R1": 0.015946149826049805,
+      "P(disfl) R2": 0.0006734132766723633,
+      "P(disfl) R3": 0.03788626194000244,
+      "tagged (any R word)": 0.0,
+      "most common tag at R": "O 900"
+    },
+    {
+      "condition": "none",
+      "P(disfl) R1": 0.0121229887008667,
+      "P(disfl) R2": 0.003407299518585205,
+      "P(disfl) R3": 0.03953450918197632,
+      "tagged (any R word)": 0.0033333333333333335,
+      "most common tag at R": "O 899, FILLER_DM 1"
+    },
+    {
+      "condition": "copy3+edit",
+      "P(disfl) R1": 0.9188110828399658,
+      "P(disfl) R2": 0.9104595184326172,
+      "P(disfl) R3": 0.922705888748169,
+      "tagged (any R word)": 0.91,
+      "most common tag at R": "REPETITION 774, O 90"
+    },
+    {
+      "condition": "none+edit",
+      "P(disfl) R1": 0.007223010063171387,
+      "P(disfl) R2": 0.0014255642890930176,
+      "P(disfl) R3": 0.11346191167831421,
+      "tagged (any R word)": 0.0,
+      "most common tag at R": "O 900"
+    },
+    {
+      "condition": "fluent",
+      "P(disfl) R1": 0.014340400695800781,
+      "P(disfl) R2": 0.002233266830444336,
+      "P(disfl) R3": 0.007868170738220215,
+      "tagged (any R word)": 0.0,
+      "most common tag at R": "O 900"
+    }
+  ],
+  "natural_recovery": [
+    {
+      "gold class": "REPAIR",
+      "recall": 0.40625,
+      "mean P": 0.3981361985206604,
+      "errors": [
+        [
+          "O",
+          66
+        ],
+        [
+          "REPETITION",
+          8
+        ],
+        [
+          "FALSE_START",
+          2
+        ]
+      ],
+      "n": 128
+    },
+    {
+      "gold class": "FALSE_START",
+      "recall": 0.6363636363636364,
+      "mean P": 0.5725379586219788,
+      "errors": [
+        [
+          "O",
+          52
+        ]
+      ],
+      "n": 143
+    },
+    {
+      "gold class": "REPETITION",
+      "recall": 0.8666666666666667,
+      "mean P": 0.8782360553741455,
+      "errors": [
+        [
+          "O",
+          9
+        ],
+        [
+          "REPAIR",
+          1
+        ]
+      ],
+      "n": 75
+    }
+  ],
+  "natural_right_context": [
+    {
+      "words after the run": "+0",
+      "REPAIR": 0.02010568231344223,
+      "FALSE_START": 0.0011886960128322244,
+      "REPETITION": 0.16537460684776306
+    },
+    {
+      "words after the run": "+1",
+      "REPAIR": 0.03437449410557747,
+      "FALSE_START": 0.06938000023365021,
+      "REPETITION": 0.5783255100250244
+    },
+    {
+      "words after the run": "+2",
+      "REPAIR": 0.15510153770446777,
+      "FALSE_START": 0.405916690826416,
+      "REPETITION": 0.8559709191322327
+    },
+    {
+      "words after the run": "+3",
+      "REPAIR": 0.33343201875686646,
+      "FALSE_START": 0.4610676169395447,
+      "REPETITION": 0.8971587419509888
+    },
+    {
+      "words after the run": "+5",
+      "REPAIR": 0.4034925401210785,
+      "FALSE_START": 0.5414738059043884,
+      "REPETITION": 0.897376298904419
+    },
+    {
+      "words after the run": "all",
+      "REPAIR": 0.4227997958660126,
+      "FALSE_START": 0.5528866648674011,
+      "REPETITION": 0.8955631852149963
+    }
+  ],
+  "natural_ablation": [
+    {
+      "setting": "no ablation",
+      "REPAIR": 0.40625,
+      "FALSE_START": 0.6363636363636364,
+      "REPETITION": 0.8666666666666667,
+      "false alarm": 0.020674646354733407
+    },
+    {
+      "setting": "Q1 top-5",
+      "REPAIR": 0.0703125,
+      "FALSE_START": 0.38461538461538464,
+      "REPETITION": 0.7066666666666667,
+      "false alarm": 0.01088139281828074
+    },
+    {
+      "setting": "random 5",
+      "REPAIR": 0.40625,
+      "FALSE_START": 0.5944055944055944,
+      "REPETITION": 0.8666666666666668,
+      "false alarm": 0.019368879216539715
+    },
+    {
+      "setting": "Q1 top-10",
+      "REPAIR": 0.0,
+      "FALSE_START": 0.16083916083916083,
+      "REPETITION": 0.4266666666666667,
+      "false alarm": 0.008705114254624592
+    },
+    {
+      "setting": "random 10",
+      "REPAIR": 0.3953125,
+      "FALSE_START": 0.5902097902097903,
+      "REPETITION": 0.8640000000000001,
+      "false alarm": 0.019368879216539715
+    },
+    {
+      "setting": "Q1 top-15",
+      "REPAIR": 0.0,
+      "FALSE_START": 0.006993006993006993,
+      "REPETITION": 0.37333333333333335,
+      "false alarm": 0.008705114254624592
+    },
+    {
+      "setting": "random 15",
+      "REPAIR": 0.371875,
+      "FALSE_START": 0.5608391608391609,
+      "REPETITION": 0.8613333333333333,
+      "false alarm": 0.018280739934711642
+    }
+  ],
+  "template_ablation": [
+    {
+      "setting": "no ablation",
+      "copy3": 1.0,
+      "sub3": 0.0,
+      "sub2": 0.0033333333333333335,
+      "sub1": 0.0033333333333333335,
+      "first_only": 0.0,
+      "copy3+edit": 0.91
+    },
+    {
+      "setting": "Q1 top-5",
+      "copy3": 0.0,
+      "sub3": 0.0,
+      "sub2": 0.0,
+      "sub1": 0.0,
+      "first_only": 0.0,
+      "copy3+edit": 0.43666666666666665
+    },
+    {
+      "setting": "random 5",
+      "copy3": 0.9733333333333333,
+      "sub3": 0.0,
+      "sub2": 0.0013333333333333335,
+      "sub1": 0.0013333333333333335,
+      "first_only": 0.0,
+      "copy3+edit": 0.9133333333333333
+    },
+    {
+      "setting": "Q1 top-10",
+      "copy3": 0.0,
+      "sub3": 0.0,
+      "sub2": 0.0,
+      "sub1": 0.0,
+      "first_only": 0.0,
+      "copy3+edit": 0.0
+    },
+    {
+      "setting": "random 10",
+      "copy3": 0.8013333333333333,
+      "sub3": 0.0,
+      "sub2": 0.002666666666666667,
+      "sub1": 0.0006666666666666668,
+      "first_only": 0.0,
+      "copy3+edit": 0.9066666666666666
+    },
+    {
+      "setting": "Q1 top-15",
+      "copy3": 0.0,
+      "sub3": 0.0,
+      "sub2": 0.0,
+      "sub1": 0.0,
+      "first_only": 0.0,
+      "copy3+edit": 0.0
+    },
+    {
+      "setting": "random 15",
+      "copy3": 0.8380000000000001,
+      "sub3": 0.0,
+      "sub2": 0.0013333333333333335,
+      "sub1": 0.0006666666666666668,
+      "first_only": 0.0,
+      "copy3+edit": 0.8686666666666666
+    }
+  ]
+}

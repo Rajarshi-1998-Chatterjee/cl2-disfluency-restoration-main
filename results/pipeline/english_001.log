@@ -1,0 +1,60 @@
+[21:49:35] audio 1937.0s
+[21:49:35] VAD: 176 chunks, 1812s of speech
+[21:49:35] ASR: 4209 words
+[21:49:35] phones: 15789 recognized
+W1118 21:49:36.901000 69718 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 19773.20it/s]
+[transformers] [1mBertModel LOAD REPORT[0m from: bert-base-uncased
+Key                                        | Status     |  | 
+-------------------------------------------+------------+--+-
+cls.predictions.transform.LayerNorm.bias   | UNEXPECTED |  | 
+cls.predictions.bias                       | UNEXPECTED |  | 
+cls.predictions.transform.dense.weight     | UNEXPECTED |  | 
+cls.predictions.transform.dense.bias       | UNEXPECTED |  | 
+cls.seq_relationship.weight                | UNEXPECTED |  | 
+cls.seq_relationship.bias                  | UNEXPECTED |  | 
+cls.predictions.transform.LayerNorm.weight | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+[transformers] The new embeddings will be initialized from a multivariate normal distribution that has old embeddings' mean and covariance. As described in this article: https://nlp.stanford.edu/~johnhew/vocab-expansion.html. To disable this, use `mean_resizing=False`
+[21:49:42] 354 windows; 434 units predicted, 279 inserted
+{
+  "audio": "data/nptel/wav16k/english_001.wav",
+  "seconds": 1937.0,
+  "chunks": 176,
+  "asr_words": 4209,
+  "windows": 354,
+  "predicted_units": 434,
+  "predicted_by_type": {
+    "REPETITION": 98,
+    "NOISE": 155,
+    "FILLER_HESITATION": 42,
+    "PARTIAL_WORD": 75,
+    "FILLER_DM": 53,
+    "REPAIR": 4,
+    "FILLER_BACKCHANNEL": 7
+  },
+  "inserted_tokens": 279,
+  "skipped_types": [],
+  "none_bias": 0.0,
+  "ckpt": "ckpt/seq_colab",
+  "whisper": "mlx-community/whisper-large-v3-turbo",
+  "elapsed_s": 6.8
+}
+
+--- restored tokens in context ---
+  a new topic that is on [REPETITION:stereo] stereo geometry so let us consider
+  setup we have two cameras and [REPETITION:in] in this these two cameras they
+  capital x in the first camera [REPETITION:whose] whose camera center is given as
+  camera given by the camera center [FILLER_HESITATION:uh] c prime [FILLER_HESITATION:uh] forms an image
+  the camera center [FILLER_HESITATION:uh] c prime [FILLER_HESITATION:uh] forms an image of that same
+  point at x prime in its [PARTIAL_WORD:own] own image plane so you have
+  point there are two image points [FILLER_DM:so] if they are viewable from the
+  line between c and c prime [FILLER_HESITATION:uh] which is called you know for
+
+--- WER sanity check (4380 verbatim / 4030 fluent gold words) ---
+ASR vs verbatim gold:       0.096
+restored vs verbatim gold:  0.137
+ASR vs fluent gold:         0.091
+restored vs fluent gold:    0.154

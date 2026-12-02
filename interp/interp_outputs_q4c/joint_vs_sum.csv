@@ -1,0 +1,9 @@
+group,REPETITION: copy broken,REPAIR: cue replaced,FALSE_START: partial word replaced,FALSE_START: restart word replaced
+L11H2,sum of singles 0.022 | joint 0.022,sum of singles 0.035 | joint 0.035,sum of singles 0.069 | joint 0.069,sum of singles 0.086 | joint 0.086
+L11H2 + L11H4,sum of singles 0.023 | joint 0.024,sum of singles 0.034 | joint 0.035,sum of singles 0.096 | joint 0.118,sum of singles 0.132 | joint 0.149
+"L11H2, H3, H4",sum of singles 0.044 | joint 0.045,sum of singles 0.050 | joint 0.053,sum of singles 0.130 | joint 0.169,sum of singles 0.180 | joint 0.213
+"L11H2, H3, H4, H8",sum of singles 0.081 | joint 0.078,sum of singles 0.101 | joint 0.107,sum of singles 0.150 | joint 0.203,sum of singles 0.209 | joint 0.256
+all of layer 10,sum of singles 0.034 | joint 0.033,sum of singles 0.041 | joint 0.042,sum of singles 0.035 | joint 0.038,sum of singles 0.042 | joint 0.045
+all of layer 11,sum of singles 0.097 | joint 0.094,sum of singles 0.120 | joint 0.126,sum of singles 0.170 | joint 0.233,sum of singles 0.231 | joint 0.288
+all 24 heads of layers 10-11,sum of singles 0.130 | joint 0.125,sum of singles 0.161 | joint 0.165,sum of singles 0.204 | joint 0.285,sum of singles 0.273 | joint 0.333
+the 10 most-changed heads of layers 10-11,sum of singles 0.080 | joint 0.077,sum of singles 0.110 | joint 0.116,sum of singles 0.130 | joint 0.173,sum of singles 0.175 | joint 0.211

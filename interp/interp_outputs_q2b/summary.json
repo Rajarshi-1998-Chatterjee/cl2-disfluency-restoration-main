@@ -1,0 +1,1078 @@
+{
+  "model": "imradhe/cl2-disfluency-restoration-models/tagger",
+  "pairs": {
+    "REPETITION: copy broken": 106,
+    "REPAIR: cue replaced": 17,
+    "FALSE_START: partial word replaced": 34,
+    "FALSE_START: restart word replaced": 33
+  },
+  "top_heads": [
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 3,
+      "head": 0,
+      "at": "cue",
+      "noising effect": 0.037678025452359626,
+      "95% CI": "[0.03, 0.05]",
+      "denoising effect": 0.03660490159407727,
+      "attn run->cue": 0.4027318289187157,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 8,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.03678101343583713,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.01706073653138636,
+      "attn run->cue": 0.023403175973348796,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 11,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.03645907218585303,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": -0.0042649286983035785,
+      "attn run->cue": 0.012117065461012008,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 5,
+      "head": 0,
+      "at": "run",
+      "noising effect": 0.03523964445963831,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.0296650372225278,
+      "attn run->cue": 0.6061912621569134,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 9,
+      "head": 10,
+      "at": "run",
+      "noising effect": 0.029031070091336104,
+      "95% CI": "[0.03, 0.03]",
+      "denoising effect": 0.024865405162276748,
+      "attn run->cue": 0.005432724267590839,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 2,
+      "head": 6,
+      "at": "run",
+      "noising effect": 0.02857382661456884,
+      "95% CI": "[0.02, 0.04]",
+      "denoising effect": 0.008333249883915773,
+      "attn run->cue": 0.5840132395332714,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 2,
+      "head": 9,
+      "at": "run",
+      "noising effect": 0.025985674934002348,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.013140966888350232,
+      "attn run->cue": 0.7207543615359583,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 2,
+      "head": 0,
+      "at": "run",
+      "noising effect": 0.02532575083183558,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.011848545541407489,
+      "attn run->cue": 0.7207542854818432,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 8,
+      "head": 9,
+      "at": "run",
+      "noising effect": 0.025273903593004028,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.027187897664609557,
+      "attn run->cue": 0.015452792950662046,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPETITION: copy broken",
+      "layer": 5,
+      "head": 9,
+      "at": "run",
+      "noising effect": 0.02407591729264989,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.0249912482753024,
+      "attn run->cue": 0.20092691966975693,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 7,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.19328564202095555,
+      "95% CI": "[0.16, 0.23]",
+      "denoising effect": 0.24176752655403355,
+      "attn run->cue": 0.9512817158418543,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 8,
+      "head": 0,
+      "at": "run",
+      "noising effect": 0.09262084240616586,
+      "95% CI": "[0.08, 0.11]",
+      "denoising effect": 0.11375070357667748,
+      "attn run->cue": 0.582174787626547,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 9,
+      "head": 10,
+      "at": "run",
+      "noising effect": 0.07875510432969068,
+      "95% CI": "[0.07, 0.09]",
+      "denoising effect": 0.08969486198357308,
+      "attn run->cue": 0.1785318435423131,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 8,
+      "head": 9,
+      "at": "run",
+      "noising effect": 0.06751565001819972,
+      "95% CI": "[0.06, 0.08]",
+      "denoising effect": 0.09275356260325118,
+      "attn run->cue": 0.2964193410075763,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 7,
+      "head": 2,
+      "at": "run",
+      "noising effect": 0.05509717343291189,
+      "95% CI": "[0.04, 0.07]",
+      "denoising effect": 0.04839054460410493,
+      "attn run->cue": 0.4820154318038155,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 5,
+      "head": 5,
+      "at": "run",
+      "noising effect": 0.05452296686112741,
+      "95% CI": "[0.04, 0.07]",
+      "denoising effect": 0.03994219009315035,
+      "attn run->cue": 0.014440102590015158,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 11,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.050783617757068106,
+      "95% CI": "[0.04, 0.06]",
+      "denoising effect": 0.05091718093305171,
+      "attn run->cue": 0.002163056781736326,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 7,
+      "head": 10,
+      "at": "run",
+      "noising effect": 0.041041488553916254,
+      "95% CI": "[0.03, 0.05]",
+      "denoising effect": 0.029263861186823455,
+      "attn run->cue": 0.3633441925048828,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 7,
+      "head": 1,
+      "at": "run",
+      "noising effect": 0.036932872710027084,
+      "95% CI": "[0.03, 0.05]",
+      "denoising effect": 0.03477975933136377,
+      "attn run->cue": 0.3124459624728736,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "REPAIR: cue replaced",
+      "layer": 6,
+      "head": 6,
+      "at": "run",
+      "noising effect": 0.035300431745203746,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.03216587168769761,
+      "attn run->cue": 0.2911326766890638,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 11,
+      "head": 2,
+      "at": "run",
+      "noising effect": 0.06927021803145963,
+      "95% CI": "[0.06, 0.08]",
+      "denoising effect": 0.18339791431334,
+      "attn run->cue": 0.9239878584356869,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 9,
+      "head": 10,
+      "at": "run",
+      "noising effect": 0.0678369068930213,
+      "95% CI": "[0.06, 0.08]",
+      "denoising effect": 0.16844530478887654,
+      "attn run->cue": 0.7995226821478676,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 7,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.06686831279954046,
+      "95% CI": "[0.06, 0.08]",
+      "denoising effect": 0.11939435744539695,
+      "attn run->cue": 0.8148918677778805,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 8,
+      "head": 9,
+      "at": "run",
+      "noising effect": 0.05530282768047231,
+      "95% CI": "[0.05, 0.06]",
+      "denoising effect": 0.06818628612975684,
+      "attn run->cue": 0.5863878100233919,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 8,
+      "head": 0,
+      "at": "run",
+      "noising effect": 0.04865077815727026,
+      "95% CI": "[0.04, 0.05]",
+      "denoising effect": 0.081464380747102,
+      "attn run->cue": 0.5160359043408843,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 11,
+      "head": 3,
+      "at": "run",
+      "noising effect": 0.03424599058773023,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.07186949925766281,
+      "attn run->cue": 0.36357043760226054,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 7,
+      "head": 1,
+      "at": "run",
+      "noising effect": 0.030509653686677882,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.06887301725672051,
+      "attn run->cue": 0.7186728049727047,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 11,
+      "head": 4,
+      "at": "run",
+      "noising effect": 0.026576137452007927,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.12519977071101387,
+      "attn run->cue": 0.882970277000876,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 7,
+      "head": 2,
+      "at": "run",
+      "noising effect": 0.021839071510580288,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.03738664934551085,
+      "attn run->cue": 0.5215684359564501,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: partial word replaced",
+      "layer": 9,
+      "head": 4,
+      "at": "run",
+      "noising effect": 0.021099452311589512,
+      "95% CI": "[0.02, 0.02]",
+      "denoising effect": 0.0650052303883608,
+      "attn run->cue": 0.8387905771241468,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 11,
+      "head": 2,
+      "at": "run",
+      "noising effect": 0.08615824857886675,
+      "95% CI": "[0.08, 0.09]",
+      "denoising effect": 0.1736672589847613,
+      "attn run->cue": 0.0018866664243115806,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 7,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.078808188168833,
+      "95% CI": "[0.07, 0.09]",
+      "denoising effect": 0.1687235117100954,
+      "attn run->cue": 0.016054811450003675,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 8,
+      "head": 0,
+      "at": "run",
+      "noising effect": 0.052730948998249524,
+      "95% CI": "[0.05, 0.06]",
+      "denoising effect": 0.10279639033568885,
+      "attn run->cue": 0.013161623417435101,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 9,
+      "head": 10,
+      "at": "run",
+      "noising effect": 0.05249598258401201,
+      "95% CI": "[0.05, 0.06]",
+      "denoising effect": 0.12993538820012962,
+      "attn run->cue": 0.001070538771080354,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 8,
+      "head": 9,
+      "at": "run",
+      "noising effect": 0.05180367275882788,
+      "95% CI": "[0.04, 0.06]",
+      "denoising effect": 0.0850426564820547,
+      "attn run->cue": 0.017458338435090176,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 11,
+      "head": 3,
+      "at": "run",
+      "noising effect": 0.04830598900570752,
+      "95% CI": "[0.04, 0.05]",
+      "denoising effect": 0.08493042475887383,
+      "attn run->cue": 0.0004697350089815896,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 11,
+      "head": 4,
+      "at": "run",
+      "noising effect": 0.04571111583364743,
+      "95% CI": "[0.04, 0.05]",
+      "denoising effect": 0.12335950281605026,
+      "attn run->cue": 0.0006056400587183499,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 7,
+      "head": 1,
+      "at": "run",
+      "noising effect": 0.040072438563703176,
+      "95% CI": "[0.04, 0.04]",
+      "denoising effect": 0.09436525719122796,
+      "attn run->cue": 0.024341410145897305,
+      "in Q1 top-15": true
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 9,
+      "head": 7,
+      "at": "run",
+      "noising effect": 0.030241549242477097,
+      "95% CI": "[0.03, 0.03]",
+      "denoising effect": 0.06543456176040087,
+      "attn run->cue": 0.002302025620300204,
+      "in Q1 top-15": false
+    },
+    {
+      "condition": "FALSE_START: restart word replaced",
+      "layer": 11,
+      "head": 8,
+      "at": "run",
+      "noising effect": 0.028874486626119217,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.05109501499790502,
+      "attn run->cue": 0.0032688191123738898,
+      "in Q1 top-15": true
+    }
+  ],
+  "head_effect_spearman": {
+    "REPETITION: copy broken": {
+      "REPETITION: copy broken": 1.0,
+      "REPAIR: cue replaced": 0.6723655654690137,
+      "FALSE_START: partial word replaced": 0.4785668354633872,
+      "FALSE_START: restart word replaced": 0.2797725263242504
+    },
+    "REPAIR: cue replaced": {
+      "REPETITION: copy broken": 0.6723655654690137,
+      "REPAIR: cue replaced": 1.0,
+      "FALSE_START: partial word replaced": 0.5498633550357688,
+      "FALSE_START: restart word replaced": 0.38805964150791733
+    },
+    "FALSE_START: partial word replaced": {
+      "REPETITION: copy broken": 0.4785668354633872,
+      "REPAIR: cue replaced": 0.5498633550357688,
+      "FALSE_START: partial word replaced": 1.0,
+      "FALSE_START: restart word replaced": 0.5989028213166144
+    },
+    "FALSE_START: restart word replaced": {
+      "REPETITION: copy broken": 0.2797725263242504,
+      "REPAIR: cue replaced": 0.38805964150791733,
+      "FALSE_START: partial word replaced": 0.5989028213166144,
+      "FALSE_START: restart word replaced": 1.0
+    }
+  },
+  "top10_overlap": {
+    "REPETITION: copy broken": {
+      "REPETITION: copy broken": 10,
+      "REPAIR: cue replaced": 3,
+      "FALSE_START: partial word replaced": 2,
+      "FALSE_START: restart word replaced": 3
+    },
+    "REPAIR: cue replaced": {
+      "REPETITION: copy broken": 3,
+      "REPAIR: cue replaced": 10,
+      "FALSE_START: partial word replaced": 6,
+      "FALSE_START: restart word replaced": 6
+    },
+    "FALSE_START: partial word replaced": {
+      "REPETITION: copy broken": 2,
+      "REPAIR: cue replaced": 6,
+      "FALSE_START: partial word replaced": 10,
+      "FALSE_START: restart word replaced": 8
+    },
+    "FALSE_START: restart word replaced": {
+      "REPETITION: copy broken": 3,
+      "REPAIR: cue replaced": 6,
+      "FALSE_START: partial word replaced": 8,
+      "FALSE_START: restart word replaced": 10
+    }
+  },
+  "overlap_with_q1d": {
+    "Q1d REPETITION": {
+      "REPETITION: copy broken": 8,
+      "REPAIR: cue replaced": 4,
+      "FALSE_START: partial word replaced": 2,
+      "FALSE_START: restart word replaced": 3
+    },
+    "Q1d REPAIR": {
+      "REPETITION: copy broken": 5,
+      "REPAIR: cue replaced": 8,
+      "FALSE_START: partial word replaced": 5,
+      "FALSE_START: restart word replaced": 5
+    },
+    "Q1d FALSE_START": {
+      "REPETITION: copy broken": 2,
+      "REPAIR: cue replaced": 6,
+      "FALSE_START: partial word replaced": 8,
+      "FALSE_START: restart word replaced": 8
+    },
+    "Q1 template": {
+      "REPETITION: copy broken": 3,
+      "REPAIR: cue replaced": 5,
+      "FALSE_START: partial word replaced": 3,
+      "FALSE_START: restart word replaced": 3
+    }
+  },
+  "selected_sets": {
+    "selected for 'REPETITION: copy broken'": [
+      [
+        3,
+        0
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        2,
+        0
+      ]
+    ],
+    "selected for 'REPAIR: cue replaced'": [
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        7,
+        10
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        6,
+        6
+      ]
+    ],
+    "selected for 'FALSE_START: partial word replaced'": [
+      [
+        11,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        9,
+        4
+      ],
+      [
+        11,
+        8
+      ]
+    ],
+    "selected for 'FALSE_START: restart word replaced'": [
+      [
+        11,
+        2
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        9,
+        4
+      ]
+    ],
+    "Q1d REPETITION heads": [
+      [
+        3,
+        0
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    "Q1d REPAIR heads": [
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "Q1d FALSE_START heads": [
+      [
+        11,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "Q1 template heads": [
+      [
+        3,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  "heldout_recall": {
+    "REPETITION: copy broken": {
+      "no ablation": "0.99 [0.96, 1.00]",
+      "selected for 'REPETITION: copy broken'": "0.58 [0.46, 0.70]",
+      "selected for 'REPAIR: cue replaced'": "0.82 [0.70, 0.93]",
+      "selected for 'FALSE_START: partial word replaced'": "0.99 [0.96, 1.00]",
+      "selected for 'FALSE_START: restart word replaced'": "0.99 [0.96, 1.00]",
+      "Q1d REPETITION heads": "0.68 [0.55, 0.80]",
+      "Q1d REPAIR heads": "0.57 [0.44, 0.71]",
+      "Q1d FALSE_START heads": "0.93 [0.88, 0.98]",
+      "Q1 template heads": "0.55 [0.43, 0.69]",
+      "random 10 (mean of 20)": "0.97 [0.94, 0.99]"
+    },
+    "REPAIR: cue replaced": {
+      "no ablation": "0.90 [0.73, 1.00]",
+      "selected for 'REPETITION: copy broken'": "0.40 [0.11, 0.76]",
+      "selected for 'REPAIR: cue replaced'": "0.00 [0.00, 0.00]",
+      "selected for 'FALSE_START: partial word replaced'": "0.20 [0.05, 0.39]",
+      "selected for 'FALSE_START: restart word replaced'": "0.20 [0.05, 0.39]",
+      "Q1d REPETITION heads": "0.40 [0.16, 0.76]",
+      "Q1d REPAIR heads": "0.00 [0.00, 0.00]",
+      "Q1d FALSE_START heads": "0.25 [0.09, 0.50]",
+      "Q1 template heads": "0.05 [0.00, 0.20]",
+      "random 10 (mean of 20)": "0.86 [0.70, 0.99]"
+    },
+    "FALSE_START: partial word replaced": {
+      "no ablation": "0.92 [0.86, 0.97]",
+      "selected for 'REPETITION: copy broken'": "0.53 [0.33, 0.72]",
+      "selected for 'REPAIR: cue replaced'": "0.00 [0.00, 0.00]",
+      "selected for 'FALSE_START: partial word replaced'": "0.00 [0.00, 0.00]",
+      "selected for 'FALSE_START: restart word replaced'": "0.00 [0.00, 0.00]",
+      "Q1d REPETITION heads": "0.73 [0.58, 0.85]",
+      "Q1d REPAIR heads": "0.05 [0.00, 0.11]",
+      "Q1d FALSE_START heads": "0.00 [0.00, 0.00]",
+      "Q1 template heads": "0.27 [0.12, 0.44]",
+      "random 10 (mean of 20)": "0.85 [0.78, 0.92]"
+    },
+    "FALSE_START: restart word replaced": {
+      "no ablation": "0.91 [0.85, 0.98]",
+      "selected for 'REPETITION: copy broken'": "0.49 [0.32, 0.71]",
+      "selected for 'REPAIR: cue replaced'": "0.00 [0.00, 0.00]",
+      "selected for 'FALSE_START: partial word replaced'": "0.00 [0.00, 0.00]",
+      "selected for 'FALSE_START: restart word replaced'": "0.00 [0.00, 0.00]",
+      "Q1d REPETITION heads": "0.71 [0.56, 0.86]",
+      "Q1d REPAIR heads": "0.04 [0.00, 0.09]",
+      "Q1d FALSE_START heads": "0.00 [0.00, 0.00]",
+      "Q1 template heads": "0.24 [0.09, 0.40]",
+      "random 10 (mean of 20)": "0.84 [0.77, 0.91]"
+    },
+    "FILLER_HESITATION": {
+      "no ablation": "1.00 [1.00, 1.00]",
+      "selected for 'REPETITION: copy broken'": "1.00 [1.00, 1.00]",
+      "selected for 'REPAIR: cue replaced'": "1.00 [1.00, 1.00]",
+      "selected for 'FALSE_START: partial word replaced'": "1.00 [1.00, 1.00]",
+      "selected for 'FALSE_START: restart word replaced'": "1.00 [1.00, 1.00]",
+      "Q1d REPETITION heads": "1.00 [1.00, 1.00]",
+      "Q1d REPAIR heads": "1.00 [1.00, 1.00]",
+      "Q1d FALSE_START heads": "1.00 [1.00, 1.00]",
+      "Q1 template heads": "1.00 [1.00, 1.00]",
+      "random 10 (mean of 20)": "1.00 [1.00, 1.00]"
+    },
+    "FILLER_BACKCHANNEL": {
+      "no ablation": "0.48 [0.37, 0.60]",
+      "selected for 'REPETITION: copy broken'": "0.48 [0.37, 0.60]",
+      "selected for 'REPAIR: cue replaced'": "0.47 [0.35, 0.59]",
+      "selected for 'FALSE_START: partial word replaced'": "0.47 [0.35, 0.59]",
+      "selected for 'FALSE_START: restart word replaced'": "0.47 [0.35, 0.59]",
+      "Q1d REPETITION heads": "0.47 [0.35, 0.59]",
+      "Q1d REPAIR heads": "0.47 [0.35, 0.59]",
+      "Q1d FALSE_START heads": "0.47 [0.35, 0.59]",
+      "Q1 template heads": "0.47 [0.35, 0.59]",
+      "random 10 (mean of 20)": "0.48 [0.37, 0.60]"
+    },
+    "FILLER_DM": {
+      "no ablation": "0.74 [0.65, 0.83]",
+      "selected for 'REPETITION: copy broken'": "0.74 [0.65, 0.83]",
+      "selected for 'REPAIR: cue replaced'": "0.73 [0.64, 0.82]",
+      "selected for 'FALSE_START: partial word replaced'": "0.73 [0.64, 0.82]",
+      "selected for 'FALSE_START: restart word replaced'": "0.73 [0.64, 0.82]",
+      "Q1d REPETITION heads": "0.74 [0.65, 0.83]",
+      "Q1d REPAIR heads": "0.73 [0.64, 0.82]",
+      "Q1d FALSE_START heads": "0.73 [0.64, 0.82]",
+      "Q1 template heads": "0.74 [0.65, 0.83]",
+      "random 10 (mean of 20)": "0.73 [0.64, 0.82]"
+    },
+    "PARTIAL_WORD": {
+      "no ablation": "1.00 [1.00, 1.00]",
+      "selected for 'REPETITION: copy broken'": "1.00 [1.00, 1.00]",
+      "selected for 'REPAIR: cue replaced'": "1.00 [1.00, 1.00]",
+      "selected for 'FALSE_START: partial word replaced'": "1.00 [1.00, 1.00]",
+      "selected for 'FALSE_START: restart word replaced'": "1.00 [1.00, 1.00]",
+      "Q1d REPETITION heads": "1.00 [1.00, 1.00]",
+      "Q1d REPAIR heads": "1.00 [1.00, 1.00]",
+      "Q1d FALSE_START heads": "1.00 [1.00, 1.00]",
+      "Q1 template heads": "1.00 [1.00, 1.00]",
+      "random 10 (mean of 20)": "1.00 [1.00, 1.00]"
+    },
+    "O false alarm": {
+      "no ablation": "0.02 [0.01, 0.03]",
+      "selected for 'REPETITION: copy broken'": "0.01 [0.00, 0.01]",
+      "selected for 'REPAIR: cue replaced'": "0.01 [0.00, 0.01]",
+      "selected for 'FALSE_START: partial word replaced'": "0.01 [0.00, 0.01]",
+      "selected for 'FALSE_START: restart word replaced'": "0.01 [0.00, 0.02]",
+      "Q1d REPETITION heads": "0.01 [0.00, 0.01]",
+      "Q1d REPAIR heads": "0.01 [0.00, 0.01]",
+      "Q1d FALSE_START heads": "0.01 [0.00, 0.01]",
+      "Q1 template heads": "0.01 [0.00, 0.01]",
+      "random 10 (mean of 20)": "0.02 [0.01, 0.02]"
+    }
+  },
+  "heldout_drop": {
+    "REPETITION: copy broken": {
+      "selected for 'REPETITION: copy broken'": "+0.41 [+0.28, +0.52]",
+      "selected for 'REPAIR: cue replaced'": "+0.16 [+0.05, +0.28]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.00 [+0.00, +0.00]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.00 [+0.00, +0.00]",
+      "Q1d REPETITION heads": "+0.31 [+0.18, +0.44]",
+      "Q1d REPAIR heads": "+0.42 [+0.28, +0.55]",
+      "Q1d FALSE_START heads": "+0.05 [+0.01, +0.10]",
+      "Q1 template heads": "+0.43 [+0.29, +0.57]",
+      "random 10 (mean of 20)": "+0.02 [+0.01, +0.03]"
+    },
+    "REPAIR: cue replaced": {
+      "selected for 'REPETITION: copy broken'": "+0.50 [+0.21, +0.78]",
+      "selected for 'REPAIR: cue replaced'": "+0.90 [+0.73, +1.00]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.70 [+0.53, +0.87]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.70 [+0.53, +0.87]",
+      "Q1d REPETITION heads": "+0.50 [+0.24, +0.74]",
+      "Q1d REPAIR heads": "+0.90 [+0.73, +1.00]",
+      "Q1d FALSE_START heads": "+0.65 [+0.44, +0.82]",
+      "Q1 template heads": "+0.85 [+0.64, +1.00]",
+      "random 10 (mean of 20)": "+0.04 [+0.00, +0.10]"
+    },
+    "FALSE_START: partial word replaced": {
+      "selected for 'REPETITION: copy broken'": "+0.39 [+0.23, +0.56]",
+      "selected for 'REPAIR: cue replaced'": "+0.92 [+0.86, +0.97]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.92 [+0.86, +0.97]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.92 [+0.86, +0.97]",
+      "Q1d REPETITION heads": "+0.19 [+0.09, +0.30]",
+      "Q1d REPAIR heads": "+0.86 [+0.80, +0.93]",
+      "Q1d FALSE_START heads": "+0.92 [+0.86, +0.97]",
+      "Q1 template heads": "+0.64 [+0.48, +0.79]",
+      "random 10 (mean of 20)": "+0.07 [+0.03, +0.11]"
+    },
+    "FALSE_START: restart word replaced": {
+      "selected for 'REPETITION: copy broken'": "+0.42 [+0.22, +0.58]",
+      "selected for 'REPAIR: cue replaced'": "+0.91 [+0.85, +0.98]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.91 [+0.85, +0.98]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.91 [+0.85, +0.98]",
+      "Q1d REPETITION heads": "+0.20 [+0.09, +0.32]",
+      "Q1d REPAIR heads": "+0.87 [+0.81, +0.94]",
+      "Q1d FALSE_START heads": "+0.91 [+0.85, +0.98]",
+      "Q1 template heads": "+0.67 [+0.52, +0.81]",
+      "random 10 (mean of 20)": "+0.07 [+0.02, +0.11]"
+    },
+    "FILLER_HESITATION": {
+      "selected for 'REPETITION: copy broken'": "+0.00 [+0.00, +0.00]",
+      "selected for 'REPAIR: cue replaced'": "+0.00 [+0.00, +0.00]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.00 [+0.00, +0.00]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.00 [+0.00, +0.00]",
+      "Q1d REPETITION heads": "+0.00 [+0.00, +0.00]",
+      "Q1d REPAIR heads": "+0.00 [+0.00, +0.00]",
+      "Q1d FALSE_START heads": "+0.00 [+0.00, +0.00]",
+      "Q1 template heads": "+0.00 [+0.00, +0.00]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    },
+    "FILLER_BACKCHANNEL": {
+      "selected for 'REPETITION: copy broken'": "+0.00 [+0.00, +0.00]",
+      "selected for 'REPAIR: cue replaced'": "+0.01 [+0.00, +0.04]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.01 [+0.00, +0.04]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.01 [+0.00, +0.04]",
+      "Q1d REPETITION heads": "+0.01 [+0.00, +0.04]",
+      "Q1d REPAIR heads": "+0.01 [+0.00, +0.04]",
+      "Q1d FALSE_START heads": "+0.01 [+0.00, +0.04]",
+      "Q1 template heads": "+0.01 [+0.00, +0.04]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    },
+    "FILLER_DM": {
+      "selected for 'REPETITION: copy broken'": "+0.00 [+0.00, +0.00]",
+      "selected for 'REPAIR: cue replaced'": "+0.01 [+0.00, +0.02]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.01 [+0.00, +0.02]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.01 [+0.00, +0.02]",
+      "Q1d REPETITION heads": "+0.00 [+0.00, +0.00]",
+      "Q1d REPAIR heads": "+0.01 [+0.00, +0.02]",
+      "Q1d FALSE_START heads": "+0.01 [+0.00, +0.02]",
+      "Q1 template heads": "+0.00 [+0.00, +0.00]",
+      "random 10 (mean of 20)": "+0.01 [+0.00, +0.02]"
+    },
+    "PARTIAL_WORD": {
+      "selected for 'REPETITION: copy broken'": "+0.00 [+0.00, +0.00]",
+      "selected for 'REPAIR: cue replaced'": "+0.00 [+0.00, +0.00]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.00 [+0.00, +0.00]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.00 [+0.00, +0.00]",
+      "Q1d REPETITION heads": "+0.00 [+0.00, +0.00]",
+      "Q1d REPAIR heads": "+0.00 [+0.00, +0.00]",
+      "Q1d FALSE_START heads": "+0.00 [+0.00, +0.00]",
+      "Q1 template heads": "+0.00 [+0.00, +0.00]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    },
+    "O false alarm": {
+      "selected for 'REPETITION: copy broken'": "+0.01 [+0.01, +0.02]",
+      "selected for 'REPAIR: cue replaced'": "+0.01 [+0.01, +0.02]",
+      "selected for 'FALSE_START: partial word replaced'": "+0.01 [+0.00, +0.02]",
+      "selected for 'FALSE_START: restart word replaced'": "+0.01 [+0.00, +0.02]",
+      "Q1d REPETITION heads": "+0.01 [+0.00, +0.02]",
+      "Q1d REPAIR heads": "+0.01 [+0.01, +0.02]",
+      "Q1d FALSE_START heads": "+0.01 [+0.00, +0.02]",
+      "Q1 template heads": "+0.01 [+0.01, +0.02]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    }
+  }
+}

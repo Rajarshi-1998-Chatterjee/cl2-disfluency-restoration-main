@@ -1,0 +1,6 @@
+,hesitation,discourse marker,repetition,no insertion
+unchanged restorer: recall,0.15,0.06,0.16,0.87
+drop: the tagger's four heads put in,"+0.01 [+0.00, +0.02]","-0.01 [-0.02, +0.00]","-0.01 [-0.02, +0.00]","+0.01 [+0.00, +0.02]"
+drop: 4 random heads of layers 10-11 from the tagger (mean of 10),"+0.01 [+0.00, +0.01]","-0.01 [-0.02, +0.00]","-0.01 [-0.01, +0.00]","+0.00 [+0.00, +0.01]"
+drop: the tagger's layers 10-11 put in,"+0.05 [+0.02, +0.10]","-0.02 [-0.06, +0.01]","-0.07 [-0.12, -0.03]","+0.02 [-0.01, +0.05]"
+"drop: the tagger's layers 10-11, the restorer's four heads put back","+0.04 [+0.01, +0.08]","-0.02 [-0.05, +0.01]","-0.06 [-0.10, -0.02]","+0.02 [-0.01, +0.05]"

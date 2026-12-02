@@ -1,0 +1,5 @@
+donor,class,drop layer 10,drop layer 11,drop both,sum of singles,interaction
+the restorer,FALSE_START,+0.07,+0.11,+0.19,+0.18,"+0.01 [-0.05, +0.06]"
+the restorer,REPAIR,+0.01,+0.02,+0.03,+0.03,"+0.00 [-0.02, +0.02]"
+the base,FALSE_START,+0.07,+0.11,+0.18,+0.18,"-0.01 [-0.06, +0.05]"
+the base,REPAIR,-0.00,-0.01,-0.02,-0.01,"-0.01 [-0.05, +0.02]"

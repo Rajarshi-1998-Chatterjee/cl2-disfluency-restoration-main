@@ -1,0 +1,182 @@
+{
+  "model": "imradhe/cl2-disfluency-restoration-models/tagger",
+  "n_pairs": 299,
+  "target_class": "REPETITION",
+  "logit_diff_corrupted": 6.081463813781738,
+  "logit_diff_clean": -10.553462982177734,
+  "top_heads": [
+    {
+      "layer": 3,
+      "head": 0,
+      "at": "S",
+      "noising_effect": 0.1129577879015547
+    },
+    {
+      "layer": 7,
+      "head": 1,
+      "at": "R",
+      "noising_effect": 0.06719801685319342
+    },
+    {
+      "layer": 7,
+      "head": 8,
+      "at": "R",
+      "noising_effect": 0.0501970562951238
+    },
+    {
+      "layer": 5,
+      "head": 5,
+      "at": "R",
+      "noising_effect": 0.04695675654138325
+    },
+    {
+      "layer": 5,
+      "head": 0,
+      "at": "R",
+      "noising_effect": 0.04245976247758053
+    },
+    {
+      "layer": 9,
+      "head": 10,
+      "at": "R",
+      "noising_effect": 0.040925134086854977
+    },
+    {
+      "layer": 4,
+      "head": 3,
+      "at": "R",
+      "noising_effect": 0.03797566758212542
+    },
+    {
+      "layer": 9,
+      "head": 8,
+      "at": "R",
+      "noising_effect": 0.03256240259336347
+    },
+    {
+      "layer": 6,
+      "head": 0,
+      "at": "S",
+      "noising_effect": 0.032490195915435345
+    },
+    {
+      "layer": 6,
+      "head": 6,
+      "at": "R",
+      "noising_effect": 0.03228647504999861
+    },
+    {
+      "layer": 8,
+      "head": 9,
+      "at": "R",
+      "noising_effect": 0.031187379912325786
+    },
+    {
+      "layer": 11,
+      "head": 8,
+      "at": "R",
+      "noising_effect": 0.027866818666644498
+    },
+    {
+      "layer": 5,
+      "head": 9,
+      "at": "R",
+      "noising_effect": 0.02702011725630676
+    },
+    {
+      "layer": 7,
+      "head": 2,
+      "at": "R",
+      "noising_effect": 0.02630372611109853
+    },
+    {
+      "layer": 7,
+      "head": 10,
+      "at": "R",
+      "noising_effect": 0.02629406606724709
+    }
+  ],
+  "ablation": [
+    {
+      "k heads": 1,
+      "top: gap destroyed": 0.1129577879015547,
+      "top: P(disfluent) at R": 0.9537702798843384,
+      "random: gap destroyed": -0.00022304095313961455,
+      "random: P(disfluent) at R": 0.9973164439201355
+    },
+    {
+      "k heads": 2,
+      "top: gap destroyed": 0.19925147559319692,
+      "top: P(disfluent) at R": 0.867847740650177,
+      "random: gap destroyed": 0.002948686821664984,
+      "random: P(disfluent) at R": 0.9971620202064514
+    },
+    {
+      "k heads": 3,
+      "top: gap destroyed": 0.3092536412202384,
+      "top: P(disfluent) at R": 0.6411021947860718,
+      "random: gap destroyed": -4.780718437813261e-05,
+      "random: P(disfluent) at R": 0.9972971677780151
+    },
+    {
+      "k heads": 5,
+      "top: gap destroyed": 0.4660996311697797,
+      "top: P(disfluent) at R": 0.28108030557632446,
+      "random: gap destroyed": 0.046865877600651494,
+      "random: P(disfluent) at R": 0.9906002640724182
+    },
+    {
+      "k heads": 10,
+      "top: gap destroyed": 0.631852976999063,
+      "top: P(disfluent) at R": 0.054698217660188675,
+      "random: gap destroyed": 0.043587178455981014,
+      "random: P(disfluent) at R": 0.9929232716560363
+    },
+    {
+      "k heads": 20,
+      "top: gap destroyed": 0.8424051846630608,
+      "top: P(disfluent) at R": 0.011359806172549725,
+      "random: gap destroyed": 0.07211531741843498,
+      "random: P(disfluent) at R": 0.9609596133232117
+    },
+    {
+      "k heads": 40,
+      "top: gap destroyed": 0.9629441864451526,
+      "top: P(disfluent) at R": 0.005854555405676365,
+      "random: gap destroyed": 0.18821976857745393,
+      "random: P(disfluent) at R": 0.8196089297533036
+    }
+  ],
+  "behaviour": [
+    {
+      "condition": "copy",
+      "P(disfluent) at R": 0.9973140954971313,
+      "P(disfluent) at S": 0.004390775226056576,
+      "tags predicted at R": "REPETITION 600"
+    },
+    {
+      "condition": "same_pron",
+      "P(disfluent) at R": 0.011893763206899166,
+      "P(disfluent) at S": 0.007429369259625673,
+      "tags predicted at R": "O 598, REPETITION 2"
+    },
+    {
+      "condition": "same_verb",
+      "P(disfluent) at R": 0.007832263596355915,
+      "P(disfluent) at S": 0.004816797561943531,
+      "tags predicted at R": "O 600"
+    },
+    {
+      "condition": "diff",
+      "P(disfluent) at R": 0.008506990037858486,
+      "P(disfluent) at S": 0.005096921231597662,
+      "tags predicted at R": "O 598, FILLER_DM 2"
+    },
+    {
+      "condition": "fluent",
+      "P(disfluent) at R": 0.00798097811639309,
+      "P(disfluent) at S": NaN,
+      "tags predicted at R": "O 600"
+    }
+  ]
+}

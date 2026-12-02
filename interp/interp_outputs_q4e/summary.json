@@ -1,0 +1,266 @@
+{
+  "test1_mean_ablation": [
+    {
+      "index": "unchanged tagger: recall",
+      "FILLER_HESITATION": "1.00",
+      "FILLER_BACKCHANNEL": "0.50",
+      "FILLER_DM": "0.75",
+      "REPETITION": "0.81",
+      "REPAIR": "0.36",
+      "FALSE_START": "0.65",
+      "PARTIAL_WORD": "1.00"
+    },
+    {
+      "index": "mean-ablate all 12 heads of layer 10",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.01]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.01 [+0.00, +0.02]",
+      "FALSE_START": "+0.08 [+0.04, +0.13]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "mean-ablate all 12 heads of layer 11",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.00 [+0.00, +0.01]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.10 [+0.05, +0.17]",
+      "FALSE_START": "+0.40 [+0.31, +0.50]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "mean-ablate all 24 heads of layers 10-11",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.01 [+0.00, +0.02]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.10 [+0.04, +0.17]",
+      "FALSE_START": "+0.46 [+0.36, +0.57]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "mean-ablate 12 random heads anywhere (mean of 10)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [-0.00, +0.01]",
+      "FILLER_DM": "+0.00 [-0.00, +0.01]",
+      "REPETITION": "+0.05 [+0.03, +0.07]",
+      "REPAIR": "+0.04 [+0.01, +0.08]",
+      "FALSE_START": "+0.05 [+0.02, +0.08]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "mean-ablate 24 random heads anywhere (mean of 10)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.02]",
+      "FILLER_DM": "+0.01 [+0.00, +0.01]",
+      "REPETITION": "+0.03 [+0.01, +0.04]",
+      "REPAIR": "+0.08 [+0.02, +0.13]",
+      "FALSE_START": "+0.15 [+0.11, +0.21]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    }
+  ],
+  "test2_donor_swaps": [
+    {
+      "index": "unchanged tagger: recall",
+      "FILLER_HESITATION": "1.00",
+      "FILLER_BACKCHANNEL": "0.50",
+      "FILLER_DM": "0.75",
+      "REPETITION": "0.81",
+      "REPAIR": "0.36",
+      "FALSE_START": "0.65",
+      "PARTIAL_WORD": "1.00"
+    },
+    {
+      "index": "swap attention of layer 10 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.01 [+0.00, +0.02]",
+      "FALSE_START": "+0.07 [+0.03, +0.12]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap attention of layer 11 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.02 [+0.00, +0.05]",
+      "FALSE_START": "+0.11 [+0.06, +0.16]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap attention of layers 10 and 11 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.03 [+0.01, +0.06]",
+      "FALSE_START": "+0.19 [+0.13, +0.25]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap attention of layer 10 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.00 [-0.02, +0.02]",
+      "FALSE_START": "+0.07 [+0.03, +0.11]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap attention of layer 11 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "-0.01 [-0.03, +0.01]",
+      "FALSE_START": "+0.11 [+0.06, +0.16]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap attention of layers 10 and 11 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "-0.02 [-0.06, +0.01]",
+      "FALSE_START": "+0.17 [+0.12, +0.23]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    }
+  ],
+  "test2_interaction": [
+    {
+      "donor": "the restorer",
+      "class": "FALSE_START",
+      "drop layer 10": "+0.07",
+      "drop layer 11": "+0.11",
+      "drop both": "+0.19",
+      "sum of singles": "+0.18",
+      "interaction": "+0.01 [-0.05, +0.06]"
+    },
+    {
+      "donor": "the restorer",
+      "class": "REPAIR",
+      "drop layer 10": "+0.01",
+      "drop layer 11": "+0.02",
+      "drop both": "+0.03",
+      "sum of singles": "+0.03",
+      "interaction": "+0.00 [-0.02, +0.02]"
+    },
+    {
+      "donor": "the base",
+      "class": "FALSE_START",
+      "drop layer 10": "+0.07",
+      "drop layer 11": "+0.11",
+      "drop both": "+0.18",
+      "sum of singles": "+0.18",
+      "interaction": "-0.01 [-0.06, +0.05]"
+    },
+    {
+      "donor": "the base",
+      "class": "REPAIR",
+      "drop layer 10": "-0.00",
+      "drop layer 11": "-0.01",
+      "drop both": "-0.02",
+      "sum of singles": "-0.01",
+      "interaction": "-0.01 [-0.05, +0.02]"
+    }
+  ],
+  "test3_parts": [
+    {
+      "index": "unchanged tagger: recall",
+      "FILLER_HESITATION": "1.00",
+      "FILLER_BACKCHANNEL": "0.50",
+      "FILLER_DM": "0.75",
+      "REPETITION": "0.81",
+      "REPAIR": "0.36",
+      "FALSE_START": "0.65",
+      "PARTIAL_WORD": "1.00"
+    },
+    {
+      "index": "swap query and key of layer 10 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.00 [+0.00, +0.00]",
+      "FALSE_START": "+0.05 [+0.02, +0.09]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap value and output of layer 10 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "-0.01 [-0.02, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "-0.01 [-0.03, +0.00]",
+      "FALSE_START": "+0.03 [+0.01, +0.07]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap query and key of layers 10 and 11 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.01]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.02 [+0.00, +0.05]",
+      "FALSE_START": "+0.08 [+0.04, +0.13]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "swap value and output of layers 10 and 11 <- the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "-0.01 [-0.02, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.00 [-0.02, +0.02]",
+      "FALSE_START": "+0.10 [+0.05, +0.15]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap query and key of layer 10 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.00 [+0.00, +0.00]",
+      "FALSE_START": "+0.06 [+0.03, +0.09]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap value and output of layer 10 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "-0.01 [-0.03, +0.01]",
+      "FALSE_START": "+0.03 [+0.01, +0.07]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap query and key of layers 10 and 11 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.00 [-0.02, +0.02]",
+      "FALSE_START": "+0.11 [+0.06, +0.16]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "swap value and output of layers 10 and 11 <- the base",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "-0.01 [-0.02, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "-0.01 [-0.05, +0.01]",
+      "FALSE_START": "+0.07 [+0.03, +0.12]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    }
+  ]
+}

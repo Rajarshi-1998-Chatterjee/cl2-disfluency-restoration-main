@@ -1,0 +1,266 @@
+{
+  "pairs": {
+    "REPETITION: copy broken": 106,
+    "REPAIR: cue replaced": 17,
+    "FALSE_START: partial word replaced": 34,
+    "FALSE_START: restart word replaced": 33
+  },
+  "groups_noising": [
+    {
+      "index": "L11H2",
+      "REPETITION: copy broken": "0.022 [0.020, 0.024]",
+      "REPAIR: cue replaced": "0.035 [0.020, 0.049]",
+      "FALSE_START: partial word replaced": "0.069 [0.063, 0.076]",
+      "FALSE_START: restart word replaced": "0.086 [0.080, 0.092]"
+    },
+    {
+      "index": "L11H2 + L11H4",
+      "REPETITION: copy broken": "0.024 [0.022, 0.026]",
+      "REPAIR: cue replaced": "0.035 [0.019, 0.050]",
+      "FALSE_START: partial word replaced": "0.118 [0.108, 0.127]",
+      "FALSE_START: restart word replaced": "0.149 [0.140, 0.158]"
+    },
+    {
+      "index": "L11H2, H3, H4",
+      "REPETITION: copy broken": "0.045 [0.042, 0.049]",
+      "REPAIR: cue replaced": "0.053 [0.037, 0.066]",
+      "FALSE_START: partial word replaced": "0.169 [0.161, 0.178]",
+      "FALSE_START: restart word replaced": "0.213 [0.204, 0.223]"
+    },
+    {
+      "index": "L11H2, H3, H4, H8",
+      "REPETITION: copy broken": "0.078 [0.074, 0.082]",
+      "REPAIR: cue replaced": "0.107 [0.094, 0.121]",
+      "FALSE_START: partial word replaced": "0.203 [0.191, 0.212]",
+      "FALSE_START: restart word replaced": "0.256 [0.245, 0.268]"
+    },
+    {
+      "index": "all of layer 10",
+      "REPETITION: copy broken": "0.033 [0.030, 0.035]",
+      "REPAIR: cue replaced": "0.042 [0.036, 0.048]",
+      "FALSE_START: partial word replaced": "0.038 [0.033, 0.043]",
+      "FALSE_START: restart word replaced": "0.045 [0.039, 0.051]"
+    },
+    {
+      "index": "all of layer 11",
+      "REPETITION: copy broken": "0.094 [0.089, 0.099]",
+      "REPAIR: cue replaced": "0.126 [0.112, 0.141]",
+      "FALSE_START: partial word replaced": "0.233 [0.223, 0.246]",
+      "FALSE_START: restart word replaced": "0.288 [0.276, 0.301]"
+    },
+    {
+      "index": "all 24 heads of layers 10-11",
+      "REPETITION: copy broken": "0.125 [0.118, 0.131]",
+      "REPAIR: cue replaced": "0.165 [0.148, 0.179]",
+      "FALSE_START: partial word replaced": "0.285 [0.270, 0.298]",
+      "FALSE_START: restart word replaced": "0.333 [0.317, 0.349]"
+    },
+    {
+      "index": "the 10 most-changed heads of layers 10-11",
+      "REPETITION: copy broken": "0.077 [0.073, 0.080]",
+      "REPAIR: cue replaced": "0.116 [0.103, 0.131]",
+      "FALSE_START: partial word replaced": "0.173 [0.162, 0.184]",
+      "FALSE_START: restart word replaced": "0.211 [0.200, 0.221]"
+    },
+    {
+      "index": "all heads of layers 6-9 (48)",
+      "REPETITION: copy broken": "0.593 [0.559, 0.626]",
+      "REPAIR: cue replaced": "0.885 [0.864, 0.904]",
+      "FALSE_START: partial word replaced": "0.807 [0.784, 0.831]",
+      "FALSE_START: restart word replaced": "0.696 [0.664, 0.726]"
+    },
+    {
+      "index": "all heads of layers 0-5 (72)",
+      "REPETITION: copy broken": "0.910 [0.883, 0.934]",
+      "REPAIR: cue replaced": "0.301 [0.234, 0.371]",
+      "FALSE_START: partial word replaced": "-0.005 [-0.013, 0.003]",
+      "FALSE_START: restart word replaced": "0.006 [-0.005, 0.014]"
+    },
+    {
+      "index": "random 4 of layers 10-11 (mean of 20)",
+      "REPETITION: copy broken": "0.021 [0.020, 0.022]",
+      "REPAIR: cue replaced": "0.023 [0.020, 0.025]",
+      "FALSE_START: partial word replaced": "0.036 [0.034, 0.038]",
+      "FALSE_START: restart word replaced": "0.049 [0.045, 0.052]"
+    },
+    {
+      "index": "random 12 of layers 10-11 (mean of 20)",
+      "REPETITION: copy broken": "0.072 [0.069, 0.076]",
+      "REPAIR: cue replaced": "0.092 [0.082, 0.102]",
+      "FALSE_START: partial word replaced": "0.142 [0.135, 0.149]",
+      "FALSE_START: restart word replaced": "0.174 [0.166, 0.184]"
+    },
+    {
+      "index": "random 24 of layers 0-9 (mean of 20)",
+      "REPETITION: copy broken": "0.173 [0.161, 0.186]",
+      "REPAIR: cue replaced": "0.170 [0.153, 0.188]",
+      "FALSE_START: partial word replaced": "0.084 [0.078, 0.091]",
+      "FALSE_START: restart word replaced": "0.095 [0.088, 0.101]"
+    },
+    {
+      "index": "all 24 heads of layers 10-11, patched at the cue word",
+      "REPETITION: copy broken": "-0.000 [-0.000, 0.000]",
+      "REPAIR: cue replaced": "-0.001 [-0.004, 0.000]",
+      "FALSE_START: partial word replaced": "0.014 [0.012, 0.017]",
+      "FALSE_START: restart word replaced": "-0.000 [-0.000, -0.000]"
+    }
+  ],
+  "groups_denoising": [
+    {
+      "index": "L11H2",
+      "REPETITION: copy broken": "-0.002 [-0.005, -0.000]",
+      "REPAIR: cue replaced": "0.061 [0.052, 0.071]",
+      "FALSE_START: partial word replaced": "0.183 [0.175, 0.191]",
+      "FALSE_START: restart word replaced": "0.174 [0.164, 0.184]"
+    },
+    {
+      "index": "L11H2 + L11H4",
+      "REPETITION: copy broken": "0.003 [-0.001, 0.006]",
+      "REPAIR: cue replaced": "0.068 [0.058, 0.077]",
+      "FALSE_START: partial word replaced": "0.309 [0.295, 0.321]",
+      "FALSE_START: restart word replaced": "0.300 [0.287, 0.315]"
+    },
+    {
+      "index": "L11H2, H3, H4",
+      "REPETITION: copy broken": "0.013 [0.009, 0.016]",
+      "REPAIR: cue replaced": "0.083 [0.071, 0.094]",
+      "FALSE_START: partial word replaced": "0.390 [0.377, 0.402]",
+      "FALSE_START: restart word replaced": "0.389 [0.377, 0.399]"
+    },
+    {
+      "index": "L11H2, H3, H4, H8",
+      "REPETITION: copy broken": "0.008 [0.003, 0.012]",
+      "REPAIR: cue replaced": "0.132 [0.120, 0.145]",
+      "FALSE_START: partial word replaced": "0.423 [0.412, 0.436]",
+      "FALSE_START: restart word replaced": "0.434 [0.422, 0.445]"
+    },
+    {
+      "index": "all of layer 10",
+      "REPETITION: copy broken": "0.019 [0.017, 0.021]",
+      "REPAIR: cue replaced": "0.022 [0.017, 0.028]",
+      "FALSE_START: partial word replaced": "0.084 [0.077, 0.092]",
+      "FALSE_START: restart word replaced": "0.089 [0.081, 0.099]"
+    },
+    {
+      "index": "all of layer 11",
+      "REPETITION: copy broken": "0.023 [0.018, 0.028]",
+      "REPAIR: cue replaced": "0.146 [0.133, 0.161]",
+      "FALSE_START: partial word replaced": "0.464 [0.450, 0.476]",
+      "FALSE_START: restart word replaced": "0.475 [0.462, 0.486]"
+    },
+    {
+      "index": "all 24 heads of layers 10-11",
+      "REPETITION: copy broken": "0.050 [0.042, 0.057]",
+      "REPAIR: cue replaced": "0.172 [0.157, 0.187]",
+      "FALSE_START: partial word replaced": "0.524 [0.511, 0.538]",
+      "FALSE_START: restart word replaced": "0.529 [0.516, 0.541]"
+    },
+    {
+      "index": "the 10 most-changed heads of layers 10-11",
+      "REPETITION: copy broken": "0.013 [0.007, 0.017]",
+      "REPAIR: cue replaced": "0.130 [0.119, 0.146]",
+      "FALSE_START: partial word replaced": "0.384 [0.371, 0.395]",
+      "FALSE_START: restart word replaced": "0.384 [0.371, 0.395]"
+    },
+    {
+      "index": "all heads of layers 6-9 (48)",
+      "REPETITION: copy broken": "0.448 [0.390, 0.502]",
+      "REPAIR: cue replaced": "0.921 [0.897, 0.946]",
+      "FALSE_START: partial word replaced": "0.861 [0.845, 0.877]",
+      "FALSE_START: restart word replaced": "0.795 [0.776, 0.813]"
+    },
+    {
+      "index": "all heads of layers 0-5 (72)",
+      "REPETITION: copy broken": "0.866 [0.816, 0.905]",
+      "REPAIR: cue replaced": "0.169 [0.124, 0.223]",
+      "FALSE_START: partial word replaced": "0.018 [0.008, 0.029]",
+      "FALSE_START: restart word replaced": "0.019 [0.008, 0.030]"
+    },
+    {
+      "index": "random 4 of layers 10-11 (mean of 20)",
+      "REPETITION: copy broken": "0.011 [0.010, 0.012]",
+      "REPAIR: cue replaced": "0.022 [0.020, 0.025]",
+      "FALSE_START: partial word replaced": "0.093 [0.089, 0.097]",
+      "FALSE_START: restart word replaced": "0.099 [0.096, 0.102]"
+    },
+    {
+      "index": "random 12 of layers 10-11 (mean of 20)",
+      "REPETITION: copy broken": "0.025 [0.022, 0.029]",
+      "REPAIR: cue replaced": "0.097 [0.089, 0.105]",
+      "FALSE_START: partial word replaced": "0.306 [0.298, 0.314]",
+      "FALSE_START: restart word replaced": "0.310 [0.302, 0.318]"
+    },
+    {
+      "index": "random 24 of layers 0-9 (mean of 20)",
+      "REPETITION: copy broken": "0.110 [0.100, 0.123]",
+      "REPAIR: cue replaced": "0.182 [0.158, 0.204]",
+      "FALSE_START: partial word replaced": "0.164 [0.157, 0.171]",
+      "FALSE_START: restart word replaced": "0.181 [0.172, 0.191]"
+    },
+    {
+      "index": "all 24 heads of layers 10-11, patched at the cue word",
+      "REPETITION: copy broken": "0.000 [-0.000, 0.000]",
+      "REPAIR: cue replaced": "0.001 [0.000, 0.002]",
+      "FALSE_START: partial word replaced": "0.008 [0.007, 0.009]",
+      "FALSE_START: restart word replaced": "0.000 [-0.000, 0.000]"
+    }
+  ],
+  "joint_vs_sum": [
+    {
+      "group": "L11H2",
+      "REPETITION: copy broken": "sum of singles 0.022 | joint 0.022",
+      "REPAIR: cue replaced": "sum of singles 0.035 | joint 0.035",
+      "FALSE_START: partial word replaced": "sum of singles 0.069 | joint 0.069",
+      "FALSE_START: restart word replaced": "sum of singles 0.086 | joint 0.086"
+    },
+    {
+      "group": "L11H2 + L11H4",
+      "REPETITION: copy broken": "sum of singles 0.023 | joint 0.024",
+      "REPAIR: cue replaced": "sum of singles 0.034 | joint 0.035",
+      "FALSE_START: partial word replaced": "sum of singles 0.096 | joint 0.118",
+      "FALSE_START: restart word replaced": "sum of singles 0.132 | joint 0.149"
+    },
+    {
+      "group": "L11H2, H3, H4",
+      "REPETITION: copy broken": "sum of singles 0.044 | joint 0.045",
+      "REPAIR: cue replaced": "sum of singles 0.050 | joint 0.053",
+      "FALSE_START: partial word replaced": "sum of singles 0.130 | joint 0.169",
+      "FALSE_START: restart word replaced": "sum of singles 0.180 | joint 0.213"
+    },
+    {
+      "group": "L11H2, H3, H4, H8",
+      "REPETITION: copy broken": "sum of singles 0.081 | joint 0.078",
+      "REPAIR: cue replaced": "sum of singles 0.101 | joint 0.107",
+      "FALSE_START: partial word replaced": "sum of singles 0.150 | joint 0.203",
+      "FALSE_START: restart word replaced": "sum of singles 0.209 | joint 0.256"
+    },
+    {
+      "group": "all of layer 10",
+      "REPETITION: copy broken": "sum of singles 0.034 | joint 0.033",
+      "REPAIR: cue replaced": "sum of singles 0.041 | joint 0.042",
+      "FALSE_START: partial word replaced": "sum of singles 0.035 | joint 0.038",
+      "FALSE_START: restart word replaced": "sum of singles 0.042 | joint 0.045"
+    },
+    {
+      "group": "all of layer 11",
+      "REPETITION: copy broken": "sum of singles 0.097 | joint 0.094",
+      "REPAIR: cue replaced": "sum of singles 0.120 | joint 0.126",
+      "FALSE_START: partial word replaced": "sum of singles 0.170 | joint 0.233",
+      "FALSE_START: restart word replaced": "sum of singles 0.231 | joint 0.288"
+    },
+    {
+      "group": "all 24 heads of layers 10-11",
+      "REPETITION: copy broken": "sum of singles 0.130 | joint 0.125",
+      "REPAIR: cue replaced": "sum of singles 0.161 | joint 0.165",
+      "FALSE_START: partial word replaced": "sum of singles 0.204 | joint 0.285",
+      "FALSE_START: restart word replaced": "sum of singles 0.273 | joint 0.333"
+    },
+    {
+      "group": "the 10 most-changed heads of layers 10-11",
+      "REPETITION: copy broken": "sum of singles 0.080 | joint 0.077",
+      "REPAIR: cue replaced": "sum of singles 0.110 | joint 0.116",
+      "FALSE_START: partial word replaced": "sum of singles 0.130 | joint 0.173",
+      "FALSE_START: restart word replaced": "sum of singles 0.175 | joint 0.211"
+    }
+  ]
+}

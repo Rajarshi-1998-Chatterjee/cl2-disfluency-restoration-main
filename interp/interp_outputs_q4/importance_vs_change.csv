@@ -1,0 +1,9 @@
+model,change measure,important heads,mean percentile,p (permutation)
+tagger,weight change,tagger heads (Q1),0.7069444444444445,0.0012
+tagger,weight change,restorer heads (Q3),0.5222222222222223,0.4016
+tagger,attention JS from base,tagger heads (Q1),0.6550925925925927,0.0142
+tagger,attention JS from base,restorer heads (Q3),0.6814814814814817,0.005
+restorer,weight change,tagger heads (Q1),0.5291666666666667,0.3666
+restorer,weight change,restorer heads (Q3),0.5944444444444444,0.096
+restorer,attention JS from base,tagger heads (Q1),0.612037037037037,0.055
+restorer,attention JS from base,restorer heads (Q3),0.7013888888888891,0.0008

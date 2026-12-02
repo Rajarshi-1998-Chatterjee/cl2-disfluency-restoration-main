@@ -1,0 +1,622 @@
+{
+  "model": "imradhe/cl2-disfluency-restoration-models/tagger",
+  "pairs": {
+    "REPETITION": 113,
+    "REPAIR": 19,
+    "FALSE_START": 35
+  },
+  "k_context": 5,
+  "top_heads": [
+    {
+      "class": "REPETITION",
+      "layer": 8,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.04368383552666085,
+      "95% CI": "[0.04, 0.05]",
+      "denoising effect": 0.013754159298089859,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "REPETITION",
+      "layer": 3,
+      "head": 0,
+      "at": "S",
+      "noising effect": 0.04334728083822514,
+      "95% CI": "[0.03, 0.06]",
+      "denoising effect": 0.017905136112211187,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPETITION",
+      "layer": 9,
+      "head": 10,
+      "at": "R",
+      "noising effect": 0.033001284609318025,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.025067514590747134,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPETITION",
+      "layer": 11,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.031917398265104535,
+      "95% CI": "[0.03, 0.03]",
+      "denoising effect": 0.00038629083104769845,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPETITION",
+      "layer": 2,
+      "head": 6,
+      "at": "R",
+      "noising effect": 0.03094009097764252,
+      "95% CI": "[0.02, 0.04]",
+      "denoising effect": 0.007870497372656842,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "REPETITION",
+      "layer": 8,
+      "head": 9,
+      "at": "R",
+      "noising effect": 0.026673967894875188,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.024660173017031745,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPETITION",
+      "layer": 11,
+      "head": 3,
+      "at": "R",
+      "noising effect": 0.024855085702238346,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.01207889113857294,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "REPETITION",
+      "layer": 9,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.024742424296993817,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.027715442752271637,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPETITION",
+      "layer": 5,
+      "head": 5,
+      "at": "R",
+      "noising effect": 0.024677958232454434,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.015279277642847207,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPETITION",
+      "layer": 5,
+      "head": 0,
+      "at": "R",
+      "noising effect": 0.02452006627996878,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.01872039124471936,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 7,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.1399410552584919,
+      "95% CI": "[0.11, 0.17]",
+      "denoising effect": 0.08019542128908344,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 5,
+      "head": 5,
+      "at": "R",
+      "noising effect": 0.13087857950258933,
+      "95% CI": "[0.10, 0.16]",
+      "denoising effect": 0.037264266585411154,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 9,
+      "head": 10,
+      "at": "R",
+      "noising effect": 0.06529696975487818,
+      "95% CI": "[0.06, 0.07]",
+      "denoising effect": 0.07911667187340382,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 3,
+      "head": 0,
+      "at": "S",
+      "noising effect": 0.06346916600926159,
+      "95% CI": "[0.03, 0.10]",
+      "denoising effect": 0.005356785855303689,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 8,
+      "head": 0,
+      "at": "R",
+      "noising effect": 0.059535936497614315,
+      "95% CI": "[0.05, 0.07]",
+      "denoising effect": 0.07389968902291147,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "REPAIR",
+      "layer": 8,
+      "head": 9,
+      "at": "R",
+      "noising effect": 0.05318840287475399,
+      "95% CI": "[0.05, 0.06]",
+      "denoising effect": 0.051682250238193374,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 11,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.04436234229969697,
+      "95% CI": "[0.04, 0.05]",
+      "denoising effect": 0.05309817496081303,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 8,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.03944859317335085,
+      "95% CI": "[0.03, 0.05]",
+      "denoising effect": 0.01705310571988335,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "REPAIR",
+      "layer": 7,
+      "head": 2,
+      "at": "R",
+      "noising effect": 0.03831160102600387,
+      "95% CI": "[0.03, 0.05]",
+      "denoising effect": 0.013578092061418195,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "REPAIR",
+      "layer": 4,
+      "head": 3,
+      "at": "R",
+      "noising effect": 0.034131019384855445,
+      "95% CI": "[0.02, 0.05]",
+      "denoising effect": 0.002244636320659416,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 9,
+      "head": 10,
+      "at": "R",
+      "noising effect": 0.07217286077148366,
+      "95% CI": "[0.06, 0.08]",
+      "denoising effect": 0.17406079033639785,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 11,
+      "head": 2,
+      "at": "R",
+      "noising effect": 0.07085304890545396,
+      "95% CI": "[0.07, 0.08]",
+      "denoising effect": 0.1840901550254842,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 7,
+      "head": 8,
+      "at": "R",
+      "noising effect": 0.06558144705840983,
+      "95% CI": "[0.05, 0.08]",
+      "denoising effect": 0.10092124468500045,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 8,
+      "head": 9,
+      "at": "R",
+      "noising effect": 0.0510772527970865,
+      "95% CI": "[0.05, 0.06]",
+      "denoising effect": 0.06193959504087325,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 8,
+      "head": 0,
+      "at": "R",
+      "noising effect": 0.04805199719216866,
+      "95% CI": "[0.04, 0.05]",
+      "denoising effect": 0.07687797099705176,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 11,
+      "head": 3,
+      "at": "R",
+      "noising effect": 0.0365182773517257,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.07168641648627685,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 7,
+      "head": 1,
+      "at": "R",
+      "noising effect": 0.030223752498149896,
+      "95% CI": "[0.03, 0.04]",
+      "denoising effect": 0.06541818186352179,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 6,
+      "head": 6,
+      "at": "S",
+      "noising effect": 0.030077596059141898,
+      "95% CI": "[0.02, 0.04]",
+      "denoising effect": 0.005264695329471617,
+      "in Q1 top-15": true
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 4,
+      "head": 11,
+      "at": "S",
+      "noising effect": 0.029072223448069624,
+      "95% CI": "[0.02, 0.04]",
+      "denoising effect": -0.0013695470871074955,
+      "in Q1 top-15": false
+    },
+    {
+      "class": "FALSE_START",
+      "layer": 11,
+      "head": 4,
+      "at": "R",
+      "noising effect": 0.027637344710294096,
+      "95% CI": "[0.02, 0.03]",
+      "denoising effect": 0.1225098187664115,
+      "in Q1 top-15": false
+    }
+  ],
+  "head_effect_spearman": {
+    "REPETITION": {
+      "REPETITION": 1.0,
+      "REPAIR": 0.6988630312334845,
+      "FALSE_START": 0.49770968743462896
+    },
+    "REPAIR": {
+      "REPETITION": 0.6988630312334845,
+      "REPAIR": 1.0,
+      "FALSE_START": 0.445454993022282
+    },
+    "FALSE_START": {
+      "REPETITION": 0.4977096874346289,
+      "REPAIR": 0.44545499302228203,
+      "FALSE_START": 1.0
+    }
+  },
+  "selected_sets": {
+    "REPETITION-selected top-10": [
+      [
+        3,
+        0
+      ],
+      [
+        8,
+        8
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        5,
+        9
+      ],
+      [
+        2,
+        9
+      ],
+      [
+        7,
+        10
+      ]
+    ],
+    "REPAIR-selected top-10": [
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        7,
+        2
+      ],
+      [
+        11,
+        8
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        2,
+        6
+      ],
+      [
+        3,
+        0
+      ]
+    ],
+    "FALSE_START-selected top-10": [
+      [
+        11,
+        2
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        8,
+        9
+      ],
+      [
+        8,
+        0
+      ],
+      [
+        11,
+        3
+      ],
+      [
+        4,
+        11
+      ],
+      [
+        6,
+        6
+      ],
+      [
+        11,
+        4
+      ],
+      [
+        7,
+        1
+      ]
+    ],
+    "Q1 template top-10": [
+      [
+        3,
+        0
+      ],
+      [
+        7,
+        1
+      ],
+      [
+        7,
+        8
+      ],
+      [
+        5,
+        5
+      ],
+      [
+        5,
+        0
+      ],
+      [
+        9,
+        10
+      ],
+      [
+        4,
+        3
+      ],
+      [
+        9,
+        8
+      ],
+      [
+        6,
+        0
+      ],
+      [
+        6,
+        6
+      ]
+    ]
+  },
+  "heldout_recall": {
+    "REPETITION (pairs)": {
+      "no ablation": "0.99 [0.96, 1.00]",
+      "REPETITION-selected top-10": "0.68 [0.56, 0.80]",
+      "REPAIR-selected top-10": "0.57 [0.45, 0.71]",
+      "FALSE_START-selected top-10": "0.92 [0.87, 0.97]",
+      "Q1 template top-10": "0.56 [0.44, 0.69]",
+      "random 10 (mean of 20)": "0.97 [0.94, 0.98]"
+    },
+    "REPAIR (pairs)": {
+      "no ablation": "0.94 [0.80, 1.00]",
+      "REPETITION-selected top-10": "0.26 [0.06, 0.55]",
+      "REPAIR-selected top-10": "0.00 [0.00, 0.00]",
+      "FALSE_START-selected top-10": "0.19 [0.08, 0.36]",
+      "Q1 template top-10": "0.03 [0.00, 0.13]",
+      "random 10 (mean of 20)": "0.86 [0.75, 0.95]"
+    },
+    "FALSE_START (pairs)": {
+      "no ablation": "0.92 [0.86, 0.98]",
+      "REPETITION-selected top-10": "0.73 [0.58, 0.87]",
+      "REPAIR-selected top-10": "0.05 [0.00, 0.11]",
+      "FALSE_START-selected top-10": "0.00 [0.00, 0.00]",
+      "Q1 template top-10": "0.27 [0.13, 0.44]",
+      "random 10 (mean of 20)": "0.85 [0.78, 0.93]"
+    },
+    "FILLER_HESITATION": {
+      "no ablation": "1.00 [1.00, 1.00]",
+      "REPETITION-selected top-10": "1.00 [1.00, 1.00]",
+      "REPAIR-selected top-10": "1.00 [1.00, 1.00]",
+      "FALSE_START-selected top-10": "1.00 [1.00, 1.00]",
+      "Q1 template top-10": "1.00 [1.00, 1.00]",
+      "random 10 (mean of 20)": "1.00 [1.00, 1.00]"
+    },
+    "FILLER_BACKCHANNEL": {
+      "no ablation": "0.48 [0.36, 0.60]",
+      "REPETITION-selected top-10": "0.47 [0.36, 0.59]",
+      "REPAIR-selected top-10": "0.47 [0.36, 0.59]",
+      "FALSE_START-selected top-10": "0.47 [0.36, 0.59]",
+      "Q1 template top-10": "0.47 [0.36, 0.59]",
+      "random 10 (mean of 20)": "0.48 [0.36, 0.60]"
+    },
+    "FILLER_DM": {
+      "no ablation": "0.74 [0.65, 0.83]",
+      "REPETITION-selected top-10": "0.74 [0.65, 0.83]",
+      "REPAIR-selected top-10": "0.73 [0.64, 0.82]",
+      "FALSE_START-selected top-10": "0.73 [0.64, 0.82]",
+      "Q1 template top-10": "0.74 [0.65, 0.83]",
+      "random 10 (mean of 20)": "0.73 [0.64, 0.81]"
+    },
+    "PARTIAL_WORD": {
+      "no ablation": "1.00 [1.00, 1.00]",
+      "REPETITION-selected top-10": "1.00 [1.00, 1.00]",
+      "REPAIR-selected top-10": "1.00 [1.00, 1.00]",
+      "FALSE_START-selected top-10": "1.00 [1.00, 1.00]",
+      "Q1 template top-10": "1.00 [1.00, 1.00]",
+      "random 10 (mean of 20)": "1.00 [1.00, 1.00]"
+    },
+    "O false alarm": {
+      "no ablation": "0.02 [0.01, 0.03]",
+      "REPETITION-selected top-10": "0.01 [0.00, 0.01]",
+      "REPAIR-selected top-10": "0.01 [0.00, 0.01]",
+      "FALSE_START-selected top-10": "0.01 [0.00, 0.02]",
+      "Q1 template top-10": "0.01 [0.00, 0.01]",
+      "random 10 (mean of 20)": "0.02 [0.01, 0.02]"
+    }
+  },
+  "heldout_drop": {
+    "REPETITION (pairs)": {
+      "REPETITION-selected top-10": "+0.30 [+0.18, +0.43]",
+      "REPAIR-selected top-10": "+0.42 [+0.28, +0.54]",
+      "FALSE_START-selected top-10": "+0.06 [+0.02, +0.11]",
+      "Q1 template top-10": "+0.43 [+0.29, +0.55]",
+      "random 10 (mean of 20)": "+0.02 [+0.01, +0.03]"
+    },
+    "REPAIR (pairs)": {
+      "REPETITION-selected top-10": "+0.68 [+0.39, +0.89]",
+      "REPAIR-selected top-10": "+0.94 [+0.80, +1.00]",
+      "FALSE_START-selected top-10": "+0.74 [+0.56, +0.87]",
+      "Q1 template top-10": "+0.90 [+0.75, +1.00]",
+      "random 10 (mean of 20)": "+0.07 [+0.02, +0.12]"
+    },
+    "FALSE_START (pairs)": {
+      "REPETITION-selected top-10": "+0.19 [+0.09, +0.30]",
+      "REPAIR-selected top-10": "+0.86 [+0.81, +0.93]",
+      "FALSE_START-selected top-10": "+0.92 [+0.86, +0.98]",
+      "Q1 template top-10": "+0.64 [+0.50, +0.78]",
+      "random 10 (mean of 20)": "+0.07 [+0.02, +0.11]"
+    },
+    "FILLER_HESITATION": {
+      "REPETITION-selected top-10": "+0.00 [+0.00, +0.00]",
+      "REPAIR-selected top-10": "+0.00 [+0.00, +0.00]",
+      "FALSE_START-selected top-10": "+0.00 [+0.00, +0.00]",
+      "Q1 template top-10": "+0.00 [+0.00, +0.00]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    },
+    "FILLER_BACKCHANNEL": {
+      "REPETITION-selected top-10": "+0.01 [+0.00, +0.04]",
+      "REPAIR-selected top-10": "+0.01 [+0.00, +0.04]",
+      "FALSE_START-selected top-10": "+0.01 [+0.00, +0.04]",
+      "Q1 template top-10": "+0.01 [+0.00, +0.04]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    },
+    "FILLER_DM": {
+      "REPETITION-selected top-10": "+0.00 [+0.00, +0.00]",
+      "REPAIR-selected top-10": "+0.01 [+0.00, +0.02]",
+      "FALSE_START-selected top-10": "+0.01 [+0.00, +0.02]",
+      "Q1 template top-10": "+0.00 [+0.00, +0.00]",
+      "random 10 (mean of 20)": "+0.01 [+0.00, +0.02]"
+    },
+    "PARTIAL_WORD": {
+      "REPETITION-selected top-10": "+0.00 [+0.00, +0.00]",
+      "REPAIR-selected top-10": "+0.00 [+0.00, +0.00]",
+      "FALSE_START-selected top-10": "+0.00 [+0.00, +0.00]",
+      "Q1 template top-10": "+0.00 [+0.00, +0.00]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    },
+    "O false alarm": {
+      "REPETITION-selected top-10": "+0.01 [+0.00, +0.02]",
+      "REPAIR-selected top-10": "+0.01 [+0.01, +0.02]",
+      "FALSE_START-selected top-10": "+0.01 [+0.00, +0.02]",
+      "Q1 template top-10": "+0.01 [+0.01, +0.02]",
+      "random 10 (mean of 20)": "+0.00 [+0.00, +0.00]"
+    }
+  }
+}

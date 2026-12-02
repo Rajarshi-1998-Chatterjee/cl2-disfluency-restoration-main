@@ -1,0 +1,151 @@
+n,pattern,cue,rule_repair,tagger_repair,tagger_rep,rule_rep
+2,exact,none,0.0,0.0,1.0,1.0
+2,exact,partial word,0.0,0.042,0.458,0.5
+2,exact,uh,0.0,0.0,1.0,1.0
+2,exact,yeah (not a filler),0.0,0.0,0.0,0.0
+2,exact,you know,0.0,0.0,1.0,1.0
+2,mismatch first,none,0.0,0.0,0.0,0.0
+2,mismatch first,partial word,0.0,0.0,0.0,0.0
+2,mismatch first,uh,0.0,0.0,0.042,0.0
+2,mismatch first,yeah (not a filler),0.0,0.0,0.0,0.0
+2,mismatch first,you know,0.0,0.0,0.0,0.0
+2,mismatch last,none,0.0,0.0,0.0,0.0
+2,mismatch last,partial word,0.5,0.208,0.25,0.0
+2,mismatch last,uh,1.0,1.0,0.0,0.0
+2,mismatch last,yeah (not a filler),0.0,0.0,0.0,0.0
+2,mismatch last,you know,1.0,1.0,0.0,0.0
+2,mismatch last two,none,0.0,0.0,0.0,0.0
+2,mismatch last two,partial word,0.0,0.0,0.042,0.0
+2,mismatch last two,uh,0.0,0.0,0.0,0.0
+2,mismatch last two,yeah (not a filler),0.0,0.0,0.0,0.0
+2,mismatch last two,you know,0.0,0.0,0.083,0.0
+2,mismatch second,none,0.0,0.0,0.0,0.0
+2,mismatch second,partial word,0.458,0.083,0.417,0.042
+2,mismatch second,uh,1.0,1.0,0.0,0.0
+2,mismatch second,yeah (not a filler),0.0,0.0,0.0,0.0
+2,mismatch second,you know,1.0,1.0,0.0,0.0
+2,only first matches,none,0.0,0.0,0.0,0.0
+2,only first matches,partial word,0.5,0.125,0.375,0.0
+2,only first matches,uh,1.0,1.0,0.0,0.0
+2,only first matches,yeah (not a filler),0.0,0.0,0.0,0.0
+2,only first matches,you know,1.0,1.0,0.0,0.0
+3,exact,none,0.0,0.0,0.972,1.0
+3,exact,partial word,0.0,0.389,0.25,0.667
+3,exact,uh,0.0,0.028,0.972,1.0
+3,exact,yeah (not a filler),0.0,0.0,0.0,0.0
+3,exact,you know,0.0,0.0,1.0,1.0
+3,mismatch first,none,0.0,0.0,0.0,0.0
+3,mismatch first,partial word,0.0,0.0,0.0,0.0
+3,mismatch first,uh,0.0,0.0,0.056,0.0
+3,mismatch first,yeah (not a filler),0.0,0.0,0.0,0.0
+3,mismatch first,you know,0.0,0.028,0.0,0.0
+3,mismatch last,none,0.0,0.0,0.0,0.0
+3,mismatch last,partial word,0.667,0.278,0.389,0.0
+3,mismatch last,uh,1.0,1.0,0.0,0.0
+3,mismatch last,yeah (not a filler),0.0,0.0,0.0,0.0
+3,mismatch last,you know,1.0,1.0,0.0,0.0
+3,mismatch last two,none,0.0,0.0,0.028,0.0
+3,mismatch last two,partial word,0.0,0.222,0.0,0.0
+3,mismatch last two,uh,0.0,0.5,0.0,0.0
+3,mismatch last two,yeah (not a filler),0.0,0.0,0.028,0.0
+3,mismatch last two,you know,0.0,0.361,0.0,0.0
+3,mismatch second,none,0.0,0.0,0.056,0.0
+3,mismatch second,partial word,0.667,0.306,0.056,0.0
+3,mismatch second,uh,1.0,0.833,0.028,0.0
+3,mismatch second,yeah (not a filler),0.0,0.0,0.0,0.0
+3,mismatch second,you know,1.0,0.417,0.139,0.0
+3,only first matches,none,0.0,0.0,0.0,0.0
+3,only first matches,partial word,0.0,0.278,0.0,0.0
+3,only first matches,uh,0.0,0.389,0.0,0.0
+3,only first matches,yeah (not a filler),0.0,0.0,0.0,0.0
+3,only first matches,you know,0.0,0.444,0.0,0.0
+4,exact,none,0.0,0.0,0.646,1.0
+4,exact,partial word,0.0,0.521,0.188,0.75
+4,exact,uh,0.0,0.396,0.604,1.0
+4,exact,yeah (not a filler),1.0,0.021,0.0,0.0
+4,exact,you know,0.0,0.312,0.688,1.0
+4,mismatch first,none,0.0,0.0,0.062,0.0
+4,mismatch first,partial word,0.0,0.0,0.021,0.0
+4,mismatch first,uh,0.0,0.0,0.062,0.0
+4,mismatch first,yeah (not a filler),0.0,0.0,0.0,0.0
+4,mismatch first,you know,0.0,0.0,0.0,0.0
+4,mismatch last,none,0.0,0.0,0.125,0.0
+4,mismatch last,partial word,0.75,0.396,0.271,0.0
+4,mismatch last,uh,1.0,0.917,0.062,0.0
+4,mismatch last,yeah (not a filler),0.0,0.0,0.0,0.0
+4,mismatch last,you know,1.0,1.0,0.0,0.0
+4,mismatch last two,none,0.0,0.0,0.0,0.0
+4,mismatch last two,partial word,0.75,0.479,0.0,0.0
+4,mismatch last two,uh,1.0,0.875,0.0,0.0
+4,mismatch last two,yeah (not a filler),0.0,0.0,0.0,0.0
+4,mismatch last two,you know,1.0,0.896,0.0,0.0
+4,mismatch second,none,0.0,0.0,0.0,0.0
+4,mismatch second,partial word,0.75,0.146,0.021,0.0
+4,mismatch second,uh,1.0,0.458,0.062,0.0
+4,mismatch second,yeah (not a filler),0.0,0.0,0.0,0.0
+4,mismatch second,you know,1.0,0.354,0.083,0.0
+4,only first matches,none,0.0,0.0,0.0,0.0
+4,only first matches,partial word,0.0,0.0,0.0,0.0
+4,only first matches,uh,0.0,0.062,0.021,0.0
+4,only first matches,yeah (not a filler),0.0,0.0,0.0,0.0
+4,only first matches,you know,0.0,0.083,0.0,0.0
+5,exact,none,0.8,0.133,0.083,0.0
+5,exact,partial word,0.6,0.583,0.05,0.0
+5,exact,uh,0.8,0.733,0.15,0.0
+5,exact,yeah (not a filler),1.0,0.25,0.0,0.0
+5,exact,you know,0.8,0.983,0.0,0.0
+5,mismatch first,none,0.8,0.05,0.0,0.0
+5,mismatch first,partial word,0.617,0.117,0.0,0.0
+5,mismatch first,uh,0.8,0.067,0.0,0.0
+5,mismatch first,yeah (not a filler),0.0,0.0,0.0,0.0
+5,mismatch first,you know,0.8,0.15,0.0,0.0
+5,mismatch last,none,1.0,0.0,0.033,0.0
+5,mismatch last,partial word,0.8,0.367,0.017,0.0
+5,mismatch last,uh,1.0,0.983,0.0,0.0
+5,mismatch last,yeah (not a filler),0.0,0.0,0.0,0.0
+5,mismatch last,you know,1.0,1.0,0.0,0.0
+5,mismatch last two,none,0.0,0.0,0.0,0.0
+5,mismatch last two,partial word,0.8,0.55,0.0,0.0
+5,mismatch last two,uh,1.0,0.9,0.0,0.0
+5,mismatch last two,yeah (not a filler),0.0,0.0,0.017,0.0
+5,mismatch last two,you know,1.0,0.867,0.017,0.0
+5,mismatch second,none,1.0,0.0,0.017,0.0
+5,mismatch second,partial word,0.8,0.067,0.083,0.0
+5,mismatch second,uh,1.0,0.467,0.017,0.0
+5,mismatch second,yeah (not a filler),0.0,0.0,0.0,0.0
+5,mismatch second,you know,1.0,0.5,0.0,0.0
+5,only first matches,none,0.0,0.0,0.0,0.0
+5,only first matches,partial word,0.0,0.017,0.0,0.0
+5,only first matches,uh,0.0,0.017,0.017,0.0
+5,only first matches,yeah (not a filler),0.0,0.0,0.0,0.0
+5,only first matches,you know,0.0,0.083,0.0,0.0
+6,exact,none,0.833,0.222,0.028,0.0
+6,exact,partial word,0.667,0.5,0.0,0.0
+6,exact,uh,0.833,0.889,0.028,0.0
+6,exact,yeah (not a filler),0.0,0.042,0.0,0.0
+6,exact,you know,0.833,0.611,0.0,0.0
+6,mismatch first,none,0.833,0.042,0.0,0.0
+6,mismatch first,partial word,0.667,0.056,0.0,0.0
+6,mismatch first,uh,0.833,0.0,0.0,0.0
+6,mismatch first,yeah (not a filler),0.0,0.0,0.0,0.0
+6,mismatch first,you know,0.833,0.069,0.014,0.0
+6,mismatch last,none,1.0,0.083,0.0,0.0
+6,mismatch last,partial word,0.833,0.597,0.0,0.0
+6,mismatch last,uh,1.0,0.944,0.0,0.0
+6,mismatch last,yeah (not a filler),0.0,0.0,0.0,0.0
+6,mismatch last,you know,1.0,0.833,0.014,0.0
+6,mismatch last two,none,0.0,0.0,0.014,0.0
+6,mismatch last two,partial word,0.833,0.583,0.014,0.0
+6,mismatch last two,uh,1.0,0.653,0.0,0.0
+6,mismatch last two,yeah (not a filler),0.0,0.0,0.0,0.0
+6,mismatch last two,you know,1.0,0.5,0.014,0.0
+6,mismatch second,none,1.0,0.0,0.0,0.0
+6,mismatch second,partial word,0.833,0.056,0.0,0.0
+6,mismatch second,uh,1.0,0.236,0.014,0.0
+6,mismatch second,yeah (not a filler),0.0,0.0,0.0,0.0
+6,mismatch second,you know,1.0,0.319,0.0,0.0
+6,only first matches,none,0.0,0.0,0.0,0.0
+6,only first matches,partial word,0.0,0.0,0.014,0.0
+6,only first matches,uh,0.0,0.028,0.028,0.0
+6,only first matches,yeah (not a filler),0.0,0.0,0.0,0.0
+6,only first matches,you know,0.0,0.042,0.014,0.0

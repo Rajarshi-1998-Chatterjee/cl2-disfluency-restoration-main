@@ -1,0 +1,46 @@
+# Python / env
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+.cache/
+
+# Data (large / third-party; reproduced by scripts)
+data/raw/
+data/nptel/raw/
+data/nptel/wav16k/
+*.wav
+*.mp3
+*.flac
+
+# Large derived data (rebuilt by scripts/build_processed.py and scripts/build_gaps.py);
+# small stats / spot-check files stay tracked.
+data/processed/*.jsonl.gz
+data/restoration/*.jsonl.gz
+data/restoration/*.meta.json
+data/classification/
+data/gaps/*.jsonl.gz
+data/seq/*.jsonl.gz
+
+# Models / checkpoints
+ckpt/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.pkl
+
+# OS / editor
+.DS_Store
+
+# Course handouts (not part of the repo)
+project-guidelines.pdf
+project-titles.pdf
+
+# Colab result download (installed into ckpt/ by scripts/install_colab_ckpt.sh)
+/main.zip
+
+# Over GitHub's 100 MB per-file limit (kept locally only)
+/v2_pretrained_bert_results.zip

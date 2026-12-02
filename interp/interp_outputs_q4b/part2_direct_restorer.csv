@@ -1,0 +1,6 @@
+,hesitation,discourse marker,repetition,no insertion
+fine-tuned (unchanged),0.15,0.06,0.16,0.87
+attention of layers 10-11 -> base,0.14,0.08,0.27,0.84
+layers 10-11 -> base,0.20,0.17,0.55,0.65
+layers 10-11 -> the other fine-tuned model's,0.10,0.08,0.24,0.85
+base encoder (no fine-tuning),0.15,0.02,0.81,0.00

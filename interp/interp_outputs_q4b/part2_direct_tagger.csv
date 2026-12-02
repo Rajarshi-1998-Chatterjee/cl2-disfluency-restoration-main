@@ -1,0 +1,6 @@
+,FILLER_HESITATION,FILLER_BACKCHANNEL,FILLER_DM,REPETITION,REPAIR,FALSE_START,PARTIAL_WORD
+fine-tuned (unchanged),1.00,0.50,0.75,0.81,0.36,0.65,1.00
+attention of layers 10-11 -> base,1.00,0.50,0.75,0.81,0.38,0.48,1.00
+layers 10-11 -> base,1.00,0.51,0.75,0.83,0.44,0.56,1.00
+layers 10-11 -> the other fine-tuned model's,1.00,0.49,0.72,0.81,0.24,0.21,0.99
+base encoder (no fine-tuning),0.38,0.13,0.53,0.06,0.01,0.00,0.79

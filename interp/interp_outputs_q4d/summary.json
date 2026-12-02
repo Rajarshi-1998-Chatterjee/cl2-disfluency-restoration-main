@@ -1,0 +1,221 @@
+{
+  "four_heads": [
+    [
+      11,
+      2
+    ],
+    [
+      11,
+      3
+    ],
+    [
+      11,
+      4
+    ],
+    [
+      11,
+      8
+    ]
+  ],
+  "tagger_swap_in": [
+    {
+      "index": "unchanged tagger: recall",
+      "FILLER_HESITATION": "1.00",
+      "FILLER_BACKCHANNEL": "0.50",
+      "FILLER_DM": "0.75",
+      "REPETITION": "0.81",
+      "REPAIR": "0.36",
+      "FALSE_START": "0.65",
+      "PARTIAL_WORD": "1.00"
+    },
+    {
+      "index": "drop: the four heads (L11H2, H3, H4, H8) from the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.02 [+0.00, +0.05]",
+      "FALSE_START": "+0.07 [+0.03, +0.11]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "drop: the other 8 heads of layer 11 from the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.01 [+0.00, +0.02]",
+      "FALSE_START": "+0.03 [+0.01, +0.05]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "drop: all 12 heads of layer 11 from the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.02 [+0.00, +0.05]",
+      "FALSE_START": "+0.11 [+0.06, +0.16]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "drop: all 12 heads of layer 10 from the restorer",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.01 [+0.00, +0.02]",
+      "FALSE_START": "+0.07 [+0.03, +0.12]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "drop: 4 random heads of layers 10-11 from the restorer (mean of 10)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.00 [-0.00, +0.00]",
+      "REPAIR": "+0.00 [-0.00, +0.01]",
+      "FALSE_START": "+0.03 [+0.01, +0.05]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "drop: the four heads, query and key only (attention pattern)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "+0.00 [+0.00, +0.00]",
+      "REPAIR": "+0.00 [-0.02, +0.02]",
+      "FALSE_START": "+0.04 [+0.01, +0.09]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    },
+    {
+      "index": "drop: the four heads, value and output only (content)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.00 [+0.00, +0.00]",
+      "REPETITION": "-0.01 [-0.02, +0.00]",
+      "REPAIR": "+0.01 [+0.00, +0.02]",
+      "FALSE_START": "+0.03 [+0.01, +0.05]",
+      "PARTIAL_WORD": "+0.00 [+0.00, +0.00]"
+    }
+  ],
+  "tagger_rescue": [
+    {
+      "index": "unchanged tagger: recall",
+      "FILLER_HESITATION": "1.00",
+      "FILLER_BACKCHANNEL": "0.50",
+      "FILLER_DM": "0.75",
+      "REPETITION": "0.81",
+      "REPAIR": "0.36",
+      "FALSE_START": "0.65",
+      "PARTIAL_WORD": "1.00"
+    },
+    {
+      "index": "drop: tagger with the restorer's layers 10-11 (Q4b variant)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.02 [+0.01, +0.04]",
+      "REPETITION": "-0.01 [-0.02, +0.01]",
+      "REPAIR": "+0.12 [+0.06, +0.19]",
+      "FALSE_START": "+0.45 [+0.36, +0.56]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: restorer's layers 10-11, the tagger's four heads put back",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.02 [+0.01, +0.04]",
+      "REPETITION": "+0.00 [-0.02, +0.01]",
+      "REPAIR": "+0.10 [+0.05, +0.17]",
+      "FALSE_START": "+0.29 [+0.20, +0.40]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: restorer's layers 10-11, all 12 heads of layer 11 put back",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.00 [+0.00, +0.00]",
+      "FILLER_DM": "+0.02 [+0.01, +0.04]",
+      "REPETITION": "+0.00 [-0.02, +0.01]",
+      "REPAIR": "+0.07 [+0.03, +0.14]",
+      "FALSE_START": "+0.22 [+0.14, +0.31]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: restorer's layers 10-11, all 24 attention heads of layers 10-11 put back",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.02]",
+      "FILLER_DM": "+0.02 [+0.01, +0.04]",
+      "REPETITION": "+0.00 [-0.02, +0.01]",
+      "REPAIR": "+0.08 [+0.03, +0.14]",
+      "FALSE_START": "+0.07 [+0.03, +0.12]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: restorer's layers 10-11, 4 random heads of layers 10-11 put back (mean of 10)",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.02 [+0.01, +0.04]",
+      "REPETITION": "-0.00 [-0.02, +0.01]",
+      "REPAIR": "+0.11 [+0.06, +0.18]",
+      "FALSE_START": "+0.39 [+0.30, +0.48]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: restorer's layers 10-11, the tagger's four heads put back, query and key only",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.02 [+0.01, +0.04]",
+      "REPETITION": "-0.01 [-0.02, +0.01]",
+      "REPAIR": "+0.11 [+0.06, +0.19]",
+      "FALSE_START": "+0.39 [+0.31, +0.49]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: restorer's layers 10-11, the tagger's four heads put back, value and output only",
+      "FILLER_HESITATION": "+0.00 [+0.00, +0.00]",
+      "FILLER_BACKCHANNEL": "+0.01 [+0.00, +0.03]",
+      "FILLER_DM": "+0.03 [+0.01, +0.05]",
+      "REPETITION": "+0.00 [-0.02, +0.01]",
+      "REPAIR": "+0.11 [+0.05, +0.17]",
+      "FALSE_START": "+0.37 [+0.28, +0.47]",
+      "PARTIAL_WORD": "+0.01 [+0.00, +0.03]"
+    }
+  ],
+  "restorer_swap": [
+    {
+      "index": "unchanged restorer: recall",
+      "hesitation": "0.15",
+      "discourse marker": "0.06",
+      "repetition": "0.16",
+      "no insertion": "0.87"
+    },
+    {
+      "index": "drop: the tagger's four heads put in",
+      "hesitation": "+0.01 [+0.00, +0.02]",
+      "discourse marker": "-0.01 [-0.02, +0.00]",
+      "repetition": "-0.01 [-0.02, +0.00]",
+      "no insertion": "+0.01 [+0.00, +0.02]"
+    },
+    {
+      "index": "drop: 4 random heads of layers 10-11 from the tagger (mean of 10)",
+      "hesitation": "+0.01 [+0.00, +0.01]",
+      "discourse marker": "-0.01 [-0.02, +0.00]",
+      "repetition": "-0.01 [-0.01, +0.00]",
+      "no insertion": "+0.00 [+0.00, +0.01]"
+    },
+    {
+      "index": "drop: the tagger's layers 10-11 put in",
+      "hesitation": "+0.05 [+0.02, +0.10]",
+      "discourse marker": "-0.02 [-0.06, +0.01]",
+      "repetition": "-0.07 [-0.12, -0.03]",
+      "no insertion": "+0.02 [-0.01, +0.05]"
+    },
+    {
+      "index": "drop: the tagger's layers 10-11, the restorer's four heads put back",
+      "hesitation": "+0.04 [+0.01, +0.08]",
+      "discourse marker": "-0.02 [-0.05, +0.01]",
+      "repetition": "-0.06 [-0.10, -0.02]",
+      "no insertion": "+0.02 [-0.01, +0.05]"
+    }
+  ]
+}
