@@ -56,12 +56,13 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Four questions}
+\begin{frame}[t]{Five questions}
   \begin{enumerate}
     \item How much does the context of a hidden word say?
     \item How well can disfluencies be found when they are written?
     \item Can they be restored once they are removed?
     \item How much does timing add?
+    \item What do the trained models use?
   \end{enumerate}
   \vspace{0.8em}
   \begin{block}{The audio}
@@ -341,6 +342,108 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \end{itemize}
 \end{frame}
 
+\begin{frame}[t]{Looking inside the models}
+  \begin{itemize}
+    \item \textbf{Patching:} copy activations from one input into another and watch the output
+    \item \textbf{Head ablation:} replace a set of heads by their mean, and compare with random heads
+    \item \textbf{Also:} weight comparison, CKA, probes, changing words or time inputs
+    \item \textbf{Models:} fine-tuned tagger and restorer, frozen-BERT tagger, three frozen-BERT restorers
+  \end{itemize}
+  \vspace{0.8em}
+  \begin{block}{Scope}
+    One trained model of each kind, so intervals cover sampling and not training.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{The tagger follows its labelling rules}
+  \begin{itemize}
+    \item About ten attention heads, mostly in layers 7 to 11, mark earlier words as abandoned
+    \item Removing them removes the tag. Fillers and partial words are untouched
+    \item Agreement with the rule on generated sentences: 0.81 repetition, 0.79 repair, 0.87 false start
+    \item Deleting the cue a rule needs removes the tag: a copy, a filler plus a partial restart, a cut-off word plus a clause starter
+    \item Late heads look at the filler (95\% of one head's attention) and the partial word (92\%)
+    \item Early heads in layers 2 to 5 find the copy in a repetition
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Fine-tuning added the rules}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrr}
+    \toprule
+     & Frozen & Fine-tuned \\
+    \midrule
+    Agreement with the rule, repetition & 0.46 & 0.81 \\
+    Agreement with the rule, repair & 0.53 & 0.79 \\
+    Agreement with the rule, false start & 0.51 & 0.87 \\
+    Recall on natural repairs & 0.05 & 0.36 \\
+    Recall on natural false starts & 0.03 & 0.65 \\
+    Repetition recall lost, ten copy heads removed & 0.84 & 0.31--0.43 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.4em}
+  \begin{block}{Message}
+    Pretraining supplies the copy heads (layer 2). Fine-tuning supplies the rules and spreads the work over many more heads.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{The restorer reads the boundary and the next word}
+  \begin{itemize}
+    \item Utterance starts are 7\% of gaps but hold 44\% of the removals. Backchannels are almost all there
+    \item Backchannel AUC: restorer 0.986, a rule on the utterance start 0.977
+    \item Removing the separator between utterances: gap F1 49.1 to 38.7
+    \item Inside utterances it beats a lookup on the next word: AUC 0.882 against 0.807
+    \item Repairs and false starts: the right class is never chosen (0 of 219, 0 of 91)
+    \item A nonce word after a repetition gap removes the copy
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{The restorer with timing detects time gaps}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    Inputs replaced (mean / other gap) & Text & Dur. & Time \\
+    \midrule
+    None & 0.86 & 0.89 & 0.98 \\
+    Both BERT vectors & 0.70 / 0.59 & 0.83 / 0.70 & 0.97 / 0.97 \\
+    Time between words & & & 0.74 / 0.67 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.2em}
+  \begin{itemize}
+    \item AUC for finding the places. The time between words alone has AUC 0.97 to 0.98
+    \item 98\% of removals leave a time gap. So do 9,552 silence-only gaps, against 10,456 with a removed word
+    \item 91\% of the model's false insertions are in silence gaps
+    \item With no time gap it inserts nothing. With a removed word's time gap, 81\% of never-gapped gaps get an insertion
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{The words still matter}
+  \begin{itemize}
+    \item At the same length of time, silences come before \w{so}, \w{well}, \w{but}, \w{and}; removals before \w{it}, \w{i}, \w{a}, \w{of}
+    \item A function word in place of a conjunction raises insertions at silences from 0.24 to 0.65 (time model) and from 0.07 to 0.33 (fine-tuned, text only)
+    \item Time length adds about 4 points of gap F1 and the words about 3, above a 20 ms rule (66.7)
+    \item The fine-tuned restorer never sees time, yet inserts 3.5 times more at silences than elsewhere inside utterances
+  \end{itemize}
+  \vspace{0.8em}
+  \begin{block}{Message}
+    The time gap decides almost everything. The word prior is real in all the restorers.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Two encoders, two solutions}
+  \begin{itemize}
+    \item Weight change from pretrained BERT: 2.7\% (tagger) and 3.2\% (restorer)
+    \item The changes are nearly orthogonal: cosine 0.07 to 0.10 per layer
+    \item Last-layer CKA between the two models: 0.24
+    \item The important heads are different heads. Ablating the other model's top ten acts like random heads
+    \item The tagger's false starts use four layer-11 heads (L11H2, L11H3, L11H4, L11H8) that read the partial word
+  \end{itemize}
+\end{frame}
+
 \begin{frame}[t]{Recognition, not prediction}
   \begin{itemize}
     \item A speech recogniser writes down the words that were spoken.
@@ -363,6 +466,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
         \item Timing comes from the full transcript, so it is optimistic.
         \item One corpus, one split, one run per model. No significance tests.
         \item The ten-fold run was stopped after three folds of tagging.
+        \item Head tests rest on small sets (17 repair pairs) and one model of each kind.
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -383,6 +487,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \item Removed disfluencies are hard to put back (typed F1 16.39).
     \item Speakers have habits. They set how often, not which words.
     \item Timing leaves a trace of the removed word.
+    \item Inside, the tagger follows its rules (added by fine-tuning), and the best restorer mostly detects time gaps.
     \item So restoring disfluencies is mainly recognising them, and the evidence has to come from the speech.
   \end{enumerate}
 \end{frame}

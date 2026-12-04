@@ -32,7 +32,7 @@
 \maketitle
 
 \begin{abstract}
-People hesitate, repeat words and start sentences again. Clean transcripts leave this material out. We ask whether a model can put it back when it sees only the clean text. We work with 3.1 million words of telephone conversation from Switchboard. When the disfluencies are written in the transcript, a fine-tuned BERT model finds them with an F1 of 94.45. When they are removed, the F1 for restoring the right word with the right type is only 16.39. Speakers do have habits, and a text model can estimate how likely it is that something was removed at a given point. It is seldom right about the words. The durations of the neighbouring words help a little. The time left between words helps much more, mainly because a removed word leaves its time behind. Our results suggest that disfluencies have to be recognised from the speech itself.
+People hesitate, repeat words and start sentences again. Clean transcripts leave this material out. We ask whether a model can put it back when it sees only the clean text. We work with 3.1 million words of telephone conversation from Switchboard. When the disfluencies are written in the transcript, a fine-tuned BERT model finds them with an F1 of 94.45. When they are removed, the F1 for restoring the right word with the right type is only 16.39. Speakers do have habits, and a text model can estimate how likely it is that something was removed at a given point. It is seldom right about the words. The durations of the neighbouring words help a little. The time left between words helps much more, mainly because a removed word leaves its time behind. We then open the models. The tagger follows its labelling rules and the frozen-BERT tagger does not, so fine-tuning added the rules. The restorer relies on the utterance boundary and the next word. The restorer with the time between words is mostly a detector of time gaps, and about nine in ten of its false insertions fall in silences. Our results suggest that disfluencies have to be recognised from the speech itself.
 \end{abstract}
 
 \section{Introduction}
@@ -53,11 +53,11 @@ We find a large gap between the two tasks. When the disfluent words are present,
 
 We then look for the reason. A speaker is fairly consistent in how often they hesitate or repeat. A text model can also estimate the chance of a removal at a given point, and this estimate agrees well with what we observe. The difficulty lies in the next step. Even where a removal is likely, the removed words are usually different from the expected ones. Information about timing helps, and it helps most when it keeps a trace of the missing word.
 
-Our reading is that restoring disfluencies is a recognition task. A speech recogniser writes down the words that were spoken, and its evidence is the sound. We argue that disfluencies need the same kind of evidence. The surrounding text can say where a speaker might have hesitated. It says little about whether they did, or what they said.
+We also look inside the models. The tagger has learned the rules that made its labels, and the best restorer mostly reads the gaps left in time by deleted words. Our reading is that restoring disfluencies is a recognition task. A speech recogniser writes down the words that were spoken, and its evidence is the sound. We argue that disfluencies need the same kind of evidence. The surrounding text can say where a speaker might have hesitated. It says little about whether they did, or what they said.
 
 \subsection{Questions}
 
-We ask four questions, and each one gives the model a different view of the speech. First, how much does the context around a hidden word say about whether it is disfluent? Here we also test the surprisal, locality and duration features studied by \citet{dammalapati2021}. Second, how well can disfluencies be found when they are written in the transcript? Third, can they be restored once they are removed? Fourth, how much does information about timing add? Our proposal also planned to compare phones recognised from audio with the phones of the transcript. The release of Switchboard that we use has no audio, so we could not test this fairly and we leave it for later work.\footnote{\raggedright Code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}. Models and data: \url{https://huggingface.co/imradhe} (access approved by hand).}
+We ask five questions. The first four give the model a different view of the speech. First, how much does the context around a hidden word say about whether it is disfluent? Here we also test the surprisal, locality and duration features studied by \citet{dammalapati2021}. Second, how well can disfluencies be found when they are written in the transcript? Third, can they be restored once they are removed? Fourth, how much does information about timing add? Fifth, once the models are trained, what do they use to reach their answers? Our proposal also planned to compare phones recognised from audio with the phones of the transcript. The release of Switchboard that we use has no audio, so we could not test this fairly and we leave it for later work.\footnote{\raggedright Code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}. Models and data: \url{https://huggingface.co/imradhe} (access approved by hand).}
 
 \section{Background}
 
@@ -457,6 +457,76 @@ Text vectors & \rem{and know} and \rem{uh they} do they just paper train it or s
 \label{tab:examples}
 \end{table*}
 
+\section{What the models use}
+
+To see how the models reach their answers, we opened the fine-tuned tagger and restorer, the frozen-BERT tagger and the three frozen-BERT restorers (text only, durations, and time between words). The tests run on generated sentences, on test utterances, and on all 2,952 test windows of the restoration task with their utterance boundaries. The code and the full tables are in the repository.
+
+\subsection{Tests}
+
+Activation patching copies the internal activations from one input into another and watches how the output changes \citep{vig2020,meng2022}. We use it on pairs of sentences in which only the restart differs. Head ablation replaces the output of a set of attention heads by its mean, and we compare the effect with the same number of random heads \citep{michel2019,voita2019}. We also compare the weights of the models and their layers with linear CKA \citep{kornblith2019}, fit linear probes, and change the input words or the time features to see how the output moves. Each model was trained once, so the intervals cover sampling and not training.
+
+\subsection{The tagger follows its labelling rules}
+
+The tagger needs the words that come after a repeated or abandoned stretch. About ten attention heads, mostly in layers 7 to 11, mark the earlier words as abandoned. Removing them removes the tag and leaves fillers and partial words alone. The labels come from rules, and the tagger follows them. On generated sentences it agrees with the rule in 81\% of the cases for repetitions, 79\% for repairs and 87\% for false starts. Deleting the cue that a rule depends on removes the tag: a copy for a repetition, a filler and a partly matching restart for a repair, a cut-off word and a clause starter for a false start. In the late layers one head puts 95\% of its attention on the filler of a repair, and another puts 92\% on the partial word of a false start. Repetitions use early heads in layers 2 to 5 that find the earlier copy. Only 17 repair pairs could be tested at head level, so the repair results are the weakest.
+
+\subsection{Fine-tuning added the rules}
+
+The frozen-BERT tagger has the same labels and inputs but an encoder that is not trained, so it shows what fine-tuning added (Table~\ref{tab:frozenint}). It does not follow the rules. It tags a repeated function word (\w{the the}, 1.00) but rarely a repeated content word (\w{went went}, 0.08), and a filler between the two copies disturbs it, which the rule ignores. On natural text it finds 5\% of the repairs and 3\% of the false starts, against 36\% and 65\% for the fine-tuned tagger. The early copy heads of layer 2 are already in pretrained BERT, and they lead the lists of both taggers. But the ten heads chosen for repetition remove 0.84 of the frozen tagger's repetition recall and only 0.31 to 0.43 for the fine-tuned tagger. Fine-tuning kept these heads and spread the work over many more. In short, pretraining supplies the copy matching, and fine-tuning supplies the rules.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+ & Frozen & Fine-tuned \\
+\midrule
+Agreement with the rule, repetition & 0.46 & 0.81 \\
+Agreement with the rule, repair & 0.53 & 0.79 \\
+Agreement with the rule, false start & 0.51 & 0.87 \\
+Recall on natural repairs & 0.05 & 0.36 \\
+Recall on natural false starts & 0.03 & 0.65 \\
+Repetition recall lost when ten copy heads are removed & 0.84 & 0.31--0.43 \\
+\bottomrule
+\end{tabular}
+\caption{The frozen-BERT tagger against the fine-tuned tagger, on generated sentences and on spot-check text.}
+\label{tab:frozenint}
+\end{table}
+
+\subsection{The restorer reads the utterance boundary and the next word}
+
+On all test windows the interpretation code reproduces the reported scores (gap F1 49.14, typed word F1 16.39). Utterance starts are 7\% of the gaps but hold 44\% of the removals, and backchannels are almost all there (1,251 of 1,266). The area under the ROC curve (AUC) of the restorer for backchannels is 0.986, and a rule that looks only at the utterance start gets 0.977. Taking out the separator between utterances lowers the gap F1 from 49.1 to 38.7. Inside utterances the restorer beats a lookup on the next word (AUC 0.882 against 0.807), mostly through the nearest words. What it inserts is weak. For repairs and false starts it never chooses the right class (0 of 219 and 0 of 91 gaps), and it copies a following word only if that word is a real word: a nonce word after a repetition gap removes the copy. A few mid-layer heads matter for the few correct insertions, and they are not the tagger's heads.
+
+\subsection{The restorer with timing detects time gaps}
+
+The restorer with the time between words is the best one (gap F1 73.74). Replacing its time inputs, by their mean or by the values of other gaps, lowers its AUC for finding the places from 0.98 to between 0.67 and 0.74, below the 0.86 of the text-only classifier, while replacing both BERT vectors changes it by 0.01 (Table~\ref{tab:pauseint}). The time between the words alone has an AUC of 0.97 to 0.98.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrr}
+\toprule
+Inputs replaced & Text & Dur. & Time \\
+\midrule
+None & 0.86 & 0.89 & 0.98 \\
+Both BERT vectors & 0.70 / 0.59 & 0.83 / 0.70 & 0.97 / 0.97 \\
+Time between words & & & 0.74 / 0.67 \\
+All timing inputs & & 0.86 / 0.83 & 0.70 / 0.63 \\
+\bottomrule
+\end{tabular}
+\caption{AUC for finding the places where something was removed, when a group of inputs is replaced by its mean or by the values of another gap (shown as mean / other gap). Dur. is the classifier with durations and Time the one with durations and the time between words.}
+\label{tab:pauseint}
+\end{table}
+
+The reason is the trace. Of the gaps with a removal, 98\% have time between the two kept words (10,456 of 10,631), because the deleted word keeps its time. But time also stays where nothing was removed. In the test set 9,552 gaps hold only silence and 587 only a noise marker, against 10,456 with a removed word, and 91\% of the false insertions of the model fall in silence gaps. When we give a gap the time inputs of another gap, the effect is clear. With no time between the words the model inserts nothing, whatever the words are. With the time of a removed word, 81\% of the gaps that had no time gap get an insertion. A rule that inserts wherever the time exceeds 20 milliseconds gets a gap F1 of 66.7, and the tuned thresholds of Table~\ref{tab:timing} get 71.5, against 73.7 for the model. Of the 7 points above the 20 millisecond rule, about 4 come from how long the time is and about 3 from the words.
+
+The words still matter. At the same length of time the model separates removals from silences mainly through the next word. Silences come in front of conjunctions and discourse starters (\w{so}, \w{well}, \w{but}, \w{and}), and removed words in front of pronouns and function words (\w{it}, \w{i}, \w{a}, \w{of}). Replacing the next word by a function word raises the share of insertions at silences before a conjunction from 0.24 to 0.65 for this model, and from 0.07 to 0.33 for the fine-tuned text-only restorer. The word prior is real in all the restorers. The fine-tuned restorer never sees time, yet it inserts 3.5 times more often at silences inside utterances than where there is no time gap (0.16 against 0.04), because silences fall at the places where fillers are likely anyway.
+
+\subsection{Two encoders, two solutions}
+
+Both fine-tuned encoders stay close to pretrained BERT (relative weight change 2.7\% for the tagger and 3.2\% for the restorer), but they move in nearly orthogonal directions (cosine 0.07 to 0.10 per layer), and their last layers differ (CKA 0.24). Their important heads are different heads, and ablating the other model's top ten does about what random heads do, with one exception: the restorer's heads dent the tagger's repair recall. The tagger's false-start computation uses four heads in layer 11 (L11H2, L11H3, L11H4, L11H8) that read the partial word, and they are not needed by the restorer.
+
 \section{Discussion}
 
 \subsection{Why the text is not enough}
@@ -469,7 +539,7 @@ Disfluencies are far from random. They follow patterns, and our models learn som
 
 Speech recognition offers a useful comparison. A recogniser writes down the words that were spoken. If we deleted words from a transcript and asked a language model to guess them back, we would expect many errors, even where some guesses are far more likely than others. Disfluencies make this problem harder still. They are mostly optional, and the speaker could have left them out or said them another way. A text model that restores them is guessing from habit.
 
-Our results fit this view. The model does well when the words are in front of it and poorly when it has to supply them. It improves when it is given some trace of what happened in time, and most when that trace comes close to the missing word itself. We expect that reliable restoration needs the sound.
+The inside view fits this too. The best restorer is mostly a detector of the time gaps that deleted words leave behind, and the text-only restorers rely on the utterance start and on which word comes next. Our results fit this view. The model does well when the words are in front of it and poorly when it has to supply them. It improves when it is given some trace of what happened in time, and most when that trace comes close to the missing word itself. We expect that reliable restoration needs the sound.
 
 \subsection{What text models can still do}
 
@@ -489,13 +559,17 @@ Several classes are derived by rules, and some rules read pauses and durations. 
 
 All word times come from an alignment of the full transcript, so the results with the time between words are optimistic. Utterance boundaries follow the segmentation of the corpus, which also used the audio, and utterances made only of deleted words leave no boundary behind.
 
+\subsection{Interpretation}
+
+The tests on heads rest on small sets: 17 repair pairs, spot-check text that may overlap the training data, and one trained model of each kind. Ablation and patching show what the models use in these inputs and not that no other route exists. The probes show what is linearly available, not what is used. The substituted words in the word-class test can make the text ungrammatical, and the replaced word keeps its original duration inputs. The notebooks and scripts that make the numbers are in the repository.
+
 \subsection{Scope and design}
 
 We study one corpus of English telephone speech from the early 1990s. Claims about other settings rest on earlier work. The release has no speaker identities, so a side stands for one speaker in one call. The restorers predict at most three words per gap, while 9\% of the test gaps with a removal hold more. Apart from the hidden-word task, each model was trained once on one split, and we ran no significance tests.
 
 \section{Conclusion}
 
-A fine-tuned BERT model finds written disfluencies well and restores removed ones poorly. Speakers have steady habits, and a model can estimate the chance of a removal, but the removed words are rarely the expected ones. The durations of neighbouring words help a little, and the time left behind by a deleted word helps much more. We conclude that restoring disfluencies is mainly a matter of recognising them, and that the evidence for this has to come from the speech.
+A fine-tuned BERT model finds written disfluencies well and restores removed ones poorly. Speakers have steady habits, and a model can estimate the chance of a removal, but the removed words are rarely the expected ones. The durations of neighbouring words help a little, and the time left behind by a deleted word helps much more. Inside the models, the tagger follows the rules that made its labels, which fine-tuning added, and the best restorer mostly reads the gaps that deleted words leave in time. We conclude that restoring disfluencies is mainly a matter of recognising them, and that the evidence for this has to come from the speech.
 
 \bibliography{references}
 
