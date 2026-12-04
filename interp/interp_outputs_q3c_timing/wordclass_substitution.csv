@@ -1,0 +1,17 @@
+gaps,n,model,original,same-class word,other-class word
+silence before a conjunction/discourse starter,1108,text,0.27256317689530685,0.3285198555956679,0.5568592057761733
+silence before a conjunction/discourse starter,1108,duration,0.2806859205776173,0.2833935018050541,0.4936823104693141
+silence before a conjunction/discourse starter,1108,pause,0.24097472924187727,0.26263537906137185,0.6471119133574007
+silence before a conjunction/discourse starter,1108,finetuned,0.07129963898916968,0.09025270758122744,0.3285198555956679
+removed-word gaps before a conjunction/discourse starter,349,text,0.4871060171919771,0.42406876790830944,0.6303724928366762
+removed-word gaps before a conjunction/discourse starter,349,duration,0.44412607449856734,0.3753581661891118,0.5873925501432665
+removed-word gaps before a conjunction/discourse starter,349,pause,0.6532951289398281,0.5702005730659025,0.8710601719197708
+removed-word gaps before a conjunction/discourse starter,349,finetuned,0.18911174785100288,0.166189111747851,0.38108882521489973
+silence before a pronoun/function word,804,text,0.5808457711442786,0.6442786069651741,0.5472636815920398
+silence before a pronoun/function word,804,duration,0.6592039800995025,0.6467661691542289,0.513681592039801
+silence before a pronoun/function word,804,pause,0.7388059701492538,0.7587064676616916,0.4689054726368159
+silence before a pronoun/function word,804,finetuned,0.32338308457711445,0.3818407960199005,0.3781094527363184
+removed-word gaps before a pronoun/function word,1328,text,0.6001506024096386,0.6792168674698795,0.6521084337349398
+removed-word gaps before a pronoun/function word,1328,duration,0.6950301204819277,0.6287650602409639,0.5850903614457831
+removed-word gaps before a pronoun/function word,1328,pause,0.9420180722891566,0.9329819277108434,0.7477409638554217
+removed-word gaps before a pronoun/function word,1328,finetuned,0.411144578313253,0.44653614457831325,0.46987951807228917

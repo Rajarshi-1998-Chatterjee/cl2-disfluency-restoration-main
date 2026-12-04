@@ -1,0 +1,7 @@
+swap,n,before,after
+removed <- pause of a random silence gap,5822,0.863105462040536,0.7288560632085195
+removed <- no time gap,5822,0.863105462040536,0.0
+silence <- pause of a random removed gap,6544,0.5024449877750611,0.6767726161369192
+silence <- no time gap,6544,0.5024449877750611,0.0
+no time gap <- pause of a random removed gap,93181,0.0,0.8098002811732006
+no time gap <- pause of a random silence gap,93181,0.0,0.6643951020057737

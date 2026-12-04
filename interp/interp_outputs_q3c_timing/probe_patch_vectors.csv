@@ -1,0 +1,3 @@
+patch,n,before,vector before replaced,vector after replaced,vector both replaced
+removed-word gaps <- vectors of a length-matched silence gap,5822,0.863105462040536,0.8308714073056224,0.7540364136035728,0.6883659681667239
+silence gaps <- vectors of a length-matched removed-word gap,6544,0.5024449877750611,0.5623471882640586,0.6044213528932355,0.6906071719641401

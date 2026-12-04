@@ -1,0 +1,25 @@
+gaps,condition,variant,pointer rate,inserts anything,n
+repetition gaps (gold copy),original,text,0.214,0.492,500
+repetition gaps (gold copy),original,duration,0.386,0.538,500
+repetition gaps (gold copy),original,pause,0.748,0.904,500
+repetition gaps (gold copy),after: common word,text,0.276,0.64,500
+repetition gaps (gold copy),after: common word,duration,0.338,0.516,500
+repetition gaps (gold copy),after: common word,pause,0.668,0.892,500
+repetition gaps (gold copy),after: nonce word,text,0.026,0.682,500
+repetition gaps (gold copy),after: nonce word,duration,0.042,0.372,500
+repetition gaps (gold copy),after: nonce word,pause,0.304,0.782,500
+repetition gaps (gold copy),before: nonce word,text,0.2878464818763326,0.6012793176972282,469
+repetition gaps (gold copy),before: nonce word,duration,0.44776119402985076,0.5458422174840085,469
+repetition gaps (gold copy),before: nonce word,pause,0.7846481876332623,0.9147121535181236,469
+gaps without insertion,original,text,0.04,0.138,500
+gaps without insertion,original,duration,0.052,0.102,500
+gaps without insertion,original,pause,0.018,0.04,500
+gaps without insertion,after: common word,text,0.134,0.432,500
+gaps without insertion,after: common word,duration,0.144,0.208,500
+gaps without insertion,after: common word,pause,0.024,0.036,500
+gaps without insertion,after: nonce word,text,0.008,0.446,500
+gaps without insertion,after: nonce word,duration,0.0,0.106,500
+gaps without insertion,after: nonce word,pause,0.002,0.032,500
+gaps without insertion,before: nonce word,text,0.12,0.302,500
+gaps without insertion,before: nonce word,duration,0.094,0.122,500
+gaps without insertion,before: nonce word,pause,0.024,0.038,500

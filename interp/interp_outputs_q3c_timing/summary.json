@@ -1,0 +1,311 @@
+{
+ "reproduction": [
+  {
+   "variant": "text",
+   "bias": 3.0,
+   "gap_F1": 0.427,
+   "gap_P": 0.307,
+   "gap_R": 0.701,
+   "typed_F1": 0.149,
+   "project gap F1": 0.4269,
+   "project typed F1": 0.1487,
+   "AUC (where)": 0.864
+  },
+  {
+   "variant": "duration",
+   "bias": 2.5,
+   "gap_F1": 0.485,
+   "gap_P": 0.367,
+   "gap_R": 0.716,
+   "typed_F1": 0.179,
+   "project gap F1": 0.4852,
+   "project typed F1": 0.17920000000000003,
+   "AUC (where)": 0.894
+  },
+  {
+   "variant": "pause",
+   "bias": 1.5,
+   "gap_F1": 0.737,
+   "gap_P": 0.655,
+   "gap_R": 0.844,
+   "typed_F1": 0.303,
+   "project gap F1": 0.7373999999999999,
+   "project typed F1": 0.3029,
+   "AUC (where)": 0.981
+  }
+ ],
+ "attribution_mean": {
+  "text|vector before": {
+   "dF1": 0.026,
+   "dAUC": -0.025
+  },
+  "text|vector after": {
+   "dF1": 0.021,
+   "dAUC": -0.045
+  },
+  "text|both vectors": {
+   "dF1": 0.067,
+   "dAUC": -0.162
+  },
+  "text|start flag": {
+   "dF1": -0.01,
+   "dAUC": -0.002
+  },
+  "duration|vector before": {
+   "dF1": -0.082,
+   "dAUC": -0.02
+  },
+  "duration|vector after": {
+   "dF1": -0.127,
+   "dAUC": -0.038
+  },
+  "duration|both vectors": {
+   "dF1": -0.288,
+   "dAUC": -0.066
+  },
+  "duration|start flag": {
+   "dF1": -0.018,
+   "dAUC": -0.004
+  },
+  "duration|duration, word after": {
+   "dF1": -0.025,
+   "dAUC": -0.006
+  },
+  "duration|duration, word before": {
+   "dF1": -0.012,
+   "dAUC": -0.026
+  },
+  "duration|all timing": {
+   "dF1": -0.04,
+   "dAUC": -0.036
+  },
+  "pause|vector before": {
+   "dF1": -0.022,
+   "dAUC": -0.004
+  },
+  "pause|vector after": {
+   "dF1": -0.036,
+   "dAUC": -0.005
+  },
+  "pause|both vectors": {
+   "dF1": -0.168,
+   "dAUC": -0.009
+  },
+  "pause|start flag": {
+   "dF1": 0.002,
+   "dAUC": -0.0
+  },
+  "pause|duration, word after": {
+   "dF1": -0.003,
+   "dAUC": -0.0
+  },
+  "pause|duration, word before": {
+   "dF1": -0.016,
+   "dAUC": -0.003
+  },
+  "pause|pause": {
+   "dF1": -0.737,
+   "dAUC": -0.242
+  },
+  "pause|all timing": {
+   "dF1": -0.737,
+   "dAUC": -0.283
+  }
+ },
+ "pointer": [
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "original",
+   "variant": "text",
+   "pointer rate": 0.214,
+   "inserts anything": 0.492,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "original",
+   "variant": "duration",
+   "pointer rate": 0.386,
+   "inserts anything": 0.538,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "original",
+   "variant": "pause",
+   "pointer rate": 0.748,
+   "inserts anything": 0.904,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "after: common word",
+   "variant": "text",
+   "pointer rate": 0.276,
+   "inserts anything": 0.64,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "after: common word",
+   "variant": "duration",
+   "pointer rate": 0.338,
+   "inserts anything": 0.516,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "after: common word",
+   "variant": "pause",
+   "pointer rate": 0.668,
+   "inserts anything": 0.892,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "after: nonce word",
+   "variant": "text",
+   "pointer rate": 0.026,
+   "inserts anything": 0.682,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "after: nonce word",
+   "variant": "duration",
+   "pointer rate": 0.042,
+   "inserts anything": 0.372,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "after: nonce word",
+   "variant": "pause",
+   "pointer rate": 0.304,
+   "inserts anything": 0.782,
+   "n": 500
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "before: nonce word",
+   "variant": "text",
+   "pointer rate": 0.2878464818763326,
+   "inserts anything": 0.6012793176972282,
+   "n": 469
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "before: nonce word",
+   "variant": "duration",
+   "pointer rate": 0.44776119402985076,
+   "inserts anything": 0.5458422174840085,
+   "n": 469
+  },
+  {
+   "gaps": "repetition gaps (gold copy)",
+   "condition": "before: nonce word",
+   "variant": "pause",
+   "pointer rate": 0.7846481876332623,
+   "inserts anything": 0.9147121535181236,
+   "n": 469
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "original",
+   "variant": "text",
+   "pointer rate": 0.04,
+   "inserts anything": 0.138,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "original",
+   "variant": "duration",
+   "pointer rate": 0.052,
+   "inserts anything": 0.102,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "original",
+   "variant": "pause",
+   "pointer rate": 0.018,
+   "inserts anything": 0.04,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "after: common word",
+   "variant": "text",
+   "pointer rate": 0.134,
+   "inserts anything": 0.432,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "after: common word",
+   "variant": "duration",
+   "pointer rate": 0.144,
+   "inserts anything": 0.208,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "after: common word",
+   "variant": "pause",
+   "pointer rate": 0.024,
+   "inserts anything": 0.036,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "after: nonce word",
+   "variant": "text",
+   "pointer rate": 0.008,
+   "inserts anything": 0.446,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "after: nonce word",
+   "variant": "duration",
+   "pointer rate": 0.0,
+   "inserts anything": 0.106,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "after: nonce word",
+   "variant": "pause",
+   "pointer rate": 0.002,
+   "inserts anything": 0.032,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "before: nonce word",
+   "variant": "text",
+   "pointer rate": 0.12,
+   "inserts anything": 0.302,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "before: nonce word",
+   "variant": "duration",
+   "pointer rate": 0.094,
+   "inserts anything": 0.122,
+   "n": 500
+  },
+  {
+   "gaps": "gaps without insertion",
+   "condition": "before: nonce word",
+   "variant": "pause",
+   "pointer rate": 0.024,
+   "inserts anything": 0.038,
+   "n": 500
+  }
+ ],
+ "gaps": 117034,
+ "windows": 2952
+}

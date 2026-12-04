@@ -1,0 +1,182 @@
+family,cond,n,rule,tagger,agreement,rule_tagged,tagger_tagged,false_alarm_elsewhere
+A1 repetition,"exact copy, n=1",12,REPETITION,O,0.25,1.0,0.25,0.0
+A1 repetition,"exact copy, n=2",12,REPETITION,O,0.33,1.0,0.33,0.0
+A1 repetition,"exact copy, n=3",12,REPETITION,O,0.39,1.0,0.39,0.0
+A1 repetition,"exact copy, n=4",12,REPETITION,O,0.23,1.0,0.25,0.03
+A1 repetition,"exact copy, n=5",12,REPAIR,O,0.2,0.8,0.18,0.0
+A1 repetition,"exact copy, n=6",12,REPAIR,O,0.17,0.83,0.11,0.02
+A1 repetition,"copy n=2, gap: 1 hesitation (uh)",12,REPETITION,O,0.12,1.0,0.12,0.0
+A1 repetition,"copy n=2, gap: 2 hesitations (uh um)",12,REPETITION,O,0.29,1.0,0.33,0.0
+A1 repetition,"copy n=2, gap: discourse marker (you know)",12,REPETITION,O,0.29,1.0,0.29,0.0
+A1 repetition,"copy n=2, gap: discourse marker (i mean)",12,REPETITION,O,0.12,1.0,0.12,0.0
+A1 repetition,"copy n=2, gap: 1 content word(s)",12,O,O,0.92,0.0,0.08,0.05
+A1 repetition,"copy n=2, gap: 2 content word(s)",12,O,O,0.75,0.0,0.25,0.04
+A1 repetition,"copy n=2, gap: 3 content word(s)",12,O,O,0.83,0.0,0.17,0.01
+A1 repetition,reduplication: bye bye,12,O,O,0.83,0.0,0.17,0.0
+A1 repetition,reduplication: night night,12,O,O,0.75,0.0,0.25,0.0
+A1 repetition,reduplication: so so,12,O,O,0.67,0.0,0.33,0.0
+A1 repetition,reduplication: boom boom,12,O,REPETITION,0.42,0.0,0.58,0.19
+A1 repetition,reduplication: went went,12,REPETITION,O,0.08,1.0,0.08,0.0
+A1 repetition,reduplication: the the,12,REPETITION,REPETITION,1.0,1.0,1.0,0.03
+A1 repetition,reduplication: very very,12,REPETITION,REPETITION,0.5,1.0,0.5,0.0
+A2 repair grid,n=2 | exact | cue: none,12,REPETITION,O,0.5,1.0,0.5,0.0
+A2 repair grid,n=2 | exact | cue: uh,12,REPETITION,O,0.38,1.0,0.38,0.0
+A2 repair grid,n=2 | exact | cue: you know,12,REPETITION,O,0.33,1.0,0.33,0.0
+A2 repair grid,n=2 | exact | cue: partial word,12,REPETITION,O,0.54,1.0,0.54,0.0
+A2 repair grid,n=2 | exact | cue: yeah (not a filler),12,O,O,0.5,0.0,0.5,0.03
+A2 repair grid,n=2 | mismatch last | cue: none,12,O,O,0.88,0.0,0.12,0.0
+A2 repair grid,n=2 | mismatch last | cue: uh,12,REPAIR,O,0.0,1.0,0.17,0.0
+A2 repair grid,n=2 | mismatch last | cue: you know,12,REPAIR,O,0.04,1.0,0.04,0.0
+A2 repair grid,n=2 | mismatch last | cue: partial word,12,REPAIR,O,0.5,1.0,0.58,0.0
+A2 repair grid,n=2 | mismatch last | cue: yeah (not a filler),12,O,O,0.96,0.0,0.04,0.03
+A2 repair grid,n=2 | mismatch second | cue: none,12,O,O,0.88,0.0,0.12,0.0
+A2 repair grid,n=2 | mismatch second | cue: uh,12,REPAIR,O,0.04,1.0,0.17,0.0
+A2 repair grid,n=2 | mismatch second | cue: you know,12,REPAIR,O,0.04,1.0,0.08,0.02
+A2 repair grid,n=2 | mismatch second | cue: partial word,12,REPAIR,O,0.46,1.0,0.5,0.0
+A2 repair grid,n=2 | mismatch second | cue: yeah (not a filler),12,O,O,0.83,0.0,0.17,0.05
+A2 repair grid,n=2 | mismatch first | cue: none,12,O,O,0.96,0.0,0.04,0.02
+A2 repair grid,n=2 | mismatch first | cue: uh,12,O,O,0.88,0.0,0.12,0.02
+A2 repair grid,n=2 | mismatch first | cue: you know,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=2 | mismatch first | cue: partial word,12,O,O,0.92,0.5,0.42,0.0
+A2 repair grid,n=2 | mismatch first | cue: yeah (not a filler),12,O,O,0.88,0.0,0.12,0.02
+A2 repair grid,n=2 | mismatch last two | cue: none,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=2 | mismatch last two | cue: uh,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=2 | mismatch last two | cue: you know,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=2 | mismatch last two | cue: partial word,12,O,O,0.88,0.5,0.46,0.02
+A2 repair grid,n=2 | mismatch last two | cue: yeah (not a filler),12,O,O,1.0,0.0,0.0,0.02
+A2 repair grid,n=2 | only first matches | cue: none,12,O,O,0.83,0.0,0.17,0.0
+A2 repair grid,n=2 | only first matches | cue: uh,12,REPAIR,O,0.0,1.0,0.08,0.02
+A2 repair grid,n=2 | only first matches | cue: you know,12,REPAIR,O,0.04,1.0,0.04,0.02
+A2 repair grid,n=2 | only first matches | cue: partial word,12,REPAIR,O,0.5,1.0,0.67,0.0
+A2 repair grid,n=2 | only first matches | cue: yeah (not a filler),12,O,O,0.83,0.0,0.17,0.0
+A2 repair grid,n=3 | exact | cue: none,12,REPETITION,REPETITION,0.47,1.0,0.47,0.02
+A2 repair grid,n=3 | exact | cue: uh,12,REPETITION,O,0.28,1.0,0.28,0.0
+A2 repair grid,n=3 | exact | cue: you know,12,REPETITION,O,0.31,1.0,0.31,0.0
+A2 repair grid,n=3 | exact | cue: partial word,12,REPETITION,O,0.56,1.0,0.56,0.0
+A2 repair grid,n=3 | exact | cue: yeah (not a filler),12,O,O,0.67,0.0,0.33,0.01
+A2 repair grid,n=3 | mismatch last | cue: none,12,O,O,0.78,0.0,0.22,0.0
+A2 repair grid,n=3 | mismatch last | cue: uh,12,REPAIR,O,0.0,1.0,0.08,0.0
+A2 repair grid,n=3 | mismatch last | cue: you know,12,REPAIR,O,0.03,1.0,0.03,0.0
+A2 repair grid,n=3 | mismatch last | cue: partial word,12,REPAIR,O,0.33,1.0,0.56,0.0
+A2 repair grid,n=3 | mismatch last | cue: yeah (not a filler),12,O,O,0.86,0.0,0.14,0.0
+A2 repair grid,n=3 | mismatch second | cue: none,12,O,O,0.81,0.0,0.19,0.0
+A2 repair grid,n=3 | mismatch second | cue: uh,12,REPAIR,O,0.0,1.0,0.11,0.02
+A2 repair grid,n=3 | mismatch second | cue: you know,12,REPAIR,O,0.0,1.0,0.03,0.02
+A2 repair grid,n=3 | mismatch second | cue: partial word,12,REPAIR,O,0.39,1.0,0.42,0.0
+A2 repair grid,n=3 | mismatch second | cue: yeah (not a filler),12,O,O,0.92,0.0,0.08,0.01
+A2 repair grid,n=3 | mismatch first | cue: none,12,O,O,0.86,0.0,0.14,0.03
+A2 repair grid,n=3 | mismatch first | cue: uh,12,O,O,0.97,0.0,0.03,0.0
+A2 repair grid,n=3 | mismatch first | cue: you know,12,O,O,0.86,0.0,0.14,0.0
+A2 repair grid,n=3 | mismatch first | cue: partial word,12,O,O,0.83,0.33,0.44,0.0
+A2 repair grid,n=3 | mismatch first | cue: yeah (not a filler),12,O,O,0.86,0.0,0.14,0.0
+A2 repair grid,n=3 | mismatch last two | cue: none,12,O,O,0.97,0.0,0.03,0.0
+A2 repair grid,n=3 | mismatch last two | cue: uh,12,O,O,0.94,0.0,0.06,0.0
+A2 repair grid,n=3 | mismatch last two | cue: you know,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=3 | mismatch last two | cue: partial word,12,O,O,0.83,0.33,0.39,0.0
+A2 repair grid,n=3 | mismatch last two | cue: yeah (not a filler),12,O,O,0.92,0.0,0.08,0.04
+A2 repair grid,n=3 | only first matches | cue: none,12,O,O,0.97,0.0,0.03,0.0
+A2 repair grid,n=3 | only first matches | cue: uh,12,O,O,0.92,0.0,0.08,0.02
+A2 repair grid,n=3 | only first matches | cue: you know,12,O,O,1.0,0.0,0.0,0.03
+A2 repair grid,n=3 | only first matches | cue: partial word,12,O,O,0.86,0.33,0.36,0.0
+A2 repair grid,n=3 | only first matches | cue: yeah (not a filler),12,O,O,0.89,0.0,0.11,0.03
+A2 repair grid,n=4 | exact | cue: none,12,REPETITION,O,0.38,1.0,0.38,0.03
+A2 repair grid,n=4 | exact | cue: uh,12,REPETITION,O,0.12,1.0,0.17,0.0
+A2 repair grid,n=4 | exact | cue: you know,12,REPETITION,O,0.23,1.0,0.23,0.0
+A2 repair grid,n=4 | exact | cue: partial word,12,REPETITION,O,0.5,1.0,0.52,0.0
+A2 repair grid,n=4 | exact | cue: yeah (not a filler),12,REPAIR,O,0.06,1.0,0.29,0.01
+A2 repair grid,n=4 | mismatch last | cue: none,12,O,O,0.6,0.0,0.4,0.0
+A2 repair grid,n=4 | mismatch last | cue: uh,12,REPAIR,O,0.0,1.0,0.06,0.0
+A2 repair grid,n=4 | mismatch last | cue: you know,12,REPAIR,O,0.02,1.0,0.08,0.0
+A2 repair grid,n=4 | mismatch last | cue: partial word,12,REPAIR,O,0.23,1.0,0.52,0.0
+A2 repair grid,n=4 | mismatch last | cue: yeah (not a filler),12,O,O,0.92,0.0,0.08,0.0
+A2 repair grid,n=4 | mismatch second | cue: none,12,O,O,0.88,0.0,0.12,0.03
+A2 repair grid,n=4 | mismatch second | cue: uh,12,REPAIR,O,0.02,1.0,0.06,0.04
+A2 repair grid,n=4 | mismatch second | cue: you know,12,REPAIR,O,0.02,1.0,0.15,0.01
+A2 repair grid,n=4 | mismatch second | cue: partial word,12,REPAIR,O,0.27,1.0,0.4,0.0
+A2 repair grid,n=4 | mismatch second | cue: yeah (not a filler),12,O,O,0.88,0.0,0.12,0.0
+A2 repair grid,n=4 | mismatch first | cue: none,12,O,O,0.77,0.0,0.23,0.03
+A2 repair grid,n=4 | mismatch first | cue: uh,12,O,O,0.98,0.0,0.02,0.0
+A2 repair grid,n=4 | mismatch first | cue: you know,12,O,O,0.96,0.0,0.04,0.0
+A2 repair grid,n=4 | mismatch first | cue: partial word,12,O,O,0.75,0.25,0.42,0.04
+A2 repair grid,n=4 | mismatch first | cue: yeah (not a filler),12,O,O,0.9,0.0,0.1,0.05
+A2 repair grid,n=4 | mismatch last two | cue: none,12,O,O,0.96,0.0,0.04,0.0
+A2 repair grid,n=4 | mismatch last two | cue: uh,12,REPAIR,O,0.0,1.0,0.06,0.0
+A2 repair grid,n=4 | mismatch last two | cue: you know,12,REPAIR,O,0.0,1.0,0.02,0.0
+A2 repair grid,n=4 | mismatch last two | cue: partial word,12,REPAIR,O,0.29,1.0,0.33,0.0
+A2 repair grid,n=4 | mismatch last two | cue: yeah (not a filler),12,O,O,0.96,0.0,0.04,0.01
+A2 repair grid,n=4 | only first matches | cue: none,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=4 | only first matches | cue: uh,12,O,O,0.96,0.0,0.04,0.03
+A2 repair grid,n=4 | only first matches | cue: you know,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=4 | only first matches | cue: partial word,12,O,O,0.94,0.25,0.23,0.0
+A2 repair grid,n=4 | only first matches | cue: yeah (not a filler),12,O,O,1.0,0.0,0.0,0.01
+A2 repair grid,n=5 | exact | cue: none,12,REPAIR,O,0.22,0.8,0.23,0.0
+A2 repair grid,n=5 | exact | cue: uh,12,REPAIR,O,0.15,0.8,0.22,0.01
+A2 repair grid,n=5 | exact | cue: you know,12,REPAIR,O,0.15,0.8,0.13,0.0
+A2 repair grid,n=5 | exact | cue: partial word,12,REPAIR,O,0.32,0.8,0.47,0.0
+A2 repair grid,n=5 | exact | cue: yeah (not a filler),12,REPAIR,O,0.02,1.0,0.17,0.0
+A2 repair grid,n=5 | mismatch last | cue: none,12,REPAIR,O,0.02,1.0,0.28,0.0
+A2 repair grid,n=5 | mismatch last | cue: uh,12,REPAIR,O,0.02,1.0,0.12,0.01
+A2 repair grid,n=5 | mismatch last | cue: you know,12,REPAIR,O,0.0,1.0,0.0,0.0
+A2 repair grid,n=5 | mismatch last | cue: partial word,12,REPAIR,O,0.18,1.0,0.33,0.0
+A2 repair grid,n=5 | mismatch last | cue: yeah (not a filler),12,O,O,0.83,0.0,0.17,0.0
+A2 repair grid,n=5 | mismatch second | cue: none,12,REPAIR,O,0.03,1.0,0.2,0.0
+A2 repair grid,n=5 | mismatch second | cue: uh,12,REPAIR,O,0.02,1.0,0.1,0.0
+A2 repair grid,n=5 | mismatch second | cue: you know,12,REPAIR,O,0.02,1.0,0.05,0.0
+A2 repair grid,n=5 | mismatch second | cue: partial word,12,REPAIR,O,0.22,1.0,0.4,0.01
+A2 repair grid,n=5 | mismatch second | cue: yeah (not a filler),12,O,O,0.95,0.0,0.05,0.03
+A2 repair grid,n=5 | mismatch first | cue: none,12,REPAIR,O,0.22,0.8,0.2,0.0
+A2 repair grid,n=5 | mismatch first | cue: uh,12,REPAIR,O,0.22,0.8,0.15,0.0
+A2 repair grid,n=5 | mismatch first | cue: you know,12,REPAIR,O,0.2,0.8,0.07,0.0
+A2 repair grid,n=5 | mismatch first | cue: partial word,12,REPAIR,O,0.37,0.82,0.27,0.0
+A2 repair grid,n=5 | mismatch first | cue: yeah (not a filler),12,O,O,0.88,0.0,0.12,0.01
+A2 repair grid,n=5 | mismatch last two | cue: none,12,O,O,0.95,0.0,0.05,0.0
+A2 repair grid,n=5 | mismatch last two | cue: uh,12,REPAIR,O,0.0,1.0,0.07,0.0
+A2 repair grid,n=5 | mismatch last two | cue: you know,12,REPAIR,O,0.0,1.0,0.13,0.0
+A2 repair grid,n=5 | mismatch last two | cue: partial word,12,REPAIR,O,0.22,1.0,0.32,0.01
+A2 repair grid,n=5 | mismatch last two | cue: yeah (not a filler),12,O,O,0.83,0.0,0.17,0.01
+A2 repair grid,n=5 | only first matches | cue: none,12,O,O,0.98,0.0,0.02,0.02
+A2 repair grid,n=5 | only first matches | cue: uh,12,O,O,1.0,0.0,0.0,0.0
+A2 repair grid,n=5 | only first matches | cue: you know,12,O,O,0.98,0.0,0.02,0.0
+A2 repair grid,n=5 | only first matches | cue: partial word,12,O,O,1.0,0.2,0.2,0.01
+A2 repair grid,n=5 | only first matches | cue: yeah (not a filler),12,O,O,0.98,0.0,0.02,0.0
+A2 repair grid,n=6 | exact | cue: none,12,REPAIR,O,0.19,0.83,0.22,0.01
+A2 repair grid,n=6 | exact | cue: uh,12,REPAIR,O,0.15,0.83,0.03,0.0
+A2 repair grid,n=6 | exact | cue: you know,12,REPAIR,O,0.15,0.83,0.19,0.0
+A2 repair grid,n=6 | exact | cue: partial word,12,REPAIR,O,0.32,0.83,0.5,0.01
+A2 repair grid,n=6 | exact | cue: yeah (not a filler),12,O,O,0.94,0.0,0.06,0.03
+A2 repair grid,n=6 | mismatch last | cue: none,12,REPAIR,O,0.04,1.0,0.22,0.0
+A2 repair grid,n=6 | mismatch last | cue: uh,12,REPAIR,O,0.0,1.0,0.08,0.01
+A2 repair grid,n=6 | mismatch last | cue: you know,12,REPAIR,O,0.0,1.0,0.07,0.01
+A2 repair grid,n=6 | mismatch last | cue: partial word,12,REPAIR,O,0.18,1.0,0.33,0.0
+A2 repair grid,n=6 | mismatch last | cue: yeah (not a filler),12,O,O,0.89,0.0,0.11,0.0
+A2 repair grid,n=6 | mismatch second | cue: none,12,REPAIR,O,0.0,1.0,0.12,0.0
+A2 repair grid,n=6 | mismatch second | cue: uh,12,REPAIR,O,0.01,1.0,0.03,0.0
+A2 repair grid,n=6 | mismatch second | cue: you know,12,REPAIR,O,0.0,1.0,0.04,0.03
+A2 repair grid,n=6 | mismatch second | cue: partial word,12,REPAIR,O,0.19,1.0,0.29,0.0
+A2 repair grid,n=6 | mismatch second | cue: yeah (not a filler),12,O,O,0.99,0.0,0.01,0.02
+A2 repair grid,n=6 | mismatch first | cue: none,12,REPAIR,O,0.17,0.83,0.21,0.0
+A2 repair grid,n=6 | mismatch first | cue: uh,12,REPAIR,O,0.18,0.83,0.06,0.0
+A2 repair grid,n=6 | mismatch first | cue: you know,12,REPAIR,O,0.15,0.83,0.04,0.0
+A2 repair grid,n=6 | mismatch first | cue: partial word,12,REPAIR,O,0.32,0.83,0.24,0.0
+A2 repair grid,n=6 | mismatch first | cue: yeah (not a filler),12,O,O,0.89,0.0,0.11,0.0
+A2 repair grid,n=6 | mismatch last two | cue: none,12,O,O,0.92,0.0,0.08,0.0
+A2 repair grid,n=6 | mismatch last two | cue: uh,12,REPAIR,O,0.0,1.0,0.03,0.0
+A2 repair grid,n=6 | mismatch last two | cue: you know,12,REPAIR,O,0.01,1.0,0.04,0.0
+A2 repair grid,n=6 | mismatch last two | cue: partial word,12,REPAIR,O,0.18,1.0,0.26,0.01
+A2 repair grid,n=6 | mismatch last two | cue: yeah (not a filler),12,O,O,0.86,0.0,0.14,0.0
+A2 repair grid,n=6 | only first matches | cue: none,12,O,O,0.99,0.0,0.01,0.0
+A2 repair grid,n=6 | only first matches | cue: uh,12,O,O,0.99,0.0,0.01,0.01
+A2 repair grid,n=6 | only first matches | cue: you know,12,O,O,0.96,0.0,0.04,0.01
+A2 repair grid,n=6 | only first matches | cue: partial word,12,O,O,0.99,0.17,0.18,0.0
+A2 repair grid,n=6 | only first matches | cue: yeah (not a filler),12,O,O,1.0,0.0,0.0,0.0
+A3 false start,fragment length 1,12,O,O,0.92,0.0,0.08,0.03
+A3 false start,fragment length 2,12,FALSE_START,O,0.04,1.0,0.04,0.0
+A3 false start,fragment length 3,12,FALSE_START,O,0.06,0.94,0.03,0.03
+A3 false start,fragment length 4,12,FALSE_START,O,0.02,1.0,0.04,0.0
+A3 false start,fragment length 5,12,FALSE_START,O,0.25,0.75,0.0,0.0
+A3 false start,restart word not a clause starter,12,O,O,1.0,0.0,0.0,0.0
+A3 false start,partial word cut at the start (-ing),12,O,O,0.81,0.0,0.19,0.0
+A3 false start,no partial word (complete word),12,O,O,1.0,0.0,0.0,0.0
+A3 false start,filler between partial word and restart,12,FALSE_START,O,0.0,1.0,0.0,0.0
+A3 false start,conjunction inside the fragment,12,O,O,0.54,0.46,0.0,0.0
+A3 false start,no clause-starter after partial: next word completes it,12,O,O,0.97,0.03,0.0,0.0
