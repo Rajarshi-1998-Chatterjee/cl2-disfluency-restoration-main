@@ -163,17 +163,17 @@
 \begin{frame}[t]{Task 2: written disfluencies are easy to find}
   \begin{center}
   \begin{tikzpicture}
-  \begin{axis}[ybar, symbolic x coords={Rules, Linear, BERT}, xtick=data, ymin=0, ymax=105, ytick={0,20,40,60,80,100},
+  \begin{axis}[ybar, symbolic x coords={Rules, Linear, Frozen, BERT}, xtick=data, ymin=0, ymax=105, ytick={0,20,40,60,80,100},
     width=0.8\textwidth, height=5.4cm, bar width=22pt, ylabel={F1 of disfluent words (\%)},
     nodes near coords, nodes near coords align={vertical}, every node near coord/.append style={font=\small},
     tick label style={font=\small}, label style={font=\small}, axis line style={black!45},
     ymajorgrids, grid style={black!8}]
-    \addplot[fill=seriesblue, draw=none] coordinates {(Rules,74.38) (Linear,91.21) (BERT,94.45)};
+    \addplot[fill=seriesblue, draw=none] coordinates {(Rules,74.38) (Linear,91.21) (Frozen,86.27) (BERT,94.45)};
   \end{axis}
   \end{tikzpicture}
   \end{center}
   \begin{block}{Message}
-    BERT reaches 94.45 with the words in front of it. Repairs and false starts are the main gain: 52.78 and 62.77 for BERT, against about 1 for the linear model.
+    Fine-tuned BERT reaches 94.45. With BERT frozen the score is 86.27, below the linear model. Repairs and false starts need the updated encoder: 52.78 and 62.77 for fine-tuned BERT, under 5 for the frozen one.
   \end{block}
 \end{frame}
 
@@ -189,6 +189,7 @@
     Frequency table & 48.89 & 9.21 & 16.63 \\
     BERT, tuned to insert & 49.14 & 16.39 & 19.53 \\
     BERT, untuned & 12.57 & 3.29 & 14.78 \\
+Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \bottomrule
   \end{tabular}
   \end{center}

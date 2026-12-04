@@ -146,13 +146,13 @@ In the first task the model is told where a word is but not what it is. It predi
 
 \subsection{Tagging}
 
-In tagging the model sees the full verbatim transcript and labels every word. Inputs are windows of at most 50 words that keep whole utterances together where possible. We compare three taggers. Hand-written rules mark known hesitation and backchannel words, cut-off words ending in a hyphen, immediately repeated words, and \w{you know} and \w{i mean}. A linear model uses the word, its neighbours, its place in the utterance and whether nearby words repeat. The third tagger is BERT with a linear layer on the first piece of each word, fine-tuned for two epochs.
+In tagging the model sees the full verbatim transcript and labels every word. Inputs are windows of at most 50 words that keep whole utterances together where possible. We compare four taggers. Hand-written rules mark known hesitation and backchannel words, cut-off words ending in a hyphen, immediately repeated words, and \w{you know} and \w{i mean}. A linear model uses the word, its neighbours, its place in the utterance and whether nearby words repeat. The third tagger is BERT with a linear layer on the first piece of each word, fine-tuned for two epochs. The fourth keeps BERT frozen and passes the vector of each word to the small classifier of Section~4.4.
 
 \subsection{Restoration}
 
 In restoration the seven classes are deleted, and the windows are built from the clean text so that their edges give nothing away. The model looks at the gap before every word, and at one gap after the last word. For each gap it predicts up to three removed words with their classes, or nothing. A removed word is encoded as a class together with a word, such as \texttt{FILLER\_HESITATION|uh}. For repetitions, repairs and false starts the model can instead say that the removed word copies one of the next three words, so that it can restore a word it has never seen as a target. Cut-off words that begin the next word are encoded in a similar way. Pairs seen fewer than 20 times in training are merged by class, which leaves 311 possible outputs for each of the three positions.
 
-We compare three restorers that read only text. A frequency table records, for each following word and for utterance starts, how often something was removed there and the most common filling. A linear model decides whether something is missing and of which type, and then picks the most common word of that type before the next word. BERT is fine-tuned for three epochs with one output layer for the three positions.
+We compare three restorers that read only text. The frozen classifier of Section~4.4 is also run on text alone. A frequency table records, for each following word and for utterance starts, how often something was removed there and the most common filling. A linear model decides whether something is missing and of which type, and then picks the most common word of that type before the next word. BERT is fine-tuned for three epochs with one output layer for the three positions.
 
 Most gaps are empty, so an untuned model inserts very little. We therefore tune one setting that makes insertion more or less likely, and choose the value with the best typed word F1 on the development set. We also report the untuned output.
 
@@ -200,7 +200,7 @@ BERT, fine-tuned & 79.31 & 54.56 & 21.73 \\
 
 \subsection{Written disfluencies are easy to find}
 
-When the words are present, the models do far better (Table~\ref{tab:tagging}). BERT reaches a binary F1 of 94.45, and even the linear model reaches 91.21. BERT's main gain over the linear model is on repairs and false starts (Table~\ref{tab:tagclass}). These depend on how a later stretch of words relates to an earlier one, which a model of the whole sentence can follow.
+When the words are present, the models do far better (Table~\ref{tab:tagging}). BERT reaches a binary F1 of 94.45, and even the linear model reaches 91.21. BERT's main gain over the linear model is on repairs and false starts (Table~\ref{tab:tagclass}). These depend on how a later stretch of words relates to an earlier one, which a model of the whole sentence can follow. With BERT frozen, the binary F1 drops to 86.27, below the linear model. Repetitions fall most, to 63.50. Repairs and false starts stay near 4, so the gain on them needs an updated encoder.
 
 Two points limit what these scores mean. Many labels come from rules, so a high score on those classes partly shows that a model has learned the rules. Partial words also carry a hyphen in the input, which makes that class easy. Three folds of a ten-fold run that we did not finish give $94.22 \pm 0.28$ for BERT, close to the fixed split.
 
@@ -214,34 +214,35 @@ Tagger & Acc. & P & R & F1 & Macro F1 \\
 \midrule
 Rules & 93.08 & 91.92 & 62.46 & 74.38 & 48.78 \\
 Linear & 97.34 & 95.99 & 86.87 & 91.21 & 58.19 \\
+Frozen BERT & 95.91 & 93.15 & 80.34 & 86.27 & 55.77 \\
 BERT & 98.17 & 95.72 & 93.21 & 94.45 & 72.56 \\
 \bottomrule
 \end{tabular}
-\caption{Tagging on the test set. P, R and F1 are for disfluent against fluent words.}
+\caption{Tagging on the test set. P, R and F1 are for disfluent against fluent words. Frozen BERT is a classifier on frozen BERT vectors.}
 \label{tab:tagging}
 \end{table}
 
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrr}
+\setlength{\tabcolsep}{2pt}
+\begin{tabular}{lrrrrr}
 \toprule
-Class & Rules & Linear & BERT & Words \\
+Class & Rules & Linear & Frozen & BERT & Words \\
 \midrule
-Fluent & 96.17 & 98.48 & 99.00 & 113,295 \\
-Hesitation filler & 99.96 & 99.93 & 99.95 & 4,683 \\
-Backchannel filler & 67.49 & 99.29 & 98.96 & 2,714 \\
-Discourse marker & 60.00 & 93.57 & 98.29 & 5,901 \\
-Repetition & 64.19 & 87.88 & 92.24 & 4,271 \\
-Repair & 0.00 & 1.69 & 52.78 & 702 \\
-False start & 0.00 & 1.09 & 62.77 & 353 \\
-Partial word & 100.00 & 100.00 & 99.74 & 1,331 \\
-Prolongation & 0.00 & 0.00 & 3.71 & 770 \\
-Mispronunciation & 0.00 & 0.00 & 18.18 & 17 \\
+Fluent & 96.17 & 98.48 & 97.69 & 99.00 & 113,295 \\
+Hesitation filler & 99.96 & 99.93 & 99.90 & 99.95 & 4,683 \\
+Backchannel filler & 67.49 & 99.29 & 97.50 & 98.96 & 2,714 \\
+Discourse marker & 60.00 & 93.57 & 92.02 & 98.29 & 5,901 \\
+Repetition & 64.19 & 87.88 & 63.50 & 92.24 & 4,271 \\
+Repair & 0.00 & 1.69 & 4.73 & 52.78 & 702 \\
+False start & 0.00 & 1.09 & 4.26 & 62.77 & 353 \\
+Partial word & 100.00 & 100.00 & 97.64 & 99.74 & 1,331 \\
+Prolongation & 0.00 & 0.00 & 0.51 & 3.71 & 770 \\
+Mispronunciation & 0.00 & 0.00 & 0.00 & 18.18 & 17 \\
 \bottomrule
 \end{tabular}
-\caption{Tagging F1 by class, with the number of test words in each class.}
+\caption{Tagging F1 by class, with the number of test words in each class. Frozen is the classifier on frozen BERT vectors.}
 \label{tab:tagclass}
 \end{table}
 
@@ -251,7 +252,7 @@ Table~\ref{tab:restore} shows restoration from text alone. Fine-tuned BERT does 
 
 At finding the places, BERT gains almost nothing. Its gap F1 is 49.14, the frequency table gets 48.89, and the rule that assumes a removal at the start of every utterance gets 49.38 without naming any word. A score of this size needs little more than knowing that turns often begin with a filler.
 
-The word error rate points the same way. The tuned model inserts freely and raises the error from 14.89 to 19.53. The untuned model inserts rarely and lowers it by only 0.11 points. The first two folds of the unfinished ten-fold run give a typed word F1 of $16.00 \pm 0.23$ for BERT.
+The word error rate points the same way. The tuned model inserts freely and raises the error from 14.89 to 19.53. The untuned model inserts rarely and lowers it by only 0.11 points. With BERT frozen and text alone, the tuned setting raises the error to 29.93 (Table~\ref{tab:restore}). The first two folds of the unfinished ten-fold run give a typed word F1 of $16.00 \pm 0.23$ for BERT.
 
 \begin{table*}[t]
 \centering
@@ -268,6 +269,7 @@ Frequency table & 55.89 & 43.46 & 48.89 & 6.00 & 9.21 & 16.63 \\
 Linear model & 67.77 & 28.99 & 40.61 & 3.52 & 6.18 & 15.30 \\
 BERT, fine-tuned, tuned to insert & 43.93 & 55.74 & 49.14 & 9.81 & 16.39 & 19.53 \\
 BERT, fine-tuned, untuned & 76.27 & 6.85 & 12.57 & 2.05 & 3.29 & 14.78 \\
+Frozen BERT, classifier, tuned to insert & 30.68 & 70.12 & 42.69 & 6.49 & 14.87 & 29.93 \\
 \bottomrule
 \end{tabular}
 \caption{Restoration from the clean text alone, on the test set. Lower word error rate is better.}
