@@ -5,7 +5,7 @@ Models: `tagger/` and `restorer/` in `imradhe/cl2-disfluency-restoration-models`
 * The **tagger** labels each word of a verbatim transcript with one of 10 classes (head over the first word-piece of each word). Test F1: repair 52.8, false start 62.8.
 * The **restorer** reads a cleaned transcript and, at each gap, predicts up to three insertions from about 330 classes (literals, copy pointers `=COPYk`, partial-word prefixes). Reported test results: gap F1 49.1, typed-word F1 16.4.
 
-This report consolidates four detailed reports: `interp_q1_tagger_repairs.md` (Q1, Q2), `interp_q3_restorer.md` (Q3) and `interp_q4_compare_encoders.md` (Q4). Numbers below come from those; see them for tables, intervals and notebooks.
+This report consolidates five detailed reports: `interp_q1_tagger_repairs.md` (Q1, Q2), `interp_q3_restorer.md` (Q3, re-run on the project's real test windows), `interp_q4_compare_encoders.md` (Q4) and `interp_q5_frozen_tagger.md` (Q5, the frozen-BERT tagger as control) and `interp_q3c_timing_restorers.md` (the three frozen-BERT timing restorers). Numbers below come from those; see them for tables, intervals and notebooks.
 
 ## Questions and answers in one view
 
@@ -13,7 +13,8 @@ This report consolidates four detailed reports: `interp_q1_tagger_repairs.md` (Q
 |---|---|---|
 | **Q1** | How does the tagger find repetitions, repairs and false starts? | It reads the words that come after. About ten mostly late-layer heads, working at the abandoned words, write "this word is abandoned" into them. The mechanism is distributed; no head is a bottleneck. |
 | **Q2** | Does it implement the labelling rules or use shortcuts? | It implements them. Each class depends on its rule's cue, and deleting the cue removes the tag. Deviations are in rare cases and thresholds. |
-| **Q3** | How does the restorer decide where to insert and what? | Where: from wide context, better than a lookup on the next word. What: rarely right. Whether to copy depends on the identity of the next word. A shared set of mid-layer heads does the work. |
+| **Q3** | How does the restorer decide where to insert and what? | Where: mostly the utterance boundary (backchannels), plus local context (±1 word) for fillers and repetitions; better than a lookup. What: rarely right; for repairs and false starts never the right type. Whether to copy depends on the identity of the next word. Mid-layer heads matter. |
+| **Q5** | What did fine-tuning add? | Most of it. The frozen-BERT tagger follows none of the three rules, is disturbed by fillers and is word-dependent; the early copy heads are already pretrained, the late cue readers and the rule-following are added by fine-tuning. |
 | **Q4** | How do the two encoders differ from each other and from base BERT? | Small weight steps in nearly orthogonal directions; very different top layers; head-level solutions that do not transfer. |
 
 ## Q1. How the tagger finds repetitions, repairs and false starts
@@ -45,11 +46,21 @@ Per-head patching on single cues shows the readers: the late group attends direc
 
 ## Q3. How the restorer decides where and what
 
-* **Where versus what.** At the default bias it gets gap F1 0.27 and typed F1 0.10 on my evaluation windows. Gap detection AUC is 0.79, against 0.70 for a lookup on the next word and 0.71 for left and right words. Of hesitation gaps, 0.35 get an insertion and 0.18 get the exact unit.
-* **Gap detection uses wide context.** With only the next word kept, AUC is 0.67; ±2 words 0.77; ±5 0.79; full window 0.80. The left side alone (0.74) is slightly more informative than the right alone (0.71).
-* **Whether to copy depends on the next word.** For repetition gaps, replacing the next word with another common word raises the pointer rate (0.155 to 0.245); a nonce word drives it to zero. The pointer is never chosen for a novel word, so the decision to repeat is made from the word's identity before anything is copied.
-* **Heads.** Mid-layer heads (L6H11, L7H4, L7H0, L6H3, L8H11; L9H6 and L8H1 for repetition) matter across hesitation, discourse marker, backchannel and repetition. Removing the top 20 takes away most of the recall for hesitations (drop 0.11) and repetitions (0.13); random 20 heads change nothing (≈ 0.01). No single head matters much (largest 0.21 in log-probability).
-* **Different heads from the tagger:** 0–1 of each insertion type's top ten heads is among the tagger's top ten.
+The numbers are from the re-run on all 2,952 test windows with utterance boundaries; they reproduce the project's scores (gap F1 49.1, typed F1 16.4 at the default bias).
+
+* **Utterance boundaries drive much of it.** Utterance starts are 7% of gaps but hold 44% of the gold insertions; backchannels are almost entirely there (1,251 of 1,266). The restorer's AUC for backchannels (0.986) equals that of a rule that looks only at the utterance start (0.977). Removing the `[SEP]` costs 0.10 of gap F1 (0.491 to 0.387).
+* **Local context for the rest.** Inside utterances, for fillers and repetitions, it beats the best lookup on the next word and the utterance start (AUC 0.882 against 0.807); most of that is ±1 word.
+* **What is weak.** Exact unit for hesitations 0.28, discourse markers 0.15, repetitions 0.18 (all through pointers); for repairs and false starts the right type is never chosen (0 of 219 and 0 of 91), though something is inserted about half the time.
+* **Whether to copy depends on the next word:** the pointer is never chosen for a novel word.
+* **Heads.** Mid-layer heads (layers 6–9) matter across the insertion types; removing a top set takes away much of the recall and the same number of random heads does not. They are different heads from the tagger's.
+
+## Q5. What fine-tuning added (frozen-BERT tagger as control)
+
+* **Rules.** The frozen tagger agrees with the text rule at 0.46 / 0.53 / 0.51 for repetition / repair / false start, against 0.81 / 0.79 / 0.87 for the fine-tuned tagger. It tags repeated function words but rarely repeated content words, is disturbed by a filler between copies, and almost never tags false starts or repairs (recall 0.03–0.05 against 0.36 and 0.65).
+* **Heads.** The early copy heads L2H0 and L2H9 are already in the pretrained encoder (0.79 of attention on the copy) and lead both taggers' lists; the same ten-head set removes 0.84 of the frozen tagger's repetition recall and 0.31–0.43 for the fine-tuned one, so fine-tuning spread the effect. The late cue readers (L11H4, L11H8, L7H8, L9H10) are partly present as weak signals.
+* **Reading.** Pretraining supplies copy matching; fine-tuning adds the rule-following, tolerance of fillers, independence from the word and redundancy. Details and limits in `interp_q5_frozen_tagger.md`.
+
+**Timing restorers** (`interp_q3c_timing_restorers.md`). The three frozen-BERT restorers reproduce the project's scores (gap F1 0.427, 0.485, 0.737). The pause restorer's score comes from the time gap between the two kept words, which is zero in the alignment unless a word was removed: the pause alone has AUC 0.97–0.98, replacing it drops the model's AUC from 0.98 to 0.67–0.74 (below the text-only restorer's 0.86), and replacing both BERT vectors changes the where by 0.01. Splitting the time-gap gaps by their content: every removed word leaves one (98% of insertions), but silences make as many gaps (9,552 against 10,456 with a removed word), and 91% of the pause model's false insertions are in silence-only gaps; it beats the rule "time gap means insert" (gap F1 0.667) by about 0.07 (0.737). Swapping the pause inputs between categories shows that the time gap decides almost everything (without it, 0.000 insertions whatever the words; with a removed word's time gap 81% of never-gapped gaps get one), its length adds about 0.04 F1 and the words about 0.03 F1 on top of the rule. At equal gap length the words decide between a removed word and a silence, mostly the next word (silences before so, well, but, yeah, and; removed words before it, I, a, of): linear probes on the next word reach within-length AUC 0.62 against the pause model's 0.73, and patching the vector after the gap moves its insertion rate by 0.10–0.11. Replacing the next word by a word of the other class changes the insertion rate in all four restorers (a function word in place of a conjunction: silence gaps 0.24 to 0.65 for the pause restorer and 0.07 to 0.33 for the fine-tuned one), so the word prior is causal. The same split on the other restorers: the language-only ones (text, duration, fine-tuned) have most false insertions in gaps without a time gap, but they too insert more in silences (3–5 times the no-gap rate inside utterances), and their separation of removed words from silences is weak (AUC 0.62–0.64 against 0.81). Durations add a small genuine cue (AUC 0.86 to 0.89, from the word before the gap). The choice of what to insert is weak in all three and the copy pointer depends on the word after the gap, as in the fine-tuned restorer.
 
 ## Q4. How the two encoders differ
 
@@ -83,8 +94,9 @@ Per-head patching on single cues shows the readers: the late group attends direc
 
 The detailed reports list the limits per question. Two bear directly on how to read this report and are kept here on purpose.
 
-* **Q3 absolute scores are not comparable to the project's.** My restorer evaluation windows have no utterance boundaries, which the model was trained with, so the 0.27 gap F1 and 0.10 typed F1 are well below the reported 0.49 and 0.16. The comparisons within Q3 (restorer against lookup, context masking, head ablation against random heads) are the findings to rely on; the backchannel results are the least reliable, and repair and false-start insertion could not be evaluated.
-* **Repair rests on few cases:** 17 flipping pairs in the head-level work, about 8 in the held-out half.
+* **Q3 is now on the project's real test windows** and reproduces its scores. The first Q3 version (no utterance boundaries) is superseded; Q4's restorer-side numbers (parts B, D, E) still use the old converted windows and have not been recomputed.
+* **Repair rests on few cases:** 17 flipping pairs in the tagger head-level work (about 8 in the held-out half), and for the frozen tagger fewer than 5 flipping pairs, so its repair and false-start head results are sub-threshold evidence.
+* **Q5 is one frozen tagger and one fine-tuned tagger**, so differences between them are the effect of fine-tuning as done here, not of fine-tuning in general.
 
 Also: one training run per model, snippets that may have been seen in training, and rule-derived labels.
 
@@ -94,13 +106,17 @@ Also: one training run per model, snippets that may have been seen in training, 
 |---|---|---|
 | Q1 | `mech_interp_tagger_repairs`, `…_q1b_natural_repairs`, `…_q1c_filler_control_ci`, `…_q1d_per_head_natural` | `q1_interp_outputs`, `interp_outputs_q1b`, `_q1c`, `_q1d` |
 | Q2 | `mech_interp_tagger_q2_rules_vs_shortcuts`, `…_q2b_cue_patching` | `interp_outputs_q2`, `_q2b` |
-| Q3 | `mech_interp_restorer_q3` | `interp_outputs_q3` |
+| Q3 | `mech_interp_restorer_q3b_boundaries` (first version: `mech_interp_restorer_q3`) | `interp_outputs_q3b_boundaries` (first: `interp_outputs_q3`) |
+| Q3 timing | `mech_interp_restorer_q3c_timing` | `interp_outputs_q3c_timing` |
+| Q5 | `mech_interp_q5a_frozen_tagger_rules`, `mech_interp_q5b_frozen_tagger_heads` | `interp_outputs_q5a`, `interp_outputs_q5b` |
 | Q4 | `mech_interp_q4_compare_encoders`, `q4b_top_layers`, `q4c_top_layer_heads`, `q4d_swap_layer11_heads`, `q4e_layer10_function_vs_compat` | `interp_outputs_q4`, `_q4b`, `_q4c`, `_q4d`, `_q4e` |
 
 ## Open follow-ups
 
-* Re-run Q3 with real utterance boundaries (needs the Switchboard transcripts, which are no longer on this machine).
+* Re-run Q4's restorer-side tests (B, D, E) on the real test windows.
+* What the restorer inserts for repair and false-start gaps and before nonce words; patching at the `[SEP]` positions.
+* Graft the fine-tuned heads into the base encoder at inference (no training) and read the frozen tagger's classifier on them.
 * Test the starter relay by patching at the partial word.
 * Swap the feed-forward and layer-norm parts of layers 10–11 directly, and repeat the swaps with a logit-gap measure.
 * Why the restorer's heads reduce the tagger's repair recall.
-* More repair data, and replication over seeds.
+* More repair data for the evaluations (no new training).
