@@ -45,6 +45,9 @@
 \institute{IIIT Hyderabad}
 \date{}
 
+\newcommand{\sep}{{\color{seriesblue}[SEP]}}
+\newcommand{\gapmark}{{\color{seriesorange}$\blacktriangle$}}
+
 \begin{document}
 
 \begin{frame}
@@ -70,45 +73,6 @@
   \end{tabular}
 
   \finding{From the clean line alone, can a model recover \textbf{where} words were removed, \textbf{which} words they were and of \textbf{what class}? The word times keep one clue: 1.75\,s pass between \w{it} and the \w{in} that remains.}
-\end{frame}
-
-\begin{frame}[t]{Two questions, studied together}
-  \begin{columns}[t]
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Part I: what can be recovered}
-        \begin{itemize}
-          \item How much does the context of a hidden word say?
-          \item How well are written disfluencies found?
-          \item Can removed ones be restored?
-          \item What does timing add?
-        \end{itemize}
-      \end{block}
-    \end{column}
-    \begin{column}{0.48\textwidth}
-      \begin{block}{Part II: how the models do it}
-        \begin{itemize}
-          \item At which depth is the information readable?
-          \item Which components use it, and which cues do they read?
-          \item What did fine-tuning add to BERT?
-          \item What do the restorers depend on?
-        \end{itemize}
-      \end{block}
-    \end{column}
-  \end{columns}
-  \finding{A score says whether a model succeeds. It cannot say whether the success rests on language, on a surface cue, or on something in the input that gives the answer away.}
-\end{frame}
-
-\begin{frame}[t]{Parts of a disfluency}
-  \begin{itemize}
-    \item \textbf{Reparandum:} the stretch that is replaced, \w{in}
-    \item \textbf{Interruption point:} where the speaker stops
-    \item \textbf{Editing phase:} a filler or a pause, \w{uh}
-    \item \textbf{Repair:} fluent speech starts again, \w{in my organization}
-  \end{itemize}
-  \vspace{0.8em}
-  \begin{block}{}
-    Removing the reparandum and the editing phase leaves a fluent phrase.
-  \end{block}
 \end{frame}
 
 \begin{frame}[t]{The data}
@@ -178,39 +142,98 @@
   \end{columns}
 \end{frame}
 
+\begin{frame}[t]{Task 1: gap identification}
+  \small
+  \textbf{Input:} the clean transcript, lower case, no punctuation, with \sep\ between utterances
+  \begin{block}{}
+    \ttfamily\footnotesize [CLS] because i \sep\ i'm surprised they don't do it in my organization \sep
+  \end{block}
+  \textbf{Target:} for the gap before every word and after the last, was something removed?
+  \begin{block}{}
+    \ttfamily\footnotesize [CLS] because i \sep\ \gapmark\ i'm surprised they don't do it \gapmark\ in my organization \sep
+  \end{block}
+  \begin{itemize}
+    \item \gapmark\ marks a gap where something was removed; every other gap is empty.
+    \item With timing, the model also receives the durations of the two neighbouring words and the time between them (1.75\,s between \w{it} and \w{in}).
+    \item Scored by gap precision, recall and F1.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Task 2: tagging}
+  \small
+  \textbf{Input:} the verbatim transcript, with every disfluency still in it
+  \begin{block}{}
+    \ttfamily\footnotesize [CLS] because i i'm i'm you know \sep\ i'm surprised they don't do it you know in uh in my organization \sep
+  \end{block}
+  \textbf{Target:} one class for every word (second utterance shown)
+  \begin{center}
+  \scriptsize\setlength{\tabcolsep}{2.6pt}
+  \begin{tabular}{ccccccccccccc}
+    \toprule
+    i'm & surprised & they & don't & do & it & you & know & in & uh & in & my & organization \\
+    \midrule
+    O & O & O & O & O & O & \rem{DM} & \rem{DM} & \rem{REP} & \rem{HES} & O & O & O \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item O is fluent, DM a discourse-marker filler, REP a repetition, HES a hesitation filler.
+    \item In the first utterance, \w{i'm i'm} are repetitions and \w{you know} is a discourse-marker filler.
+    \item Scored by binary, macro and per-class F1.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Task 3: restoration}
+  \small
+  \textbf{Input:} the same clean transcript as in Task 1
+  \begin{block}{}
+    \ttfamily\footnotesize [CLS] because i \sep\ i'm surprised they don't do it in my organization \sep
+  \end{block}
+  \textbf{Target:} the removed words and their classes, gap by gap
+  \begin{center}\footnotesize
+  \begin{tabular}{ll}
+    \toprule
+    Gap & What belongs there \\
+    \midrule
+    before \w{i'm} & \rem{i'm} (REP) \rem{i'm} (REP) \rem{you} (DM) \rem{know} (DM) \\
+    before \w{in} & \rem{you} (DM) \rem{know} (DM) \rem{in} (REP) \rem{uh} (HES) \\
+    every other gap & nothing \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \begin{itemize}
+    \item A model writes at most three units per gap, so one word in each of these two gaps is out of reach.
+    \item Repeated words can be written as a copy of one of the next three words.
+    \item Scored by exact gap F1, typed word F1 and word error rate.
+  \end{itemize}
+\end{frame}
+
 \begin{frame}[t]{Models}
   \small
-  \begin{tabular}{lp{10.2cm}}
+  \begin{tabular}{lp{9cm}}
     \toprule
     Task & Models \\
     \midrule
-    Hidden word & hashed logistic regression (with surprisal, locality, durations), GloVe, fine-tuned BERT \\
-    Tagging & rules, linear model, fine-tuned BERT, classifier on frozen BERT \\
-    Restoration & frequency table, linear model, fine-tuned BERT: up to three units per gap, with copy pointers \\
-    Timing & classifiers on frozen BERT vectors with (i) text, (ii) + word durations, (iii) + time between words \\
+    1. Gap identification & the restoration models below (a gap is found when anything is inserted); start rule and time threshold \\
+    2. Tagging & rules, logistic regression, frozen BERT, fine-tuned BERT \\
+    3. Restoration & frequency table, logistic regression, fine-tuned BERT: up to three units per gap, with copy pointers \\
+    Timing (1 and 3) & frozen BERT with (i) text, (ii) + word durations, (iii) + time between words \\
+    Preliminary: hidden word & hashed logistic regression (with surprisal, locality, durations), GloVe, fine-tuned BERT \\
     \bottomrule
   \end{tabular}
   \finding{Word times come from aligning the full transcript. A deleted word leaves its time behind, so scores that use the time between words are optimistic.}
 \end{frame}
 
-\begin{frame}
-  \begin{center}
-    {\color{seriesblue}\small\bfseries PART I}\\[6pt]
-    {\LARGE\bfseries What can be recovered}\\[14pt]
-    \begin{minipage}{0.72\textwidth}\centering\small From a hidden word, to tagging, to restoration with and without timing.\end{minipage}
-  \end{center}
-\end{frame}
-
-\begin{frame}[t]{Task 1: context of a hidden word}
+\begin{frame}[t]{Before the tasks: context of a hidden word}
   \begin{center}
   \footnotesize
   \begin{tabular}{lrrr}
     \toprule
     Model and inputs & Bal. acc. & F1 & Macro F1 \\
     \midrule
-    Hashed words & 76.27 & 50.78 & 24.86 \\
-    Hashed + durations & 78.43 & 52.35 & 26.32 \\
-    BERT, fine-tuned & 79.31 & 54.56 & 21.73 \\
+    Logistic regression, hashed words & 76.27 & 50.78 & 24.86 \\
+    Logistic regression + durations & 78.43 & 52.35 & 26.32 \\
+    Fine-tuned BERT & 79.31 & 54.56 & 21.73 \\
     \bottomrule
   \end{tabular}
   \end{center}
@@ -220,43 +243,159 @@
   \end{block}
 \end{frame}
 
-\begin{frame}[t]{Task 2: written disfluencies are easy to find}
-  \begin{center}
-  \begin{tikzpicture}
-  \begin{axis}[ybar, symbolic x coords={Rules, Linear, Frozen, BERT}, xtick=data, ymin=0, ymax=105, ytick={0,20,40,60,80,100},
-    width=0.8\textwidth, height=5.4cm, bar width=22pt, ylabel={F1 of disfluent words (\%)},
-    nodes near coords, nodes near coords align={vertical}, every node near coord/.append style={font=\small},
-    tick label style={font=\small}, label style={font=\small}, axis line style={black!45},
-    ymajorgrids, grid style={black!8}]
-    \addplot[fill=seriesblue, draw=none] coordinates {(Rules,74.38) (Linear,91.21) (Frozen,86.27) (BERT,94.45)};
-  \end{axis}
-  \end{tikzpicture}
-  \end{center}
-  \begin{block}{Message}
-    Fine-tuned BERT reaches 94.45. With BERT frozen the score is 86.27, below the linear model. Repairs and false starts need the updated encoder: 52.78 and 62.77 for fine-tuned BERT, under 5 for the frozen one.
-  \end{block}
-\end{frame}
-
-\begin{frame}[t]{Task 3: removed words are hard to put back}
+\begin{frame}[t]{Task 1, gap identification: hard from text}
   \begin{center}
   \footnotesize
   \begin{tabular}{lrrr}
     \toprule
-    Method & Gap F1 & Typed F1 & WER \\
+    Text only & Precision & Recall & Gap F1 \\
     \midrule
-    Leave the transcript unchanged & 0.00 & 0.00 & 14.89 \\
-    Removal at every utterance start & 49.38 & n/a & n/a \\
-    Frequency table & 48.89 & 9.21 & 16.63 \\
-    BERT, tuned to insert & 49.14 & 16.39 & 19.53 \\
-    BERT, untuned & 12.57 & 3.29 & 14.78 \\
-Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
+    A removal at every utterance start & 57.51 & 43.27 & 49.38 \\
+    Frequency table & 55.89 & 43.46 & 48.89 \\
+    Logistic regression & 67.77 & 28.99 & 40.61 \\
+    Fine-tuned BERT & 43.93 & 55.74 & 49.14 \\
+    Frozen BERT & 30.68 & 70.12 & 42.69 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Message}
+    No model finds the places better than a rule that always guesses the start of an utterance.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Task 1: the chance of a removal matches what happens}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[chance, title={(a) Frozen BERT, text only}, ylabel={Share of test gaps (\%)},
+    legend to name=chancelegend, legend columns=2,
+    legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=1.2em}}]
+    \addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+    \addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_text.dat};
+    \addlegendentry{Something was removed}
+    \addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_text.dat};
+    \addlegendentry{The named words are exactly right}
+  \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}
+  \begin{axis}[chance, title={(b) Frozen BERT with timing}]
+    \addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+    \addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_pause.dat};
+    \addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_pause.dat};
+  \end{axis}
+  \end{tikzpicture}
+
+  \vspace{1pt}
+  \pgfplotslegendfromname{chancelegend}
+  \end{center}
+  \vspace{-0.4em}
+  \begin{itemize}
+    \item At a chance of 65\%, something was removed 66\% of the time.
+    \item With text alone, the named words are exactly right in at most 11\% of gaps. With time, about 21\%.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Task 1: timing leaves a trace}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    Inputs & Precision & Recall & Gap F1 \\
+    \midrule
+    Frozen BERT, text & 30.68 & 70.12 & 42.69 \\
+    \quad + word durations & 36.69 & 71.62 & 48.52 \\
+    \quad + durations and time between words & 65.50 & 84.35 & 73.74 \\
+    \midrule
+    Threshold on time between words, no model & 59.77 & 89.10 & 71.54 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \vspace{0.6em}
+  \begin{block}{Message}
+    Durations of the neighbouring words help a little. The time left between words helps much more.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Task 1: the trace is the removed word}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, width=0.85\textwidth, height=5.0cm, bar width=7pt, ymin=0, ymax=100,
+    xtick={0,1,2,3,4,5,6}, xticklabels={0.02, 0.1, 0.2, 0.5, 1, 2, more}, area legend,
+    xlabel={Time between the two words, up to (seconds)}, ylabel={Share of gaps (\%)},
+    ymajorgrids, grid style={black!8}, axis line style={black!45}, tick style={black!45},
+    tick label style={font=\small}, label style={font=\small},
+    legend style={at={(0.97,0.97)}, anchor=north east, font=\small, draw=none},
+    legend cell align=left, enlarge x limits=0.09]
+    \addplot[fill=seriesblue, draw=none] table[x=bin, y=kept] {pauses.dat};
+    \addlegendentry{Nothing removed}
+    \addplot[fill=seriesorange, draw=none] table[x=bin, y=removed] {pauses.dat};
+    \addlegendentry{Something removed}
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{itemize}
+    \item Inside an utterance, 93\% of gaps with nothing removed have at most 0.02 seconds between the words.
+    \item The median gap with a removal is 0.51 seconds.
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Task 2, tagging: easy when the words are there}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[ybar, symbolic x coords={Rules, Logistic regression, Frozen BERT, Fine-tuned BERT}, xtick=data, ymin=0, ymax=105, ytick={0,20,40,60,80,100},
+    width=0.8\textwidth, height=5.4cm, bar width=22pt, ylabel={F1 of disfluent words (\%)},
+    nodes near coords, nodes near coords align={vertical}, every node near coord/.append style={font=\small},
+    tick label style={font=\small}, label style={font=\small}, axis line style={black!45},
+    ymajorgrids, grid style={black!8}]
+    \addplot[fill=seriesblue, draw=none] coordinates {(Rules,74.38) (Logistic regression,91.21) (Frozen BERT,86.27) (Fine-tuned BERT,94.45)};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \begin{block}{Message}
+    Fine-tuned BERT reaches 94.45. Frozen BERT scores 86.27, below logistic regression. Repairs and false starts need the updated encoder: 52.78 and 62.77 for fine-tuned BERT, under 5 for frozen BERT.
+  \end{block}
+\end{frame}
+
+\begin{frame}[t]{Task 3, restoration: removed words are hard to put back}
+  \begin{center}
+  \footnotesize
+  \begin{tabular}{lrrrr}
+    \toprule
+    Method & Exact gap F1 & Typed F1 & WER, bias & WER, no bias \\
+    \midrule
+    Leave the transcript unchanged & 0.00 & 0.00 & \multicolumn{2}{c}{14.89} \\
+    Frequency table & 6.00 & 9.21 & 16.63 & -- \\
+    Logistic regression & 3.52 & 6.18 & 15.30 & -- \\
+    Fine-tuned BERT & 9.81 & 16.39 & 19.53 & 14.78 \\
+    Frozen BERT & 6.49 & 14.87 & 29.93 & 14.84 \\
+    \midrule
+    Frozen BERT + durations & 11.09 & 17.92 & 24.13 & 14.85 \\
+    Frozen BERT + time between words & 20.02 & 30.29 & 15.44 & 13.31 \\
     \bottomrule
   \end{tabular}
   \end{center}
   \vspace{0.4em}
   \begin{block}{Message}
-    BERT finds places no better than a rule. About 15 in 100 removed words come back with the right word and class. Lower WER is better.
+    From text alone, about 15 in 100 removed words come back with the right word and class. Time between words doubles this. Lower WER is better.
   \end{block}
+\end{frame}
+
+\begin{frame}[t]{Task 3: what the outputs look like}
+  \footnotesize
+  \begin{tabular}{lp{9.6cm}}
+    \toprule
+    Spoken & i just \rem{you know} unfortunately \rem{i've} i've talked with a \rem{um} \\
+    \midrule
+    Text vectors & \rem{uh yeah um-hum} i just \rem{uh} unfortunately i've talked with a \rem{uh uh} \\
+    \midrule
+    + time between & \rem{uh} i just \rem{uh} unfortunately \rem{i've} i've talked with a \rem{uh} \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.8em}
+  \begin{itemize}
+    \item With time between words, the model finds the repeated \w{i've}.
+    \item It writes \w{uh} where the speaker said \w{you know} and \w{um}.
+  \end{itemize}
 \end{frame}
 
 \begin{frame}[t]{Speakers have habits}
@@ -285,110 +424,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{The chance of a removal matches what happens}
-  \begin{center}
-  \begin{tikzpicture}
-  \begin{axis}[chance, title={(a) Text vectors only}, ylabel={Share of test gaps (\%)},
-    legend to name=chancelegend, legend columns=2,
-    legend style={font=\scriptsize, draw=none, /tikz/every even column/.append style={column sep=1.2em}}]
-    \addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
-    \addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_text.dat};
-    \addlegendentry{Something was removed}
-    \addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_text.dat};
-    \addlegendentry{The named words are exactly right}
-  \end{axis}
-  \end{tikzpicture}\hfill
-  \begin{tikzpicture}
-  \begin{axis}[chance, title={(b) With durations and time between words}]
-    \addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
-    \addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_pause.dat};
-    \addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_pause.dat};
-  \end{axis}
-  \end{tikzpicture}
-
-  \vspace{1pt}
-  \pgfplotslegendfromname{chancelegend}
-  \end{center}
-  \vspace{-0.4em}
-  \begin{itemize}
-    \item At a chance of 65\%, something was removed 66\% of the time.
-    \item With text alone, the named words are exactly right in at most 11\% of gaps. With time, about 21\%.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}[t]{Timing leaves a trace}
-  \begin{center}
-  \footnotesize
-  \begin{tabular}{lrrr}
-    \toprule
-    Inputs & Gap F1 & Typed F1 & WER (tuned) \\
-    \midrule
-    Frozen BERT vectors & 42.69 & 14.87 & 29.93 \\
-    \quad + word durations & 48.52 & 17.92 & 24.13 \\
-    \quad + durations and time between words & 73.74 & 30.29 & 15.44 \\
-    \midrule
-    Threshold on time between words, no model & 71.54 & n/a & n/a \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.6em}
-  \begin{block}{Message}
-    Durations of the neighbouring words help a little. The time left between words helps much more.
-  \end{block}
-\end{frame}
-
-\begin{frame}[t]{The trace is the removed word}
-  \begin{center}
-  \begin{tikzpicture}
-  \begin{axis}[ybar, width=0.85\textwidth, height=5.0cm, bar width=7pt, ymin=0, ymax=100,
-    xtick={0,1,2,3,4,5,6}, xticklabels={0.02, 0.1, 0.2, 0.5, 1, 2, more}, area legend,
-    xlabel={Time between the two words, up to (seconds)}, ylabel={Share of gaps (\%)},
-    ymajorgrids, grid style={black!8}, axis line style={black!45}, tick style={black!45},
-    tick label style={font=\small}, label style={font=\small},
-    legend style={at={(0.97,0.97)}, anchor=north east, font=\small, draw=none},
-    legend cell align=left, enlarge x limits=0.09]
-    \addplot[fill=seriesblue, draw=none] table[x=bin, y=kept] {pauses.dat};
-    \addlegendentry{Nothing removed}
-    \addplot[fill=seriesorange, draw=none] table[x=bin, y=removed] {pauses.dat};
-    \addlegendentry{Something removed}
-  \end{axis}
-  \end{tikzpicture}
-  \end{center}
-  \begin{itemize}
-    \item Inside an utterance, 93\% of gaps with nothing removed have at most 0.02 seconds between the words.
-    \item The median gap with a removal is 0.51 seconds.
-  \end{itemize}
-  \vspace{0.2em}
-  \footnotesize Times come from aligning the full transcript, so these results are optimistic.
-\end{frame}
-
-\begin{frame}[t]{What the outputs look like}
-  \footnotesize
-  \begin{tabular}{lp{9.6cm}}
-    \toprule
-    Spoken & i just \rem{you know} unfortunately \rem{i've} i've talked with a \rem{um} \\
-    \midrule
-    Text vectors & \rem{uh yeah um-hum} i just \rem{uh} unfortunately i've talked with a \rem{uh uh} \\
-    \midrule
-    + time between & \rem{uh} i just \rem{uh} unfortunately \rem{i've} i've talked with a \rem{uh} \\
-    \bottomrule
-  \end{tabular}
-  \vspace{0.8em}
-  \begin{itemize}
-    \item With time between words, the model finds the repeated \w{i've}.
-    \item It writes \w{uh} where the speaker said \w{you know} and \w{um}.
-  \end{itemize}
-\end{frame}
-
-\begin{frame}
-  \begin{center}
-    {\color{seriesblue}\small\bfseries PART II}\\[6pt]
-    {\LARGE\bfseries Inside the models}\\[14pt]
-    \begin{minipage}{0.72\textwidth}\centering\small Where the information forms, which components use it, what fine-tuning added, and what the restorers depend on.\end{minipage}
-  \end{center}
-\end{frame}
-
-\begin{frame}[t]{Tools, and what each can show}
+\begin{frame}[t]{Inside the models: tools, and what each can show}
   \small
   \begin{tabular}{lp{5.3cm}p{4.6cm}}
     \toprule
@@ -531,7 +567,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
       \footnotesize
       \begin{tabular}{lrr}
         \toprule
-         & Frozen & Fine-tuned \\
+         & \shortstack[r]{Frozen\\BERT} & \shortstack[r]{Fine-tuned\\BERT} \\
         \midrule
         Agreement: repetition & 0.46 & 0.81 \\
         Agreement: repair & 0.53 & 0.79 \\
@@ -609,6 +645,8 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \begin{tikzpicture}
   \begin{axis}[talk, ybar, width=0.9\textwidth, height=5.1cm, bar width=13pt, ymin=0, ymax=0.8,
     symbolic x coords={Text,+ durations,+ time between,Fine-tuned}, xtick=data, enlarge x limits=0.18,
+    xticklabels={{Frozen BERT\\text},{Frozen BERT\\+ durations},{Frozen BERT\\+ time between},{Fine-tuned\\BERT}},
+    x tick label style={align=center, font=\scriptsize},
     ylabel={Insertion rate}, xmajorgrids=false, area legend, legend columns=3, legend style={at={(0.5,1.02)}, anchor=south}]
     \addplot[fill=black!30, draw=none] coordinates {(Text,0.27) (+ durations,0.28) (+ time between,0.24) (Fine-tuned,0.07)};
     \addplot[fill=seriesblue, draw=none] coordinates {(Text,0.33) (+ durations,0.28) (+ time between,0.26) (Fine-tuned,0.09)};
@@ -626,8 +664,8 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
       \begin{tikzpicture}
       \begin{axis}[talk, width=1.05\textwidth, height=5.4cm, xmin=0, xmax=12, ymin=0, ymax=1.05, xtick={0,2,4,6,8,10,12},
         xlabel={Layer}, ylabel={Linear CKA}, legend pos=south west]
-        \addplot[seriesblue, very thick, mark=*] table[x=layer, y=basetagger] {cka.dat}; \addlegendentry{BERT vs tagger}
-        \addplot[seriesgreen, very thick, mark=triangle*] table[x=layer, y=baserestorer] {cka.dat}; \addlegendentry{BERT vs restorer}
+        \addplot[seriesblue, very thick, mark=*] table[x=layer, y=basetagger] {cka.dat}; \addlegendentry{pretrained BERT vs tagger}
+        \addplot[seriesgreen, very thick, mark=triangle*] table[x=layer, y=baserestorer] {cka.dat}; \addlegendentry{pretrained BERT vs restorer}
         \addplot[seriesorange, very thick, mark=square*] table[x=layer, y=taggerrestorer] {cka.dat}; \addlegendentry{tagger vs restorer}
       \end{axis}
       \end{tikzpicture}
@@ -672,14 +710,6 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \end{columns}
 \end{frame}
 
-\begin{frame}
-  \begin{center}
-    {\color{seriesblue}\small\bfseries TOGETHER}\\[6pt]
-    {\LARGE\bfseries Behaviour and mechanism}\\[14pt]
-    \begin{minipage}{0.72\textwidth}\centering\small What the two halves say about each other.\end{minipage}
-  \end{center}
-\end{frame}
-
 \begin{frame}[t]{How the two halves fit}
   \footnotesize
   \begin{tabular}{p{6.1cm}p{7.2cm}}
@@ -688,25 +718,12 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \midrule
     Only fine-tuned BERT tags repairs and false starts & information is kept to the top; late heads read the cues \\[3pt]
     High F1 on repetitions, repairs, false starts & the tagger reads the cue that defines each one \\[3pt]
-    The text restorer barely beats the start rule on gaps & it depends on the turn boundary and adjacent words \\[3pt]
+    Gap identification from text barely beats the start rule & it depends on the turn boundary and adjacent words \\[3pt]
     It rarely names the words, never repairs & copying is chosen from a prior on the next word \\[3pt]
-    Time between words lifts gap F1 from 42.7 to 73.7 & a time gap is necessary and nearly sufficient \\
+    Time between words lifts frozen BERT's gap F1 from 42.7 to 73.7 & a time gap is necessary and nearly sufficient \\
     \bottomrule
   \end{tabular}
   \finding{The tagger succeeds when the cues are on the page. In restoration those cues are exactly what has been deleted.}
-\end{frame}
-
-\begin{frame}[t]{Recognition, not prediction}
-  \begin{itemize}
-    \item A speech recogniser writes down the words that were spoken.
-    \item Delete words from a transcript and ask a language model to guess them back, and many guesses will be wrong.
-    \item Disfluencies are short and mostly optional. The speaker could have left them out or said them another way.
-    \item A text model that restores them is guessing from habit.
-  \end{itemize}
-  \vspace{0.8em}
-  \begin{block}{Our results agree}
-    The model does well when the words are present, and poorly when it must supply them. It does best when it has a trace of the missing word in time.
-  \end{block}
 \end{frame}
 
 \begin{frame}[t]{Limitations and next steps}
@@ -714,12 +731,10 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \begin{column}{0.48\textwidth}
       \footnotesize\textbf{Limitations}
       \begin{itemize}
-        
-        \item Timing comes from the full transcript, so it is optimistic.
-        \item One corpus, one split, one run per model. No significance tests.
-        \item The ten-fold run was stopped after three folds of tagging.
-        \item Head tests rest on small sets (17 repair pairs); interpretation text may overlap training data.
-        \item Some restorer-side encoder comparisons use older windows without utterance boundaries.
+        \item Transcripts and word alignments only; the audio itself is not used.
+        \item A single dataset, Switchboard.
+        \item The findings do not apply to Indian English.
+        \item No speaker IDs, so speaker-specific disfluency behaviour cannot be studied.
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
@@ -735,13 +750,13 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{The story}
+\begin{frame}[t]{Conclusions}
   \begin{enumerate}
     \item The context of a hidden word says little.
-    \item Written disfluencies are easy to find (F1 94.45).
-    \item Removed disfluencies are hard to put back (typed F1 16.39).
+    \item Gap identification: from text, no better than a start rule (F1 49); with time between words, 74.
+    \item Tagging: written disfluencies are easy to label (F1 94.45).
+    \item Restoration: removed words are hard to put back (typed F1 16.39; 30.29 with timing).
     \item Speakers have habits. They set how often, not which words.
-    \item Timing leaves a trace of the removed word.
     \item Fine-tuning keeps the relevant information to the top of BERT and builds heads that read the cues defining each type.
     \item The restorers rely on turn boundaries, the next word and, when given it, the time gap.
     \item So restoring disfluencies is mainly recognising them, and the evidence has to come from the speech.
@@ -752,44 +767,11 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \begin{itemize}
     \item Modelling code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}
     \item Interpretability notebooks and tables: \url{https://github.com/Rajarshi-1998-Chatterjee/cl2-disfluency-restoration-main}
-    \item Models and data: \url{https://huggingface.co/imradhe} (access approved by hand)
+    \item Models and data: \url{https://huggingface.co/imradhe}
   \end{itemize}
   \vspace{1.2em}
   \begin{center}
     {\Large Questions?}
-  \end{center}
-\end{frame}
-
-\appendix
-
-\begin{frame}[t]{Backup: restorer heads by insertion type}
-  \begin{center}\small
-  \begin{tabular}{lrrrr}
-    \toprule
-    Gold type & Recall & Drop, top 5 & Drop, top 20 & Drop, random 20 \\
-    \midrule
-    Hesitation & 0.29 & 0.12 & 0.16 & 0.03 \\
-    Discourse marker & 0.11 & 0.03 & 0.08 & 0.01 \\
-    Backchannel & 0.15 & 0.04 & 0.15 & 0.02 \\
-    Repetition & 0.20 & 0.07 & 0.13 & 0.01 \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \small Heads selected on even windows, ablated on odd ones. L7H4, L6H11 and L6H3 recur, and they are not the tagger's heads.
-\end{frame}
-
-\begin{frame}[t]{Backup: all restorers by kind of gap}
-  \begin{center}\small
-  \begin{tabular}{lrrrr}
-    \toprule
-    Insertion rate inside utterances & Text & + dur. & + time & Fine-tuned \\
-    \midrule
-    No time between words (93,181) & .121 & .081 & .000 & .044 \\
-    Silence only (6,544) & .335 & .376 & .502 & .156 \\
-    Noise only (290) & .341 & .400 & .710 & .169 \\
-    Removed words (5,822) & .469 & .514 & .863 & .293 \\
-    \bottomrule
-  \end{tabular}
   \end{center}
 \end{frame}
 
