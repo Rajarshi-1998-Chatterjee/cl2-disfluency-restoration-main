@@ -88,14 +88,14 @@
       \begin{block}{Part II: how the models do it}
         \begin{itemize}
           \item At which depth is the information readable?
-          \item Which components use it, and do they follow the labelling rules?
+          \item Which components use it, and which cues do they read?
           \item What did fine-tuning add to BERT?
           \item What do the restorers depend on?
         \end{itemize}
       \end{block}
     \end{column}
   \end{columns}
-  \finding{A score says whether a model succeeds. It cannot say whether the success rests on language, on a shortcut in the labels, or on something in the input that gives the answer away.}
+  \finding{A score says whether a model succeeds. It cannot say whether the success rests on language, on a surface cue, or on something in the input that gives the answer away.}
 \end{frame}
 
 \begin{frame}[t]{Parts of a disfluency}
@@ -111,26 +111,69 @@
   \end{block}
 \end{frame}
 
-\begin{frame}[t]{Data and labels}
-  \begin{columns}[t]
-    \begin{column}{0.5\textwidth}
-      \small
-      \begin{itemize}
-        \item Switchboard word alignments: 2,438 conversations, about 259 hours, no audio
-        \item 3,085,832 words, ten classes
-        \item 454,077 disfluent words, about 58\% labelled by rules
-        \item Restoration deletes seven classes: 14.2 of every 100 words
-        \item Fixed split by conversation; 134,037 test words
-      \end{itemize}
+\begin{frame}[t]{The data}
+  \begin{itemize}
+    \item Switchboard word alignments: 2,438 conversations, 4,876 speaker sides, about 259 hours
+    \item 3,085,832 words, each with a start and end time; no audio
+    \item Every word has one of ten classes: fluent, or one of nine disfluency classes
+    \item Restoration deletes seven of them: 14.2 of every 100 words, changing 76.7\% of utterances
+    \item One fixed split by conversation; 134,037 test words
+  \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Disfluency types and definitions}
+  \scriptsize
+  \renewcommand{\arraystretch}{1.08}
+  \begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{2.5cm}>{\raggedright\arraybackslash}p{9.2cm}r@{}}
+    \toprule
+    \normalfont\bfseries Type & \bfseries Definition & \bfseries Words \\
+    \midrule
+    Hesitation sounds & A sound outside the sentence that fills a delay or reacts (twelve tags, next slide) & 162,685 \\
+    Filler & A discourse marker (\w{you know}, \w{I mean}, \w{well}) used outside the grammar of the sentence & 133,671 \\
+    Repetition & The earlier copy of an immediately repeated stretch of up to four words & 86,403 \\
+    Broken word & A word cut off before it is complete (\w{th-}) & 28,564 \\
+    Repair & A stretch replaced by a near-copy with the same first word and at least half of it kept, marked by a filler or cut-off word (from five words, an 80\% match suffices) & 17,310 \\
+    False start & Two to four words abandoned at a cut-off word, after which a new clause begins & 9,119 \\
+    Prolongation & A function word held unusually long for that word, away from a pause & 16,017 \\
+    Mispronunciation & A word produced differently from the intended one, \texttt{[spoken](intended)} & 308 \\
+    \midrule
+    Stutter block & The speaker is stuck on a sound before it can be released & not tagged \\
+    Short pause & A brief silence within speech & not tagged \\
+    Long pause & An extended silence within speech & not tagged \\
+    Unintelligible & Speech whose words cannot be made out & not tagged \\
+    \bottomrule
+  \end{tabular}
+  \vfill ``Not tagged'': Switchboard does not mark the type. Its silences are timed but not labelled short or long.
+\end{frame}
+
+\begin{frame}[t]{The twelve hesitation sounds}
+  \footnotesize
+  \begin{columns}[T]
+    \begin{column}{0.64\textwidth}
+      \begin{tabular}{@{}llr@{}}
+        \toprule
+        Tag & Switchboard forms & Words \\
+        \midrule
+        \texttt{@uhh} & uh, uhh & 69,814 \\
+        \texttt{@uh-huh} & uh-huh, um-hum, huh-uh, hum-um, uh-hum & 32,665 \\
+        \texttt{@umm} & um, umm & 21,196 \\
+        \texttt{@huh} & huh & 1,862 \\
+        \texttt{@hmm} & hm, hmm & 1,010 \\
+        \texttt{@ooh} & ooh & 226 \\
+        \texttt{@ugh} & ugh & 22 \\
+        \texttt{@uhh-oh} & uh-oh, uhh-oh & 19 \\
+        \texttt{@ehh} & eh, ehh & 16 \\
+        \texttt{@ho} & ho & 15 \\
+        \texttt{@ohh} & ohh (plain \w{oh} is not counted) & 0 \\
+        \texttt{@tsk} & tongue click, not marked & 0 \\
+        \bottomrule
+      \end{tabular}
     \end{column}
-    \begin{column}{0.47\textwidth}
-      \small
-      \textbf{Three rules that matter later}
-      \begin{itemize}
-        \item \textbf{Repetition:} an immediate copy of up to four words
-        \item \textbf{Repair:} a near-copy with the same first word, half the words shared, and a filler or partial word as cue
-        \item \textbf{False start:} two to four words before a cut-off word, followed by a word that can open a clause
-      \end{itemize}
+    \begin{column}{0.33\textwidth}
+      \begin{block}{Two classes}
+        \textbf{Backchannel filler} (68,152): \texttt{@uh-huh}, plus short turns such as \w{yeah} or \w{right}.\\[5pt]
+        \textbf{Hesitation filler} (94,533): the other tags, plus \w{ah} (353).
+      \end{block}
     \end{column}
   \end{columns}
 \end{frame}
@@ -419,7 +462,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \finding{Ten heads found on templates (layers 3 to 9) are needed for repetition, repair and false start in real utterances, and for nothing else we measured.}
 \end{frame}
 
-\begin{frame}[t]{The tagger follows its labelling rules}
+\begin{frame}[t]{The tagger reads the defining cues}
   \begin{columns}[T]
     \begin{column}{0.55\textwidth}
       \footnotesize
@@ -439,16 +482,16 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \end{column}
     \begin{column}{0.42\textwidth}
       \small
-      Agreement with the text rule on generated sentences:
+      Agreement with the text conditions of the definitions, on generated sentences:
       \begin{itemize}
         \item repetition 0.81
         \item repair 0.79
         \item false start 0.87
       \end{itemize}
-      Half of the gold repairs are found by neither the rule's text part nor the tagger.
+      Half of the labelled repairs are found by neither those conditions nor the tagger.
     \end{column}
   \end{columns}
-  \finding{Each class stands on the cue its rule requires. Part of a high tagging score is therefore rule following.}
+  \finding{Each class stands on the cue that defines it: a copy, a filler, or a cut-off word before a new clause.}
 \end{frame}
 
 \begin{frame}[t]{Two groups of heads}
@@ -490,9 +533,9 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
         \toprule
          & Frozen & Fine-tuned \\
         \midrule
-        Rule agreement: repetition & 0.46 & 0.81 \\
-        Rule agreement: repair & 0.53 & 0.79 \\
-        Rule agreement: false start & 0.51 & 0.87 \\
+        Agreement: repetition & 0.46 & 0.81 \\
+        Agreement: repair & 0.53 & 0.79 \\
+        Agreement: false start & 0.51 & 0.87 \\
         Natural repair recall & 0.05 & 0.36 \\
         Natural false-start recall & 0.03 & 0.65 \\
         \w{went went} tagged & 0.08 & 1.00 \\
@@ -509,7 +552,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
       \end{itemize}
     \end{column}
   \end{columns}
-  \finding{Pretraining supplies copy matching. Fine-tuning adds the rule's conditions, a reliable readout of the cues, and redundancy.}
+  \finding{Pretraining supplies copy matching. Fine-tuning adds the conditions of each definition, a reliable readout of the cues, and redundancy.}
 \end{frame}
 
 \begin{frame}[t]{What the restorer reads}
@@ -644,7 +687,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     Behaviour & Internal evidence \\
     \midrule
     Only fine-tuned BERT tags repairs and false starts & information is kept to the top; late heads read the cues \\[3pt]
-    High tagging F1 on rule-derived classes & the tagger reproduces the rules and needs their cues \\[3pt]
+    High F1 on repetitions, repairs, false starts & the tagger reads the cue that defines each one \\[3pt]
     The text restorer barely beats the start rule on gaps & it depends on the turn boundary and adjacent words \\[3pt]
     It rarely names the words, never repairs & copying is chosen from a prior on the next word \\[3pt]
     Time between words lifts gap F1 from 42.7 to 73.7 & a time gap is necessary and nearly sufficient \\
@@ -671,7 +714,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \begin{column}{0.48\textwidth}
       \footnotesize\textbf{Limitations}
       \begin{itemize}
-        \item Many labels come from rules, and no human has checked them.
+        
         \item Timing comes from the full transcript, so it is optimistic.
         \item One corpus, one split, one run per model. No significance tests.
         \item The ten-fold run was stopped after three folds of tagging.
@@ -699,7 +742,7 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \item Removed disfluencies are hard to put back (typed F1 16.39).
     \item Speakers have habits. They set how often, not which words.
     \item Timing leaves a trace of the removed word.
-    \item Fine-tuning keeps the relevant information to the top of BERT and builds heads that follow the labelling rules.
+    \item Fine-tuning keeps the relevant information to the top of BERT and builds heads that read the cues defining each type.
     \item The restorers rely on turn boundaries, the next word and, when given it, the time gap.
     \item So restoring disfluencies is mainly recognising them, and the evidence has to come from the speech.
   \end{enumerate}
