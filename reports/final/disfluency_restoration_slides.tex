@@ -5,6 +5,12 @@
 \usepackage{xcolor}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
+\usepackage{amsmath}
+\definecolor{seriesgreen}{HTML}{1B8A5A}
+\pgfplotsset{talk/.style={grid=major, grid style={black!8}, axis line style={black!45}, tick style={black!45},
+  tick label style={font=\scriptsize}, label style={font=\scriptsize}, title style={font=\small, yshift=-3pt},
+  legend style={font=\scriptsize, draw=none, fill=none}, legend cell align=left}}
+\newcommand{\finding}[1]{\vfill\begin{block}{}\small #1\end{block}}
 
 \definecolor{seriesblue}{HTML}{257DE0}
 \definecolor{seriesorange}{HTML}{D9581A}
@@ -56,18 +62,30 @@
   \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Five questions}
-  \begin{enumerate}
-    \item How much does the context of a hidden word say?
-    \item How well can disfluencies be found when they are written?
-    \item Can they be restored once they are removed?
-    \item How much does timing add?
-    \item What do the trained models use?
-  \end{enumerate}
-  \vspace{0.8em}
-  \begin{block}{The audio}
-    This release of Switchboard has no audio. Comparing phones from the sound is left for later work.
-  \end{block}
+\begin{frame}[t]{Two questions, studied together}
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Part I: what can be recovered}
+        \begin{itemize}
+          \item How much does the context of a hidden word say?
+          \item How well are written disfluencies found?
+          \item Can removed ones be restored?
+          \item What does timing add?
+        \end{itemize}
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Part II: how the models do it}
+        \begin{itemize}
+          \item At which depth is the information readable?
+          \item Which components use it, and do they follow the labelling rules?
+          \item What did fine-tuning add to BERT?
+          \item What do the restorers depend on?
+        \end{itemize}
+      \end{block}
+    \end{column}
+  \end{columns}
+  \finding{A score says whether a model succeeds. It cannot say whether the success rests on language, on a shortcut in the labels, or on something in the input that gives the answer away.}
 \end{frame}
 
 \begin{frame}[t]{Parts of a disfluency}
@@ -83,63 +101,51 @@
   \end{block}
 \end{frame}
 
-\begin{frame}[t]{People differ, and so do settings}
-  \begin{itemize}
-    \item About 0.06 disfluencies per word between people, and about 0.008 with a computer
-    \item Some Switchboard speakers produce about three times the average rate
-    \item Some speakers mostly repeat words, others mostly drop phrases
-    \item The choice of \w{uh} or \w{um} shifts between groups and over time
-  \end{itemize}
-  \vspace{0.8em}
-  \begin{block}{}
-    A disfluency depends on who is speaking, to whom, about what, and when.
-  \end{block}
-\end{frame}
-
-\begin{frame}[t]{The data}
+\begin{frame}[t]{Data and labels}
   \begin{columns}[t]
     \begin{column}{0.5\textwidth}
+      \small
       \begin{itemize}
-        \item 2,438 conversations, 4,876 speaker sides
-        \item About 259 hours of speech
-        \item 3,085,832 words after dropping noise and laughter
+        \item Switchboard word alignments: 2,438 conversations, about 259 hours, no audio
+        \item 3,085,832 words, ten classes
         \item 454,077 disfluent words, about 58\% labelled by rules
+        \item Restoration deletes seven classes: 14.2 of every 100 words
+        \item Fixed split by conversation; 134,037 test words
       \end{itemize}
     \end{column}
-    \begin{column}{0.46\textwidth}
+    \begin{column}{0.47\textwidth}
+      \small
+      \textbf{Three rules that matter later}
       \begin{itemize}
-        \item Every word has a start and end time
-        \item No audio in this release
-        \item Deleting seven classes removes 14.2 of every 100 words
-        \item 76.7\% of utterances lose at least one word
+        \item \textbf{Repetition:} an immediate copy of up to four words
+        \item \textbf{Repair:} a near-copy with the same first word, half the words shared, and a filler or partial word as cue
+        \item \textbf{False start:} two to four words before a cut-off word, followed by a word that can open a clause
       \end{itemize}
     \end{column}
   \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Split and three tasks}
-  \begin{columns}[t]
-    \begin{column}{0.5\textwidth}
-      \footnotesize
-      \begin{tabular}{lrrr}
-        \toprule
-         & Train & Dev & Test \\
-        \midrule
-        Conversations & 2,122 & 173 & 143 \\
-        Speaker sides & 4,244 & 346 & 286 \\
-        Words & 2,787,099 & 164,696 & 134,037 \\
-        Deleted (\%) & 14.1 & 14.6 & 14.9 \\
-        \bottomrule
-      \end{tabular}
-    \end{column}
-    \begin{column}{0.46\textwidth}
-      \begin{enumerate}
-        \item \textbf{Hidden word:} the place is known, the word is not
-        \item \textbf{Tagging:} label every word in a verbatim transcript
-        \item \textbf{Restoration:} find and name the removed words
-      \end{enumerate}
-    \end{column}
-  \end{columns}
+\begin{frame}[t]{Models}
+  \small
+  \begin{tabular}{lp{10.2cm}}
+    \toprule
+    Task & Models \\
+    \midrule
+    Hidden word & hashed logistic regression (with surprisal, locality, durations), GloVe, fine-tuned BERT \\
+    Tagging & rules, linear model, fine-tuned BERT, classifier on frozen BERT \\
+    Restoration & frequency table, linear model, fine-tuned BERT: up to three units per gap, with copy pointers \\
+    Timing & classifiers on frozen BERT vectors with (i) text, (ii) + word durations, (iii) + time between words \\
+    \bottomrule
+  \end{tabular}
+  \finding{Word times come from aligning the full transcript. A deleted word leaves its time behind, so scores that use the time between words are optimistic.}
+\end{frame}
+
+\begin{frame}
+  \begin{center}
+    {\color{seriesblue}\small\bfseries PART I}\\[6pt]
+    {\LARGE\bfseries What can be recovered}\\[14pt]
+    \begin{minipage}{0.72\textwidth}\centering\small From a hidden word, to tagging, to restoration with and without timing.\end{minipage}
+  \end{center}
 \end{frame}
 
 \begin{frame}[t]{Task 1: context of a hidden word}
@@ -224,27 +230,6 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
       \end{itemize}
     \end{column}
   \end{columns}
-\end{frame}
-
-\begin{frame}[t]{Likely places, but not the expected words}
-  \begin{center}
-  \footnotesize
-  \begin{tabular}{p{6.2cm}rr}
-    \toprule
-    How the places were picked & Removal (\%) & Exact (\%) \\
-    \midrule
-    All sides, own favourite filling, utterance start & 36.1 & 5.0 \\
-    Heaviest tenth of sides, own favourite filling & 45.6 & 6.9 \\
-    Training counts over 50\% for the next word & 54.4 & 9.9 \\
-    Text classifier over 50\% & 67.0 & 9.2 \\
-    With time between words, over 50\% & 74.7 & 19.4 \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.6em}
-  \begin{block}{Message}
-    Something is often missing, but it is seldom the word we expected.
-  \end{block}
 \end{frame}
 
 \begin{frame}[t]{The chance of a removal matches what happens}
@@ -342,106 +327,320 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
   \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{Looking inside the models}
-  \begin{itemize}
-    \item \textbf{Patching:} copy activations from one input into another and watch the output
-    \item \textbf{Head ablation:} replace a set of heads by their mean, and compare with random heads
-    \item \textbf{Also:} weight comparison, CKA, probes, changing words or time inputs
-    \item \textbf{Models:} fine-tuned tagger and restorer, frozen-BERT tagger, three frozen-BERT restorers
-  \end{itemize}
-  \vspace{0.8em}
-  \begin{block}{Scope}
-    One trained model of each kind, so intervals cover sampling and not training.
-  \end{block}
+\begin{frame}
+  \begin{center}
+    {\color{seriesblue}\small\bfseries PART II}\\[6pt]
+    {\LARGE\bfseries Inside the models}\\[14pt]
+    \begin{minipage}{0.72\textwidth}\centering\small Where the information forms, which components use it, what fine-tuning added, and what the restorers depend on.\end{minipage}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{Tools, and what each can show}
+  \small
+  \begin{tabular}{lp{5.3cm}p{4.6cm}}
+    \toprule
+    Method & What we do & What it can show \\
+    \midrule
+    Linear probes & ridge classifier on each layer's hidden states & information is available \\
+    Activation patching & copy activations from a sentence that differs in one cue & which activations carry the effect \\
+    Head ablation & replace heads by their mean; compare with random heads & whether heads are needed \\
+    CKA, weight change & compare encoders layer by layer & where training moved the network \\
+    Input interventions & replace, swap or substitute inputs & what a decision depends on \\
+    \bottomrule
+  \end{tabular}
+  \vspace{0.5em}
+  \[
+    e=\frac{m_{\text{patched}}-m(x)}{m(x')-m(x)}
+    \qquad \text{\footnotesize share of the logit gap between sentences $x$ and $x'$ carried by the patch}
+  \]
+\end{frame}
+
+\begin{frame}[t]{Where the information forms}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[talk, width=0.82\textwidth, height=5.4cm, xmin=0, xmax=12, ymin=0.6, ymax=1.0,
+    xtick={0,2,4,6,8,10,12}, xlabel={Layer}, ylabel={Probe AUC}, legend pos=outer north east]
+    \addplot[seriesblue, very thick, mark=*] table[x=layer, y=REPETITIONtagger] {probes.dat}; \addlegendentry{repetition}
+    \addplot[seriesorange, very thick, mark=square*] table[x=layer, y=REPAIRtagger] {probes.dat}; \addlegendentry{repair}
+    \addplot[seriesgreen, very thick, mark=triangle*] table[x=layer, y=FALSESTARTtagger] {probes.dat}; \addlegendentry{false start}
+    \addlegendimage{black!60, densely dashed, thick} \addlegendentry{pretrained BERT}
+    \addplot[seriesblue, thick, densely dashed, forget plot] table[x=layer, y=REPETITIONbase] {probes.dat};
+    \addplot[seriesorange, thick, densely dashed, forget plot] table[x=layer, y=REPAIRbase] {probes.dat};
+    \addplot[seriesgreen, thick, densely dashed, forget plot] table[x=layer, y=FALSESTARTbase] {probes.dat};
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \finding{Fine-tuning raises the information by layers 6 to 8 and keeps it to the top. Pretrained BERT loses it with depth (repair 0.68, false start 0.76 at the last layer).}
+\end{frame}
+
+\begin{frame}[t]{The signal moves to the abandoned words}
+  \small In \w{we went \,we went}, the first two words are disfluent with probability 0.997; change the restart and it is about 0.01.
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[talk, width=0.5\textwidth, height=5cm, xmin=0, xmax=11, ymin=0, ymax=1.35, ytick={0,0.5,1},
+    xlabel={Patched layer}, ylabel={Effect restored}, title={Residual patching}, legend pos=north west, legend columns=2]
+    \addplot[seriesblue, very thick, mark=*] table[x=layer, y=R] {patching.dat}; \addlegendentry{abandoned}
+    \addplot[seriesorange, very thick, densely dashed, mark=square*, mark options={solid}] table[x=layer, y=S] {patching.dat}; \addlegendentry{restart}
+  \end{axis}
+  \end{tikzpicture}\hfill
+  \begin{tikzpicture}
+  \begin{axis}[talk, width=0.5\textwidth, height=5cm, ymin=0, ymax=1.15, xtick={0,...,6}, xticklabels={1,2,3,5,10,20,40},
+    xlabel={Heads removed}, ylabel={Effect destroyed}, title={Head ablation}, legend pos=north west]
+    \addplot[seriesblue, very thick, mark=*] table[x=i, y=top] {ablation.dat}; \addlegendentry{top-ranked}
+    \addplot[black!55, very thick, densely dashed, mark=triangle*, mark options={solid}] table[x=i, y=random] {ablation.dat}; \addlegendentry{random}
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \finding{The ``a copy follows'' signal is written back onto the earlier words between layers 2 and 7, by many heads and no single one.}
+\end{frame}
+
+\begin{frame}[t]{The same heads matter on natural text}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[talk, ybar, width=0.9\textwidth, height=5.3cm, bar width=13pt, ymin=0, ymax=0.55,
+    symbolic x coords={Repetition,Repair,False start,Hesitation,Partial word,DM filler}, xtick=data,
+    enlarge x limits=0.1, ylabel={Drop in recall}, xmajorgrids=false, area legend, legend pos=north east]
+    \addplot[fill=seriesblue, draw=none] coordinates {(Repetition,0.35) (Repair,0.34) (False start,0.45) (Hesitation,0.003) (Partial word,0.003) (DM filler,0.003)};
+    \addplot[fill=black!30, draw=none] coordinates {(Repetition,0.02) (Repair,0.02) (False start,0.05) (Hesitation,0.003) (Partial word,0.003) (DM filler,0.003)};
+    \legend{ten template heads, ten random heads}
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \finding{Ten heads found on templates (layers 3 to 9) are needed for repetition, repair and false start in real utterances, and for nothing else we measured.}
 \end{frame}
 
 \begin{frame}[t]{The tagger follows its labelling rules}
-  \begin{itemize}
-    \item About ten attention heads, mostly in layers 7 to 11, mark earlier words as abandoned
-    \item Removing them removes the tag. Fillers and partial words are untouched
-    \item Agreement with the rule on generated sentences: 0.81 repetition, 0.79 repair, 0.87 false start
-    \item Deleting the cue a rule needs removes the tag: a copy, a filler plus a partial restart, a cut-off word plus a clause starter
-    \item Late heads look at the filler (95\% of one head's attention) and the partial word (92\%)
-    \item Early heads in layers 2 to 5 find the copy in a repetition
-  \end{itemize}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \footnotesize
+      \begin{tabular}{lrr}
+        \toprule
+        One edit to a natural utterance & $\Delta P$ & Tagged \\
+        \midrule
+        Repetition: \w{uh} between copies & 0.00 & 0.85 \\
+        Repetition: \w{dog} between copies & $-$0.81 & 0.06 \\
+        Repair: delete the cue words & $-$0.37 & 0.00 \\
+        Repair: control deletion & $-$0.07 & 0.27 \\
+        False start: delete partial word & $-$0.66 & 0.00 \\
+        False start: restart word $\to$ \w{dog} & $-$0.63 & 0.07 \\
+        False start: control substitution & $-$0.09 & 0.58 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      Agreement with the text rule on generated sentences:
+      \begin{itemize}
+        \item repetition 0.81
+        \item repair 0.79
+        \item false start 0.87
+      \end{itemize}
+      Half of the gold repairs are found by neither the rule's text part nor the tagger.
+    \end{column}
+  \end{columns}
+  \finding{Each class stands on the cue its rule requires. Part of a high tagging score is therefore rule following.}
 \end{frame}
 
-\begin{frame}[t]{Fine-tuning added the rules}
-  \begin{center}
-  \footnotesize
-  \begin{tabular}{lrr}
-    \toprule
-     & Frozen & Fine-tuned \\
-    \midrule
-    Agreement with the rule, repetition & 0.46 & 0.81 \\
-    Agreement with the rule, repair & 0.53 & 0.79 \\
-    Agreement with the rule, false start & 0.51 & 0.87 \\
-    Recall on natural repairs & 0.05 & 0.36 \\
-    Recall on natural false starts & 0.03 & 0.65 \\
-    Repetition recall lost, ten copy heads removed & 0.84 & 0.31--0.43 \\
-    \bottomrule
-  \end{tabular}
-  \end{center}
-  \vspace{0.4em}
-  \begin{block}{Message}
-    Pretraining supplies the copy heads (layer 2). Fine-tuning supplies the rules and spreads the work over many more heads.
-  \end{block}
-\end{frame}
-
-\begin{frame}[t]{The restorer reads the boundary and the next word}
-  \begin{itemize}
-    \item Utterance starts are 7\% of gaps but hold 44\% of the removals. Backchannels are almost all there
-    \item Backchannel AUC: restorer 0.986, a rule on the utterance start 0.977
-    \item Removing the separator between utterances: gap F1 49.1 to 38.7
-    \item Inside utterances it beats a lookup on the next word: AUC 0.882 against 0.807
-    \item Repairs and false starts: the right class is never chosen (0 of 219, 0 of 91)
-    \item A nonce word after a repetition gap removes the copy
-  \end{itemize}
-\end{frame}
-
-\begin{frame}[t]{The restorer with timing detects time gaps}
-  \begin{center}
-  \footnotesize
+\begin{frame}[t]{Two groups of heads}
+  \small
+  \begin{columns}[t]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Repair and false start: late heads}
+        L7H8, L8H0, L9H10, L8H9, L11H2\\[3pt]
+        L7H8 puts 95\% of the abandoned words' attention on the filler; L11H2 puts 92\% on the partial word.
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Repetition: early heads}
+        L2H0, L2H6, L2H9, L3H0, L5H0\\[3pt]
+        They attend to the earlier copy, and share only a few late readout heads with the other group.
+      \end{block}
+    \end{column}
+  \end{columns}
+  \vspace{0.6em}
+  \begin{center}\footnotesize
   \begin{tabular}{lrrr}
     \toprule
-    Inputs replaced (mean / other gap) & Text & Dur. & Time \\
+    Held-out drop in recall, ten heads chosen for & Repetition & Repair & False start \\
     \midrule
-    None & 0.86 & 0.89 & 0.98 \\
-    Both BERT vectors & 0.70 / 0.59 & 0.83 / 0.70 & 0.97 / 0.97 \\
-    Time between words & & & 0.74 / 0.67 \\
+    repair & 0.16 & 0.90 & 0.92 \\
+    false start (partial word) & 0.00 & 0.70 & 0.92 \\
+    random heads & 0.02 & 0.04 & 0.07 \\
     \bottomrule
   \end{tabular}
   \end{center}
-  \vspace{0.2em}
+  \vfill\footnotesize The repair analyses rest on 17 pairs and are the weakest.
+\end{frame}
+
+\begin{frame}[t]{What fine-tuning added}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \footnotesize
+      \begin{tabular}{lrr}
+        \toprule
+         & Frozen & Fine-tuned \\
+        \midrule
+        Rule agreement: repetition & 0.46 & 0.81 \\
+        Rule agreement: repair & 0.53 & 0.79 \\
+        Rule agreement: false start & 0.51 & 0.87 \\
+        Natural repair recall & 0.05 & 0.36 \\
+        Natural false-start recall & 0.03 & 0.65 \\
+        \w{went went} tagged & 0.08 & 1.00 \\
+        Repetition recall lost, ten heads & 0.84 & .31--.43 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item Heads L2H0 and L2H9 of pretrained BERT already look at the earlier copy (attention 0.79)
+        \item Without fine-tuning, repetition depends on which word is repeated
+        \item With it, the same work is spread over many more heads
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \finding{Pretraining supplies copy matching. Fine-tuning adds the rule's conditions, a reliable readout of the cues, and redundancy.}
+\end{frame}
+
+\begin{frame}[t]{What the restorer reads}
+  \begin{columns}[T]
+    \begin{column}{0.55\textwidth}
+      \begin{tikzpicture}
+      \begin{axis}[talk, ybar, width=1.08\textwidth, height=5.1cm, bar width=7pt, ymin=0.5, ymax=1.18, ytick={0.5,0.6,0.7,0.8,0.9,1.0},
+        symbolic x coords={All,Hesitation,Backchannel,Repetition}, xtick=data, enlarge x limits=0.18,
+        ylabel={AUC, removal vs none}, xmajorgrids=false, area legend, legend pos=north west, legend columns=2]
+        \addplot[fill=seriesblue, draw=none] coordinates {(All,0.882) (Hesitation,0.879) (Backchannel,0.986) (Repetition,0.816)};
+        \addplot[fill=seriesorange, draw=none] coordinates {(All,0.807) (Hesitation,0.778) (Backchannel,0.984) (Repetition,0.749)};
+        \addplot[fill=black!30, draw=none] coordinates {(All,0.704) (Hesitation,0.697) (Backchannel,0.977) (Repetition,0.565)};
+        \legend{restorer, next word + start, start only}
+      \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.42\textwidth}
+      \small
+      \begin{itemize}
+        \item Utterance starts: 7\% of gaps, 44\% of removals
+        \item Removing the utterance separator: gap F1 49.1 to 38.7
+        \item Right class for repairs 0 of 219, false starts 0 of 91
+        \item Copy pointer chosen: original next word 18\%, common word 25\%, nonce word 1 of 2,474
+      \end{itemize}
+    \end{column}
+  \end{columns}
+  \finding{Backchannels are explained by the turn boundary. Elsewhere the restorer gains on lookups mostly through the two adjacent words.}
+\end{frame}
+
+\begin{frame}[t]{The timing restorer detects time gaps}
+  \begin{center}\footnotesize
+  \begin{tabular}{lrrr}
+    \toprule
+    AUC when replaced by mean / another gap & Text & + durations & + time between \\
+    \midrule
+    Nothing replaced & 0.86 & 0.89 & 0.98 \\
+    Both BERT vectors & 0.70 / 0.59 & 0.83 / 0.70 & 0.97 / 0.97 \\
+    Time between words & -- & -- & 0.74 / 0.67 \\
+    All timing inputs & -- & 0.86 / 0.83 & 0.70 / 0.63 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \small
   \begin{itemize}
-    \item AUC for finding the places. The time between words alone has AUC 0.97 to 0.98
-    \item 98\% of removals leave a time gap. So do 9,552 silence-only gaps, against 10,456 with a removed word
-    \item 91\% of the model's false insertions are in silence gaps
-    \item With no time gap it inserts nothing. With a removed word's time gap, 81\% of never-gapped gaps get an insertion
+    \item 10,456 of 10,631 removals leave a time gap; so do 9,552 silences and 587 noises
+    \item 91\% of its false insertions are in silences
+    \item Take the time gap away and it inserts nothing; give a removed word's time to gaps that had none and 81\% get an insertion
+    \item A 20\,ms rule: gap F1 66.7; model: 73.7. Gap length adds about 4 points, words about 3
   \end{itemize}
 \end{frame}
 
-\begin{frame}[t]{The words still matter}
-  \begin{itemize}
-    \item At the same length of time, silences come before \w{so}, \w{well}, \w{but}, \w{and}; removals before \w{it}, \w{i}, \w{a}, \w{of}
-    \item A function word in place of a conjunction raises insertions at silences from 0.24 to 0.65 (time model) and from 0.07 to 0.33 (fine-tuned, text only)
-    \item Time length adds about 4 points of gap F1 and the words about 3, above a 20 ms rule (66.7)
-    \item The fine-tuned restorer never sees time, yet inserts 3.5 times more at silences than elsewhere inside utterances
-  \end{itemize}
-  \vspace{0.8em}
-  \begin{block}{Message}
-    The time gap decides almost everything. The word prior is real in all the restorers.
-  \end{block}
+\begin{frame}[t]{The next word is a cause, not only a correlate}
+  \begin{center}
+  \begin{tikzpicture}
+  \begin{axis}[talk, ybar, width=0.9\textwidth, height=5.1cm, bar width=13pt, ymin=0, ymax=0.8,
+    symbolic x coords={Text,+ durations,+ time between,Fine-tuned}, xtick=data, enlarge x limits=0.18,
+    ylabel={Insertion rate}, xmajorgrids=false, area legend, legend columns=3, legend style={at={(0.5,1.02)}, anchor=south}]
+    \addplot[fill=black!30, draw=none] coordinates {(Text,0.27) (+ durations,0.28) (+ time between,0.24) (Fine-tuned,0.07)};
+    \addplot[fill=seriesblue, draw=none] coordinates {(Text,0.33) (+ durations,0.28) (+ time between,0.26) (Fine-tuned,0.09)};
+    \addplot[fill=seriesorange, draw=none] coordinates {(Text,0.56) (+ durations,0.49) (+ time between,0.65) (Fine-tuned,0.33)};
+    \legend{original conjunction, another conjunction, pronoun or function word}
+  \end{axis}
+  \end{tikzpicture}
+  \end{center}
+  \finding{1,108 silent gaps before a conjunction or discourse starter. All four restorers share a prior on where speakers pause without removing anything.}
 \end{frame}
 
 \begin{frame}[t]{Two encoders, two solutions}
-  \begin{itemize}
-    \item Weight change from pretrained BERT: 2.7\% (tagger) and 3.2\% (restorer)
-    \item The changes are nearly orthogonal: cosine 0.07 to 0.10 per layer
-    \item Last-layer CKA between the two models: 0.24
-    \item The important heads are different heads. Ablating the other model's top ten acts like random heads
-    \item The tagger's false starts use four layer-11 heads (L11H2, L11H3, L11H4, L11H8) that read the partial word
-  \end{itemize}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \begin{tikzpicture}
+      \begin{axis}[talk, width=1.05\textwidth, height=5.4cm, xmin=0, xmax=12, ymin=0, ymax=1.05, xtick={0,2,4,6,8,10,12},
+        xlabel={Layer}, ylabel={Linear CKA}, legend pos=south west]
+        \addplot[seriesblue, very thick, mark=*] table[x=layer, y=basetagger] {cka.dat}; \addlegendentry{BERT vs tagger}
+        \addplot[seriesgreen, very thick, mark=triangle*] table[x=layer, y=baserestorer] {cka.dat}; \addlegendentry{BERT vs restorer}
+        \addplot[seriesorange, very thick, mark=square*] table[x=layer, y=taggerrestorer] {cka.dat}; \addlegendentry{tagger vs restorer}
+      \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small
+      \begin{itemize}
+        \item Weights move little (2.7\% and 3.2\%) and in nearly orthogonal directions (cosine 0.07 to 0.10)
+        \item Weight change marks each model's own important heads ($p=0.0006$, $0.007$)
+        \item The other model's top ten heads mostly act like random heads; the exception is tagger repair (0.15 against 0.02)
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Readable is not the same as usable}
+  \begin{columns}[T]
+    \begin{column}{0.54\textwidth}
+      \footnotesize
+      \begin{tabular}{lr}
+        \toprule
+        Change to the tagger & False-start drop \\
+        \midrule
+        Restorer's layers 10--11, complete & 0.45 \\
+        Restorer's attention, layers 10--11 & 0.19 \\
+        Restorer's L11H2, H3, H4, H8 & 0.07 \\
+        Four random heads, layers 10--11 & 0.03 \\
+        Mean-ablate layer 10 heads & 0.08 \\
+        Mean-ablate layer 11 heads & 0.40 \\
+        Pretrained BERT's layer 11 heads & 0.11 \\
+        \bottomrule
+      \end{tabular}
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \small
+      \begin{itemize}
+        \item Probes lose at most about 0.03 when the top layers are replaced
+        \item Yet the trained tagger loses most of its false starts with the restorer's layers
+        \item Four layer-11 heads read the partial word (they restore about 0.42 of the cue effect), as part of a larger circuit
+      \end{itemize}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}
+  \begin{center}
+    {\color{seriesblue}\small\bfseries TOGETHER}\\[6pt]
+    {\LARGE\bfseries Behaviour and mechanism}\\[14pt]
+    \begin{minipage}{0.72\textwidth}\centering\small What the two halves say about each other.\end{minipage}
+  \end{center}
+\end{frame}
+
+\begin{frame}[t]{How the two halves fit}
+  \footnotesize
+  \begin{tabular}{p{6.1cm}p{7.2cm}}
+    \toprule
+    Behaviour & Internal evidence \\
+    \midrule
+    Only fine-tuned BERT tags repairs and false starts & information is kept to the top; late heads read the cues \\[3pt]
+    High tagging F1 on rule-derived classes & the tagger reproduces the rules and needs their cues \\[3pt]
+    The text restorer barely beats the start rule on gaps & it depends on the turn boundary and adjacent words \\[3pt]
+    It rarely names the words, never repairs & copying is chosen from a prior on the next word \\[3pt]
+    Time between words lifts gap F1 from 42.7 to 73.7 & a time gap is necessary and nearly sufficient \\
+    \bottomrule
+  \end{tabular}
+  \finding{The tagger succeeds when the cues are on the page. In restoration those cues are exactly what has been deleted.}
 \end{frame}
 
 \begin{frame}[t]{Recognition, not prediction}
@@ -460,21 +659,24 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
 \begin{frame}[t]{Limitations and next steps}
   \begin{columns}[t]
     \begin{column}{0.48\textwidth}
-      \textbf{Limitations}
+      \footnotesize\textbf{Limitations}
       \begin{itemize}
         \item Many labels come from rules, and no human has checked them.
         \item Timing comes from the full transcript, so it is optimistic.
         \item One corpus, one split, one run per model. No significance tests.
         \item The ten-fold run was stopped after three folds of tagging.
-        \item Head tests rest on small sets (17 repair pairs) and one model of each kind.
+        \item Head tests rest on small sets (17 repair pairs); interpretation text may overlap training data.
+        \item Some restorer-side encoder comparisons use older windows without utterance boundaries.
       \end{itemize}
     \end{column}
     \begin{column}{0.48\textwidth}
-      \textbf{Next steps}
+      \footnotesize\textbf{Next steps}
       \begin{itemize}
         \item Recognise phones from audio and align them with the transcript.
         \item Unmatched phones point to missing material.
         \item Test with alignments made without knowing the full transcript.
+        \item Graft the four layer-11 heads into pretrained BERT.
+        \item Test how the clause starter reaches the abandoned words.
       \end{itemize}
     \end{column}
   \end{columns}
@@ -487,19 +689,54 @@ Frozen BERT, classifier, tuned & 42.69 & 14.87 & 29.93 \\
     \item Removed disfluencies are hard to put back (typed F1 16.39).
     \item Speakers have habits. They set how often, not which words.
     \item Timing leaves a trace of the removed word.
-    \item Inside, the tagger follows its rules (added by fine-tuning), and the best restorer mostly detects time gaps.
+    \item Fine-tuning keeps the relevant information to the top of BERT and builds heads that follow the labelling rules.
+    \item The restorers rely on turn boundaries, the next word and, when given it, the time gap.
     \item So restoring disfluencies is mainly recognising them, and the evidence has to come from the speech.
   \end{enumerate}
 \end{frame}
 
 \begin{frame}[t]{Thank you}
   \begin{itemize}
-    \item Code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}
+    \item Modelling code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}
+    \item Interpretability notebooks and tables: \url{https://github.com/Rajarshi-1998-Chatterjee/cl2-disfluency-restoration-main}
     \item Models and data: \url{https://huggingface.co/imradhe} (access approved by hand)
   \end{itemize}
   \vspace{1.2em}
   \begin{center}
     {\Large Questions?}
+  \end{center}
+\end{frame}
+
+\appendix
+
+\begin{frame}[t]{Backup: restorer heads by insertion type}
+  \begin{center}\small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Gold type & Recall & Drop, top 5 & Drop, top 20 & Drop, random 20 \\
+    \midrule
+    Hesitation & 0.29 & 0.12 & 0.16 & 0.03 \\
+    Discourse marker & 0.11 & 0.03 & 0.08 & 0.01 \\
+    Backchannel & 0.15 & 0.04 & 0.15 & 0.02 \\
+    Repetition & 0.20 & 0.07 & 0.13 & 0.01 \\
+    \bottomrule
+  \end{tabular}
+  \end{center}
+  \small Heads selected on even windows, ablated on odd ones. L7H4, L6H11 and L6H3 recur, and they are not the tagger's heads.
+\end{frame}
+
+\begin{frame}[t]{Backup: all restorers by kind of gap}
+  \begin{center}\small
+  \begin{tabular}{lrrrr}
+    \toprule
+    Insertion rate inside utterances & Text & + dur. & + time & Fine-tuned \\
+    \midrule
+    No time between words (93,181) & .121 & .081 & .000 & .044 \\
+    Silence only (6,544) & .335 & .376 & .502 & .156 \\
+    Noise only (290) & .341 & .400 & .710 & .169 \\
+    Removed words (5,822) & .469 & .514 & .863 & .293 \\
+    \bottomrule
+  \end{tabular}
   \end{center}
 \end{frame}
 

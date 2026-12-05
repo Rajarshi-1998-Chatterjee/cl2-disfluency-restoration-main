@@ -13,6 +13,13 @@
 \usepackage{pgfplots}
 \usepackage{pgfplotstable}
 \pgfplotsset{compat=1.16}
+\usepackage{amsmath}
+\usepgfplotslibrary{groupplots}
+\definecolor{seriesgreen}{HTML}{1B8A5A}
+\pgfplotsset{paper/.style={grid=major, grid style={black!8}, axis line style={black!45},
+  tick style={black!45}, tick label style={font=\scriptsize}, label style={font=\scriptsize},
+  title style={font=\footnotesize, yshift=-4pt}, legend style={font=\scriptsize, draw=none, fill=none},
+  legend cell align=left}}
 
 \definecolor{seriesblue}{HTML}{257DE0}
 \definecolor{seriesorange}{HTML}{D9581A}
@@ -32,7 +39,7 @@
 \maketitle
 
 \begin{abstract}
-People hesitate, repeat words and start sentences again. Clean transcripts leave this material out. We ask whether a model can put it back when it sees only the clean text. We work with 3.1 million words of telephone conversation from Switchboard. When the disfluencies are written in the transcript, a fine-tuned BERT model finds them with an F1 of 94.45. When they are removed, the F1 for restoring the right word with the right type is only 16.39. Speakers do have habits, and a text model can estimate how likely it is that something was removed at a given point. It is seldom right about the words. The durations of the neighbouring words help a little. The time left between words helps much more, mainly because a removed word leaves its time behind. We then open the models. The tagger follows its labelling rules and the frozen-BERT tagger does not, so fine-tuning added the rules. The restorer relies on the utterance boundary and the next word. The restorer with the time between words is mostly a detector of time gaps, and about nine in ten of its false insertions fall in silences. Our results suggest that disfluencies have to be recognised from the speech itself.
+People hesitate, repeat words and start sentences again, and clean transcripts leave this material out. We ask whether a model that sees only the clean text can put it back, and we ask what the models that handle disfluencies have actually learned. We work with 3.1 million words of telephone conversation from Switchboard. A fine-tuned BERT model finds written disfluencies with an F1 of 94.45, but restores removed ones, with the right word and type, with an F1 of only 16.39. Speaker habits fix how often something is removed much better than what is removed, and timing helps mainly when it preserves the trace of the missing word. We then probe the models with linear probes, activation patching, attention-head ablation, weight and representation comparisons and controlled input changes. Fine-tuning builds linearly readable information about abandoned words by layers 6 to 8, where pretrained BERT loses it with depth. The fine-tuned tagger reproduces its labelling rules through a distributed set of attention heads, while pretrained BERT supplies little more than copy matching. The restorers lean on the utterance boundary and the next word, and the one that sees time between words behaves largely as a detector of time gaps. Together the two lines of evidence suggest that disfluencies have to be recognised from the speech itself.
 \end{abstract}
 
 \section{Introduction}
@@ -43,138 +50,101 @@ People rarely speak in clean sentences. They say \w{uh}, repeat a word, or drop 
 \w{i'm surprised they don't do it \rem{you know in uh} in my organization}
 \end{quote}
 
-\noindent A clean transcript of the same turn keeps only the words outside the brackets. It is easier to read, but something has been lost. We no longer see that the speaker stopped to plan, began a phrase, and then said it again.
+\noindent A clean transcript of the same turn keeps only the words outside the brackets. It is easier to read, but we no longer see that the speaker stopped to plan, began a phrase and then said it again. Speakers use \w{uh} and \w{um} to signal a delay \citep{clark2002}, and how often they break off depends on the person and the setting \citep{shriberg2001,bortfeld2001}. Many transcripts omit this material, and speech recognisers do not capture it reliably \citep{romana2024}.
 
-These breaks are a normal part of talk. Speakers use \w{uh} and \w{um} to signal a delay \citep{clark2002}, and how often people break off depends on the speaker and the setting \citep{shriberg2001,bortfeld2001}. Many transcripts still leave them out, and automatic speech recognisers do not capture them reliably \citep{romana2024}. This matters to anyone who wants to know how something was said as well as what was said.
+We ask whether the disfluencies can be restored from the clean transcript alone. A language model knows a great deal about which words go together, so one might expect it to do reasonably well. A score by itself, however, cannot say why a model succeeds or fails. A tagger may reach a high F1 because it understands that a phrase was abandoned, or because it has copied a shortcut in the labels. A restorer may find the right places because it reads the language, or because something in its input gives the answer away. We therefore pair every behavioural result with a study of the model that produced it.
 
-We ask: if we only have the clean transcript, can we restore the disfluencies that were removed? Modern language models know a great deal about which words go together, so one may expect them to do reasonably well. We test this on Switchboard and compare it with the easier task of finding disfluencies that are still written in the text.
+The paper has two complementary parts. The first (Section~\ref{sec:behaviour}) measures what can be recovered: how much the context says about a hidden word, how well written disfluencies are tagged, how well removed ones are restored, and what timing adds. The second (Section~\ref{sec:inside}) looks inside the trained models: where in the network the relevant information becomes readable, which attention heads use it, how closely the behaviour follows the rules that produced the labels, what fine-tuning added to pretrained BERT, and which inputs the restorers depend on. Our main finding is a large gap between tagging and restoration, and the internal evidence explains much of it. The tagger succeeds when the cues are on the page. The restorers, lacking those cues, fall back on turn boundaries, on the identity of the next word and, when they are allowed to, on time gaps left by deleted words.
 
-We find a large gap between the two tasks. When the disfluent words are present, a fine-tuned BERT model \citep{devlin2019} finds them with an F1 of 94.45. When they are removed, the same kind of model restores the right word with the right type with an F1 of 16.39. For finding the places where something was removed, it does about as well as a rule that assumes a removal at the start of every utterance.
+\subsection{Research questions}
 
-We then look for the reason. A speaker is fairly consistent in how often they hesitate or repeat. A text model can also estimate the chance of a removal at a given point, and this estimate agrees well with what we observe. The difficulty lies in the next step. Even where a removal is likely, the removed words are usually different from the expected ones. Information about timing helps, and it helps most when it keeps a trace of the missing word.
-
-We also look inside the models. The tagger has learned the rules that made its labels, and the best restorer mostly reads the gaps left in time by deleted words. Our reading is that restoring disfluencies is a recognition task. A speech recogniser writes down the words that were spoken, and its evidence is the sound. We argue that disfluencies need the same kind of evidence. The surrounding text can say where a speaker might have hesitated. It says little about whether they did, or what they said.
-
-\subsection{Questions}
-
-We ask five questions. The first four give the model a different view of the speech. First, how much does the context around a hidden word say about whether it is disfluent? Here we also test the surprisal, locality and duration features studied by \citet{dammalapati2021}. Second, how well can disfluencies be found when they are written in the transcript? Third, can they be restored once they are removed? Fourth, how much does information about timing add? Fifth, once the models are trained, what do they use to reach their answers? Our proposal also planned to compare phones recognised from audio with the phones of the transcript. The release of Switchboard that we use has no audio, so we could not test this fairly and we leave it for later work.\footnote{\raggedright Code and results: \url{https://github.com/imradhe/cl2-disfluency-restoration}. Models and data: \url{https://huggingface.co/imradhe} (access approved by hand).}
+On behaviour we ask how much the context says about a hidden word, including the features studied by \citet{dammalapati2021}, how well disfluencies can be found when written, whether removed ones can be restored, and what timing adds. On mechanism we ask at which depth the information becomes linearly available, which components the tagger uses and whether it follows the labelling rules, what fine-tuning added to pretrained BERT, what the restorers depend on, and how the two fine-tuned encoders differ. Our release of Switchboard has no audio, so a planned comparison with phones recognised from speech is left for later.\footnote{\raggedright Modelling code: \url{https://github.com/imradhe/cl2-disfluency-restoration}. Interpretability notebooks, scripts and tables: \url{https://github.com/Rajarshi-1998-Chatterjee/cl2-disfluency-restoration-main}. Models: \url{https://huggingface.co/imradhe} (access approved by hand).}
 
 \section{Background}
 
-\subsection{The parts of a disfluency}
+\subsection{Disfluencies and how they vary}
 
-A common description divides a disfluency into regions \citep{shriberg2001}. The reparandum is the stretch that is later replaced. It ends at the interruption point. An editing phase may follow, which can be empty or hold a pause, a filler such as \w{uh} or a phrase such as \w{i mean}. In the repair region, fluent speech starts again. In \w{in uh in my organization}, the first \w{in} is the reparandum, \w{uh} is the editing phase and the second \w{in} begins the repair. Removing the first two regions leaves a fluent phrase.
+A common description divides a disfluency into regions \citep{shriberg2001}. The reparandum is the stretch that is later replaced and ends at the interruption point. An optional editing phase may hold a pause, a filler or a phrase such as \w{i mean}. In the repair region fluent speech resumes. In \w{in uh in my organization}, the first \w{in} is the reparandum, \w{uh} the editing phase and the second \w{in} begins the repair. Rates depend strongly on the situation: \citet{shriberg2001} reports about 0.06 disfluencies per word in talk between people and 0.008 in talk with a computer, and speakers differ in both rate and preferred type. Role, topic and social group also matter \citep{bortfeld2001,wieling2016}.
 
-\subsection{Variation between speakers and settings}
+\subsection{Detecting and generating disfluencies}
 
-How disfluent people are depends strongly on the situation. \citet{shriberg2001} reports about 0.06 disfluencies per word in two corpora of talk between people, and about 0.008 in talk between a person and a computer. Among 100 Switchboard speakers, some produced about three times the average rate. Speakers also differed in the types they favoured, with some mostly repeating words and others mostly abandoning phrases. \citet{bortfeld2001} find that rates change with factors such as the role of the speaker and the topic. \citet{wieling2016} show that the choice between \w{uh} and \w{um} differs between groups of speakers and has been shifting over time in several Germanic languages. A disfluency therefore depends on who is speaking, to whom, about what, and when.
+Most work is detection on verbatim transcripts, with parsers \citep{charniak2001}, recurrent networks \citep{zayats2016} and self-trained attention models \citep{lou2020}. Prosody helps detect some types \citep{shriberg1997,zayats2019}, and a model working on audio can do better than one reading recognised text \citep{romana2024}. Other work inserts disfluencies into fluent text to create training data \citep{yang2020,passali2022}, where any natural insertion is acceptable. Our task is stricter, since it asks for the words one speaker said at one point.
 
-\subsection{Detecting disfluencies}
+\subsection{Looking inside language models}
 
-Most work in this area is detection, where the transcript contains the disfluent words and the model marks them. Examples include edit detection with a parser \citep{charniak2001}, bidirectional LSTMs \citep{zayats2016} and self-trained self-attentive models \citep{lou2020}. Several studies add evidence from the sound. Prosody on its own can detect some types of disfluency better than chance \citep{shriberg1997}, and prosodic cues that are unexpected given the text improve detection on Switchboard \citep{zayats2019}. \citet{romana2024} report that detection is limited by the quality of automatic transcripts, and that a model working directly on audio does better than one that reads recognised text.
-
-\subsection{Adding disfluencies to text}
-
-Other work inserts disfluencies into fluent text, often to create training data for detectors \citep{yang2020,passali2022}. The aim there is text that looks natural, and many different insertions can be equally good. Our restoration task is stricter. It asks for the words that one speaker said at one point in one conversation. Closer to the question of prediction, \citet{dammalapati2021} study how duration, locality and surprisal relate to where disfluencies occur in English conversation.
+Probing trains a small classifier on frozen hidden states to test what they encode \citep{alain2016}. Probes show that information is available, not that the model relies on it, and their results need controls \citep{hewitt2019,belinkov2022}. Across BERT, linguistic information tends to appear in a layered order \citep{tenney2019}, individual attention heads can follow recognisable relations \citep{clark2019}, and fine-tuning changes the upper layers most \citep{merchant2020}. Causal methods go further by intervening. Activation patching copies internal activations from one input into a run on another and measures how the output moves \citep{vig2020,meng2022,wang2023}; removing attention heads tests whether they are needed \citep{michel2019,voita2019}; and linear CKA compares the representations of two networks \citep{kornblith2019}. We combine these, because each answers a question the others cannot.
 
 \section{Data}
 
-\subsection{Corpus}
+\subsection{Corpus and labels}
 
-We use the manually corrected word alignments of Switchboard released by the Institute for Signal and Information Processing at Mississippi State \citep{godfrey1992,deshmukh1998}. The release covers 2,438 telephone conversations, or 4,876 speaker sides, and about 259 hours of speech. It gives transcripts with a start and end time for every word. It does not include the audio. We drop 45,891 noise and laughter markers and keep 3,085,832 words.
+We use the manually corrected word alignments of Switchboard released by the Institute for Signal and Information Processing \citep{godfrey1992,deshmukh1998}: 2,438 conversations, 4,876 speaker sides and about 259 hours, with start and end times for every word and no audio. After dropping 45,891 noise and laughter markers we keep 3,085,832 words. Each word has one of ten classes (Table~\ref{tab:classes}). The markup identifies partial words, mispronunciations and some hesitations. Repetitions, repairs, false starts, prolongations and discourse-marker fillers are derived by rules over words, pauses and durations; these make up about 58\% of the 454,077 disfluent words and should not be read as human annotation of the Treebank kind \citep{meteer1995}.
 
-\subsection{Labels}
-
-Each word has one of ten classes (Table~\ref{tab:classes}). The corpus markup identifies partial words, mispronunciations, noise and some hesitation words. It does not mark repetitions, repairs, false starts, prolongations or fillers used as discourse markers, so we derive these with rules that read the words, pauses and durations. The rule-based classes make up about 58\% of the 454,077 disfluent words. They are approximations and should not be read as human annotation of the kind in the Switchboard Treebank \citep{meteer1995}. The classes follow the tags of the RSML taxonomy used in the BhashaCheck annotation format.
-
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{llrrl}
-\toprule
-Class & Source of the label & Words & Share (\%) & Most common words \\
-\midrule
-Fluent & & 2,631,755 & 85.29 & \\
-Discourse-marker filler$^\ast$ & rules & 133,671 & 4.33 & \w{you, know, yeah, well, so} \\
-Hesitation filler$^\ast$ & markup and a word list & 94,533 & 3.06 & \w{uh} (74\%), \w{um} (22\%) \\
-Repetition$^\ast$ & rules & 86,403 & 2.80 & \w{i, and, the, a, that} \\
-Backchannel filler$^\ast$ & markup and short turns & 68,152 & 2.21 & \w{yeah, uh-huh, um-hum, right} \\
-Partial word$^\ast$ & markup & 28,564 & 0.93 & \w{i-, th-, y-, w-, s-} \\
-Repair$^\ast$ & rules & 17,310 & 0.56 & \w{i, the, and, it, a} \\
-Prolongation & rules & 16,017 & 0.52 & \w{and, to, the, i, that} \\
-False start$^\ast$ & rules & 9,119 & 0.30 & \w{i, the, a, to, you} \\
-Mispronunciation & markup & 308 & 0.01 & many different words \\
-\bottomrule
-\end{tabular}
-\caption{The ten classes over all 3,085,832 words. Classes marked $^\ast$ are the ones deleted in the restoration task.}
-\label{tab:classes}
-\end{table*}
-
-\subsection{What gets removed}
-
-For restoration we delete seven classes: the three fillers, repetitions, repairs, false starts and partial words. Prolongations and mispronunciations stay, because they change how a word is said while the word itself remains. Deleting the seven classes removes 14.2 of every 100 words and changes 76.7\% of utterances. In the test set, 38\% of utterances begin with a word that gets deleted.
-
-Sides differ widely. Among sides with at least 100 words, the side at the tenth percentile loses 9.0 words in 100, the median side 14.0 and the side at the ninetieth percentile 20.5. The choice of filler differs too. Among sides with at least ten uses of \w{uh} or \w{um}, 17\% never say \w{um}, while 16\% say it more often than \w{uh}.
-
-\subsection{Splits}
-
-Tagging and restoration use one fixed split by conversation (Table~\ref{tab:split}). The release gives no speaker identities, so the same person may appear in more than one part. The hidden-word experiments use ten folds that keep both sides of a conversation together.
+Three of the rules matter for the analysis of the tagger. A \emph{repetition} is an immediate copy of up to four words, possibly with fillers between the copies, excluding a few lexical doublings such as \w{bye bye}. A \emph{repair} is a near-copy that begins with the same word and shares at least half of its words, together with a cue (a filler between the parts or a partial word closing the reparandum); runs of five or more words need an 80\% match and no cue. A \emph{false start} is a run of two to four words ending before a cut-off word that the next word does not complete, where that next word can open a clause. Rebuilding the labels from the transcripts with this code reproduces the stored counts for all classes exactly.
 
 \begin{table}[t]
 \centering
 \small
-\begin{tabular}{lrrr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llrr}
 \toprule
- & Train & Dev & Test \\
+Class & Source & Words & \% \\
 \midrule
-Conversations & 2,122 & 173 & 143 \\
-Speaker sides & 4,244 & 346 & 286 \\
-Words & 2,787,099 & 164,696 & 134,037 \\
-Deleted words & 393,766 & 24,031 & 19,955 \\
-Deleted (\%) & 14.1 & 14.6 & 14.9 \\
+Fluent & & 2,631,755 & 85.29 \\
+Discourse-marker filler$^\ast$ & rules & 133,671 & 4.33 \\
+Hesitation filler$^\ast$ & markup, list & 94,533 & 3.06 \\
+Repetition$^\ast$ & rules & 86,403 & 2.80 \\
+Backchannel filler$^\ast$ & markup, turns & 68,152 & 2.21 \\
+Partial word$^\ast$ & markup & 28,564 & 0.93 \\
+Repair$^\ast$ & rules & 17,310 & 0.56 \\
+Prolongation & rules & 16,017 & 0.52 \\
+False start$^\ast$ & rules & 9,119 & 0.30 \\
+Mispronunciation & markup & 308 & 0.01 \\
 \bottomrule
 \end{tabular}
-\caption{The fixed split used for tagging and restoration.}
-\label{tab:split}
+\caption{The ten classes over all 3,085,832 words. Classes marked $^\ast$ are the ones deleted in the restoration task.}
+\label{tab:classes}
 \end{table}
 
-\section{Method}
+\subsection{Restoration data and splits}
 
-\subsection{Classifying a hidden word}
+For restoration we delete the three fillers, repetitions, repairs, false starts and partial words, which removes 14.2 of every 100 words and changes 76.7\% of utterances. In the test set 38\% of utterances begin with a deleted word. Among sides of at least 100 words, those at the tenth and ninetieth percentiles lose 9.0 and 20.5 words in 100. Tagging and restoration use one fixed split by conversation (2,122 training, 173 development and 143 test conversations; 134,037 test words, of which 19,955 are deletable). The release gives no speaker identities. The hidden-word experiments use ten folds that keep both sides of a conversation together.
 
-In the first task the model is told where a word is but not what it is. It predicts the class of the hidden word from the two nearest fluent words on each side within the utterance. We run a binary version (disfluent or fluent) and a ten-class version. The baseline is a logistic regression over hashed word and bigram features. We compare it with classifiers over GloVe vectors \citep{pennington2014}, with the same baseline plus extra features, and with \texttt{bert-base-uncased} fine-tuned for two epochs in each fold. The extra features are trigram surprisal \citep{hale2001}, the integration and storage costs of dependency locality theory \citep{gibson2000}, and the durations of the surrounding words. Since 85\% of words are fluent, plain accuracy is misleading. We report accuracy on a balanced test set and the F1 of the disfluent class for the binary version, and macro F1 for the ten-class version.
+\section{Models and methods}
 
-\subsection{Tagging}
+\subsection{Models}
 
-In tagging the model sees the full verbatim transcript and labels every word. Inputs are windows of at most 50 words that keep whole utterances together where possible. We compare four taggers. Hand-written rules mark known hesitation and backchannel words, cut-off words ending in a hyphen, immediately repeated words, and \w{you know} and \w{i mean}. A linear model uses the word, its neighbours, its place in the utterance and whether nearby words repeat. The third tagger is BERT with a linear layer on the first piece of each word, fine-tuned for two epochs. The fourth keeps BERT frozen and passes the vector of each word to the small classifier of Section~4.4.
+Hidden-word classification predicts the class of a masked word from the two nearest fluent words on each side. We compare a logistic regression over hashed words and bigrams, the same model with trigram surprisal \citep{hale2001}, dependency locality costs \citep{gibson2000} and durations, a GloVe classifier \citep{pennington2014} and \texttt{bert-base-uncased} \citep{devlin2019} fine-tuned for two epochs per fold. 
 
-\subsection{Restoration}
+Tagging labels every word of verbatim windows of at most 50 words with hand-written rules, a linear model, BERT with a linear layer on the first piece of each word (two epochs), or a one-hidden-layer classifier of 512 units on frozen BERT vectors. 
 
-In restoration the seven classes are deleted, and the windows are built from the clean text so that their edges give nothing away. The model looks at the gap before every word, and at one gap after the last word. For each gap it predicts up to three removed words with their classes, or nothing. A removed word is encoded as a class together with a word, such as \texttt{FILLER\_HESITATION|uh}. For repetitions, repairs and false starts the model can instead say that the removed word copies one of the next three words, so that it can restore a word it has never seen as a target. Cut-off words that begin the next word are encoded in a similar way. Pairs seen fewer than 20 times in training are merged by class, which leaves 311 possible outputs for each of the three positions.
+Restoration predicts, for the gap before every clean word and after the last, up to three removed units, each a class with a word (e.g.\ \texttt{FILLER\_HESITATION|uh}) or a pointer that copies one of the next three words, 311 outputs per position. We compare a frequency table on the following word, a linear model, fine-tuned BERT (three epochs) and classifiers on frozen BERT vectors of the two words around the gap plus an utterance-start flag, trained for eight epochs with AdamW \citep{loshchilov2019}. An insertion bias, tuned for typed word F1 on development data, controls how readily a model inserts.
 
-We compare three restorers that read only text. The frozen classifier of Section~4.4 is also run on text alone. A frequency table records, for each following word and for utterance starts, how often something was removed there and the most common filling. A linear model decides whether something is missing and of which type, and then picks the most common word of that type before the next word. BERT is fine-tuned for three epochs with one output layer for the three positions.
+Three frozen-vector restorers differ only in their inputs: text alone; text plus the log and relative durations of both neighbouring words; and these plus three features of the time between the two words. The last needs care. Word times come from an alignment of the full transcript, so a deleted word leaves its duration between its neighbours. We treat scores that use it as optimistic.
 
-Most gaps are empty, so an untuned model inserts very little. We therefore tune one setting that makes insertion more or less likely, and choose the value with the best typed word F1 on the development set. We also report the untuned output.
+\textit{Gap F1} asks whether something is inserted where something was removed, \textit{exact gap F1} requires every unit in the gap to be right, \textit{typed word F1} counts words with the right form and class in the right gap, and \textit{word error rate} compares the output with the verbatim transcript (14.89 if the clean text is left unchanged).
 
-\subsection{Adding timing}
+\subsection{Interpretability methods}
+\label{sec:methods-interp}
 
-To study timing without fine-tuning BERT again, we keep \texttt{bert-base-uncased} frozen and train a small classifier on its output vectors. For each gap the classifier sees the vectors of the word before it and the word after it, and a flag for the start of a new utterance. It has one hidden layer of 512 units and is trained for eight epochs with AdamW \citep{loshchilov2019}. We keep the epoch with the lowest development loss.
+We study the fine-tuned tagger and restorer, the frozen-vector tagger and the three frozen-vector restorers. All analyses are run on the trained weights; nothing is retrained apart from the probes.
 
-We compare three sets of inputs. The first uses only the vectors and the flag. The second adds, for the word on each side of the gap, its log duration and how long it is compared with the usual duration of that word in training. The third also adds the time between the two words.
+For the tagger we use templated sentences in which only the restart differs (about 300 per condition), about 3,000 generated sentences that vary one rule factor at a time, and 360 gold-tagged utterances drawn up to 40 per class. For the restorers we use all 2,952 test windows (114,082 gaps, 10,631 with a removal), on which our loading code reproduces the reported scores to the third digit.
 
-The third set needs care. Our word times come from an alignment of the full transcript. When a word is deleted from the text, the time it took stays between its neighbours, and the classifier can read that trace. Audio would carry a similar trace, but a system working from audio would first have to find the word boundaries without knowing what was said. We therefore treat the scores with this input as optimistic.
+In \emph{activation patching} we run a sentence $x$ while copying the residual stream or the output of chosen heads from a sentence $x'$ that differs in one cue. With $m$ the logit difference for the target tag, the effect is
+\begin{equation*}
+e=\frac{m_{\text{patched}}-m(x)}{m(x')-m(x)},
+\end{equation*}
+the share of the gap between the two runs that the patched activations carry (restored when patching toward the cue, destroyed in the reverse direction). In \emph{head ablation} we replace a head's output by its mean (or, for the templates, by its output on the changed sentence) and compare with equal numbers of random heads. When heads are selected from data, we select on one half and test on the other, with 95\% bootstrap intervals over snippets or windows.
 
-\subsection{Measures}
+Layer-wise probes are class-weighted ridge classifiers ($\lambda=100$) on standardised hidden states, scored by AUC in four folds that never split a snippet; with about 150 to 200 positive words per class, differences below 0.03 are within noise. Encoders are compared by relative weight change, by the cosine between their weight changes, and by linear CKA, $\|Y^\top X\|_F^2/(\|X^\top X\|_F\,\|Y^\top Y\|_F)$, on 3,500 word positions. For the restorers we also replace input groups, swap time features between gaps, substitute words and fit logistic probes on the frozen vectors.
 
-\textit{Gap F1} asks only whether the model puts something where something was removed. \textit{Exact gap F1} requires every removed word and class in a gap to be right. \textit{Typed word F1} counts restored words that have the right form and the right class in the right gap. \textit{Word error rate} compares the output with the verbatim transcript, so lower is better. Leaving the clean transcript unchanged gives a word error rate of 14.89 on the test set. All scores are percentages.
-
-\section{Results}
+\section{What can be recovered}
+\label{sec:behaviour}
 
 \subsection{The context of a hidden word says little}
 
-Table~\ref{tab:hidden} gives the results when the word is hidden. Fine-tuned BERT is the best model on the binary task, with a balanced accuracy of 79.31 against 76.27 for the hashed baseline. Even so, fewer than half of the words it marks as disfluent really are (precision 42.37). On the ten-class task BERT does worse than the baseline. It labels many fluent words as disfluent, and recovers only 54.7\% of the fluent words against 91.6\% for the baseline.
-
-Surprisal and dependency costs did not help the hashed model, but durations did. This is a first sign that something outside the words carries information. Among the single classes, only backchannel fillers are easy to guess, with an F1 of 73.02 for the baseline, perhaps because they often make up a whole turn. Repairs and false starts stay below 5.
+When the word is hidden (Table~\ref{tab:hidden}), fine-tuned BERT is best on the binary task, with a balanced accuracy of 79.31 against 76.27 for the hashed baseline, but fewer than half of the words it marks as disfluent are disfluent (precision 42.37). On ten classes it does worse than the baseline, mainly by labelling fluent words as disfluent. Surprisal and locality costs do not help the hashed model, while durations do, a first sign that information lies outside the words. Only backchannels are easy to guess (F1 73.02); repairs and false starts stay below 5.
 
 \begin{table}[t]
 \centering
@@ -200,237 +170,309 @@ BERT, fine-tuned & 79.31 & 54.56 & 21.73 \\
 
 \subsection{Written disfluencies are easy to find}
 
-When the words are present, the models do far better (Table~\ref{tab:tagging}). BERT reaches a binary F1 of 94.45, and even the linear model reaches 91.21. BERT's main gain over the linear model is on repairs and false starts (Table~\ref{tab:tagclass}). These depend on how a later stretch of words relates to an earlier one, which a model of the whole sentence can follow. With BERT frozen, the binary F1 drops to 86.27, below the linear model. Repetitions fall most, to 63.50. Repairs and false starts stay near 4, so the gain on them needs an updated encoder.
-
-Two points limit what these scores mean. Many labels come from rules, so a high score on those classes partly shows that a model has learned the rules. Partial words also carry a hyphen in the input, which makes that class easy. Three folds of a ten-fold run that we did not finish give $94.22 \pm 0.28$ for BERT, close to the fixed split.
+With the words present, fine-tuned BERT reaches a binary F1 of 94.45 (Table~\ref{tab:tagging}). Even the linear model reaches 91.21, so BERT's main gain is on repairs and false starts, which depend on how a later stretch relates to an earlier one. Freezing the encoder drops the binary F1 to 86.27, repetitions fall to 63.50, and repairs and false starts stay near 4. High scores on rule-derived classes show partly that a model has learned the rules, a point Section~\ref{sec:rules} examines directly. Three folds of an unfinished ten-fold run give $94.22 \pm 0.28$.
 
 \begin{table}[t]
 \centering
 \small
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{lrrrrr}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
 \toprule
-Tagger & Acc. & P & R & F1 & Macro F1 \\
+ & Rules & Linear & Frozen & BERT \\
 \midrule
-Rules & 93.08 & 91.92 & 62.46 & 74.38 & 48.78 \\
-Linear & 97.34 & 95.99 & 86.87 & 91.21 & 58.19 \\
-Frozen BERT & 95.91 & 93.15 & 80.34 & 86.27 & 55.77 \\
-BERT & 98.17 & 95.72 & 93.21 & 94.45 & 72.56 \\
+Accuracy & 93.08 & 97.34 & 95.91 & 98.17 \\
+Binary F1 & 74.38 & 91.21 & 86.27 & 94.45 \\
+Macro F1 & 48.78 & 58.19 & 55.77 & 72.56 \\
+\midrule
+Hesitation filler & 99.96 & 99.93 & 99.90 & 99.95 \\
+Backchannel filler & 67.49 & 99.29 & 97.50 & 98.96 \\
+Discourse marker & 60.00 & 93.57 & 92.02 & 98.29 \\
+Repetition & 64.19 & 87.88 & 63.50 & 92.24 \\
+Repair & 0.00 & 1.69 & 4.73 & 52.78 \\
+False start & 0.00 & 1.09 & 4.26 & 62.77 \\
+Partial word & 100.00 & 100.00 & 97.64 & 99.74 \\
 \bottomrule
 \end{tabular}
-\caption{Tagging on the test set. P, R and F1 are for disfluent against fluent words. Frozen BERT is a classifier on frozen BERT vectors.}
+\caption{Tagging on the test set: overall scores and F1 by class. Frozen is the classifier on frozen BERT vectors.}
 \label{tab:tagging}
-\end{table}
-
-\begin{table}[t]
-\centering
-\small
-\setlength{\tabcolsep}{2pt}
-\begin{tabular}{lrrrrr}
-\toprule
-Class & Rules & Linear & Frozen & BERT & Words \\
-\midrule
-Fluent & 96.17 & 98.48 & 97.69 & 99.00 & 113,295 \\
-Hesitation filler & 99.96 & 99.93 & 99.90 & 99.95 & 4,683 \\
-Backchannel filler & 67.49 & 99.29 & 97.50 & 98.96 & 2,714 \\
-Discourse marker & 60.00 & 93.57 & 92.02 & 98.29 & 5,901 \\
-Repetition & 64.19 & 87.88 & 63.50 & 92.24 & 4,271 \\
-Repair & 0.00 & 1.69 & 4.73 & 52.78 & 702 \\
-False start & 0.00 & 1.09 & 4.26 & 62.77 & 353 \\
-Partial word & 100.00 & 100.00 & 97.64 & 99.74 & 1,331 \\
-Prolongation & 0.00 & 0.00 & 0.51 & 3.71 & 770 \\
-Mispronunciation & 0.00 & 0.00 & 0.00 & 18.18 & 17 \\
-\bottomrule
-\end{tabular}
-\caption{Tagging F1 by class, with the number of test words in each class. Frozen is the classifier on frozen BERT vectors.}
-\label{tab:tagclass}
 \end{table}
 
 \subsection{Removed disfluencies are hard to put back}
 
-Table~\ref{tab:restore} shows restoration from text alone. Fine-tuned BERT does better than the frequency table at naming what was removed, with a typed word F1 of 16.39 against 9.21. It is still wrong about most words. About five of every six words it inserts are wrong, and about 85 of every 100 removed words are not restored with the right word and class.
-
-At finding the places, BERT gains almost nothing. Its gap F1 is 49.14, the frequency table gets 48.89, and the rule that assumes a removal at the start of every utterance gets 49.38 without naming any word. A score of this size needs little more than knowing that turns often begin with a filler.
-
-The word error rate points the same way. The tuned model inserts freely and raises the error from 14.89 to 19.53. The untuned model inserts rarely and lowers it by only 0.11 points. With BERT frozen and text alone, the tuned setting raises the error to 29.93 (Table~\ref{tab:restore}). The first two folds of the unfinished ten-fold run give a typed word F1 of $16.00 \pm 0.23$ for BERT.
+From text alone (Table~\ref{tab:restore}), fine-tuned BERT names what was removed better than the frequency table (typed word F1 16.39 against 9.21), yet about five of every six words it inserts are wrong. At finding places it gains almost nothing: its gap F1 of 49.14 sits beside 48.89 for the table and 49.38 for a rule that assumes a removal at the start of every utterance. Tuned to insert, it raises the word error rate from 14.89 to 19.53; untuned, it lowers it by only 0.11.
 
 \begin{table*}[t]
-\centering
-\small
-\begin{tabular}{lrrrrrr}
-\toprule
- & \multicolumn{3}{c}{Gap} & Exact gap & Typed word & Word error \\
-\cmidrule(lr){2-4}
-Method & P & R & F1 & F1 & F1 & rate \\
-\midrule
-Leave the clean transcript unchanged & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & 14.89 \\
-A removal at every utterance start & 57.51 & 43.27 & 49.38 & \multicolumn{3}{c}{names no words} \\
-Frequency table & 55.89 & 43.46 & 48.89 & 6.00 & 9.21 & 16.63 \\
-Linear model & 67.77 & 28.99 & 40.61 & 3.52 & 6.18 & 15.30 \\
-BERT, fine-tuned, tuned to insert & 43.93 & 55.74 & 49.14 & 9.81 & 16.39 & 19.53 \\
-BERT, fine-tuned, untuned & 76.27 & 6.85 & 12.57 & 2.05 & 3.29 & 14.78 \\
-Frozen BERT, classifier, tuned to insert & 30.68 & 70.12 & 42.69 & 6.49 & 14.87 & 29.93 \\
-\bottomrule
-\end{tabular}
-\caption{Restoration from the clean text alone, on the test set. Lower word error rate is better.}
-\label{tab:restore}
-\end{table*}
-
-\subsection{Habits tell us how often}
-
-One might think the models fail because they ignore who is speaking. We therefore checked how steady a speaker side is with itself. We split each side into a first and a second half and compared them across sides (Table~\ref{tab:habit}). The share of \w{um} among \w{uh} and \w{um}, the rate of hesitation fillers and the rate of repetitions all carry over well from one half to the other. Repairs and false starts hardly do. So habits are real, mostly for the small frequent items.
-
-\begin{table}[t]
-\centering
-\small
-\begin{tabular}{lr}
-\toprule
-Measured on each half of a side & Rank corr. \\
-\midrule
-Share of \w{um} among \w{uh} and \w{um} & 0.71 \\
-Hesitation fillers per word & 0.65 \\
-Repetitions per word & 0.55 \\
-Discourse-marker fillers per word & 0.51 \\
-Repairs and false starts per word & 0.11 \\
-\bottomrule
-\end{tabular}
-\caption{Rank correlation between the first and second half of the same side, over all sides with enough words.}
-\label{tab:habit}
-\end{table}
-
-A habit, however, only tells us how often something happens. Suppose a side removed something before a certain word at the start of an utterance. In the other utterances of that side that start with the same word, something is removed again in 49.0\% of cases. For other sides the figure is 45.7\%. Exactly the same words come back in only 6.1\% of cases, against 3.4\% for other sides.
-
-The same pattern appears whichever way we pick likely places (Table~\ref{tab:likely}). We can use counts from training to pick test utterances where a removal is more likely than not. We can pick the sides that removed the most in their first half and look at their second half. Or we can take the gaps where the frozen-vector classifier of the next section puts the chance above one half. In each case something is often missing, and the expected words are seldom the missing ones.
-
-\begin{table}[t]
 \centering
 \small
 \setlength{\tabcolsep}{3.5pt}
-\begin{tabular}{>{\raggedright\arraybackslash}p{4.5cm}rr}
+\begin{tabular}{llrrrrrrr}
 \toprule
-How the places were picked & Removal & Exact \\
+ & & \multicolumn{3}{c}{Gap} & Exact gap & Typed word & \multicolumn{2}{c}{Word error rate} \\
+\cmidrule(lr){3-5}\cmidrule(lr){8-9}
+Input & Method & P & R & F1 & F1 & F1 & tuned & untuned \\
 \midrule
-All sides, own favourite filling of the first half & 36.1 & 5.0 \\
-Heaviest tenth of sides, own favourite filling & 45.6 & 6.9 \\
-Training counts give over 50\% for the next word & 54.4 & 9.9 \\
-Text classifier gives over 50\% & 67.0 & 9.2 \\
-With time between words, over 50\% & 74.7 & 19.4 \\
+None & Leave the clean transcript unchanged & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 & \multicolumn{2}{c}{14.89} \\
+Text & A removal at every utterance start & 57.51 & 43.27 & 49.38 & \multicolumn{4}{c}{names no words} \\
+ & Frequency table & 55.89 & 43.46 & 48.89 & 6.00 & 9.21 & 16.63 & -- \\
+ & Linear model & 67.77 & 28.99 & 40.61 & 3.52 & 6.18 & 15.30 & -- \\
+ & BERT, fine-tuned & 43.93 & 55.74 & 49.14 & 9.81 & 16.39 & 19.53 & 14.78 \\
+ & Frozen BERT, classifier & 30.68 & 70.12 & 42.69 & 6.49 & 14.87 & 29.93 & 14.84 \\
+\midrule
++ durations & Frozen BERT, classifier & 36.69 & 71.62 & 48.52 & 11.09 & 17.92 & 24.13 & 14.85 \\
++ time between words & Frozen BERT, classifier & 65.50 & 84.35 & 73.74 & 20.02 & 30.29 & 15.44 & 13.31 \\
+ & Threshold on the time, no model & 59.77 & 89.10 & 71.54 & \multicolumn{4}{c}{names no words} \\
 \bottomrule
 \end{tabular}
-\caption{How often something had been removed at places picked as likely, and how often it was exactly the expected words (\%). The first three rows concern utterance starts; the last two concern all test gaps.}
-\label{tab:likely}
-\end{table}
-
-Figure~\ref{fig:chance} shows this across the whole range of chances. The classifier's chance of a removal matches what happens. When it says 65\%, something was removed about 66\% of the time. With text vectors only, the share of gaps where it also names the right words never rises above 11\%. With the time between words it reaches about 21\%.
-
-\begin{figure*}[t]
-\centering
-\pgfplotsset{chance/.style={width=0.47\textwidth, height=5.3cm, xmin=0, xmax=100, ymin=0, ymax=100,
-  xtick={0,20,40,60,80,100}, ytick={0,20,40,60,80,100}, grid=major, grid style={black!8},
-  axis line style={black!45}, tick style={black!45}, tick label style={font=\footnotesize},
-  label style={font=\footnotesize}, title style={font=\small, yshift=-3pt},
-  xlabel={Chance of a removal given by the model (\%)}}}
-\begin{tikzpicture}
-\begin{axis}[chance, title={(a) Text vectors only}, ylabel={Share of test gaps (\%)},
-  legend to name=chancelegend, legend columns=2,
-  legend style={font=\footnotesize, draw=none, /tikz/every even column/.append style={column sep=1.5em}}]
-\addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
-\addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_text.dat};
-\addlegendentry{Something was removed}
-\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_text.dat};
-\addlegendentry{The named words are exactly right}
-\end{axis}
-\end{tikzpicture}\hfill
-\begin{tikzpicture}
-\begin{axis}[chance, title={(b) With durations and time between words}]
-\addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
-\addplot[seriesblue, thick, mark=*, mark size=1.6pt] table[x=chance, y=removed] {chance_pause.dat};
-\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.5pt, mark options={solid}] table[x=chance, y=exact] {chance_pause.dat};
-\end{axis}
-\end{tikzpicture}
-
-\vspace{2pt}
-\pgfplotslegendfromname{chancelegend}
-\caption{Test gaps grouped by the chance of a removal that the classifier gives. The grey diagonal marks perfect agreement between that chance and the observed share. Words are named by forcing the classifier to choose its best filling. Groups with fewer than 100 gaps are not shown.}
-\label{fig:chance}
-\end{figure*}
-
-\subsection{Timing leaves a trace}
-
-Table~\ref{tab:timing} reports the classifier on frozen BERT vectors. With the vectors alone it is weaker than fine-tuned BERT, as one would expect. Adding the durations of the two neighbouring words raises the typed word F1 from 14.87 to 17.92 and the exact gap F1 from 6.49 to 11.09. The gain is modest, and it is a fair one, because these durations belong to words that are still in the transcript. At the same setting the gap F1 is 48.52, no better than the utterance-start rule. Even at the setting that is best for finding places, it reaches only 50.0 on the development set, against 47.9 for the rule.
-
-Adding the time between the words makes a much larger difference. The gap F1 rises to 73.74 and the typed word F1 to 30.29. Most of the gain in finding places comes from the time itself. A simple threshold on the time between words, with no model at all, reaches a gap F1 of 71.54. The threshold is 0.2 seconds inside an utterance and 1 second at its start, both chosen on the development set.
-
-\begin{table*}[t]
-\centering
-\small
-\begin{tabular}{lrrrrrrr}
-\toprule
- & \multicolumn{3}{c}{Gap} & Exact gap & Typed word & \multicolumn{2}{c}{Word error rate} \\
-\cmidrule(lr){2-4}\cmidrule(lr){7-8}
-Inputs or method & P & R & F1 & F1 & F1 & tuned & untuned \\
-\midrule
-Frozen BERT vectors & 30.68 & 70.12 & 42.69 & 6.49 & 14.87 & 29.93 & 14.84 \\
-\quad + word durations & 36.69 & 71.62 & 48.52 & 11.09 & 17.92 & 24.13 & 14.85 \\
-\quad + durations and time between words & 65.50 & 84.35 & 73.74 & 20.02 & 30.29 & 15.44 & 13.31 \\
-\midrule
-Fine-tuned BERT, text only & 43.93 & 55.74 & 49.14 & 9.81 & 16.39 & 19.53 & 14.78 \\
-A removal at every utterance start & 57.51 & 43.27 & 49.38 & \multicolumn{4}{c}{names no words} \\
-Threshold on time between words, no model & 59.77 & 89.10 & 71.54 & \multicolumn{4}{c}{names no words} \\
-\bottomrule
-\end{tabular}
-\caption{Restoration with timing inputs on the test set. Precision, recall and the F1 scores use the tuned setting. Leaving the clean transcript unchanged gives a word error rate of 14.89.}
-\label{tab:timing}
+\caption{Restoration on the test set, from text alone and with timing inputs. Precision, recall and F1 use the tuned insertion bias unless marked otherwise. Lower word error rate is better.}
+\label{tab:restore}
 \end{table*}
 
-Figure~\ref{fig:pauses} shows why a threshold works so well. Inside an utterance, 93\% of gaps with nothing removed have at most 0.02 seconds between the two words. Every gap with a removal has more, with a median of 0.51 seconds. At the start of an utterance, where there is usually a silence anyway, the median is 0.97 seconds when nothing was removed and 2.97 seconds when something was. The trace is large because a deleted word takes time to say.
+\subsection{Habits set the rate, not the words}
+
+Perhaps the models fail because they ignore who is speaking. Comparing the first and second half of each side, the share of \w{um} among \w{uh} and \w{um} (rank correlation 0.71), hesitations per word (0.65) and repetitions (0.55) carry over well; repairs and false starts hardly do (0.11). But a habit says how often, not what. When a side removed something before a given utterance-initial word, it does so again before the same word in 49.0\% of cases, against 45.7\% for other sides, and the exact words recur in only 6.1\% (others 3.4\%). Figure~\ref{fig:chance} and Appendix~\ref{app:tables} show the same pattern however likely places are chosen: where training counts or a classifier put a removal above 50\%, it happens in 54 to 75\% of cases and exactly the expected words in 9 to 19\%. The classifier's chance of a removal is well calibrated, but even with time between words it names the exact words in only about a fifth of gaps.
+
 
 \begin{figure}[t]
 \centering
 \begin{tikzpicture}
-\begin{axis}[ybar, width=\columnwidth, height=4.8cm, bar width=5.5pt, ymin=0, ymax=100,
-  xtick={0,1,2,3,4,5,6}, xticklabels={0.02, 0.1, 0.2, 0.5, 1, 2, more}, area legend,
-  xlabel={Time between the two words, up to (seconds)}, ylabel={Share of gaps (\%)},
-  ymajorgrids, grid style={black!8}, axis line style={black!45}, tick style={black!45},
-  tick label style={font=\footnotesize}, label style={font=\footnotesize},
-  legend style={at={(0.97,0.97)}, anchor=north east, font=\footnotesize, draw=none},
-  legend cell align=left, enlarge x limits=0.09]
-\addplot[fill=seriesblue, draw=none] table[x=bin, y=kept] {pauses.dat};
-\addlegendentry{Nothing removed}
-\addplot[fill=seriesorange, draw=none] table[x=bin, y=removed] {pauses.dat};
+\begin{groupplot}[group style={group size=2 by 1, horizontal sep=8pt, yticklabels at=edge left},
+  paper, width=0.52\columnwidth, height=3.4cm, xmin=0, xmax=100, ymin=0, ymax=100,
+  xtick={25,50,75}, ytick={0,25,50,75,100}]
+\nextgroupplot[title={Text only}, ylabel={Share of gaps (\%)},
+  legend to name=chancelegend, legend columns=2]
+\addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+\addplot[seriesblue, thick, mark=*, mark size=1.3pt] table[x=chance, y=removed] {chance_text.dat};
 \addlegendentry{Something removed}
-\end{axis}
-\end{tikzpicture}
-\caption{Time between neighbouring words inside test utterances. Each group holds the gaps up to the value shown that are not in an earlier group.}
-\label{fig:pauses}
+\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.2pt, mark options={solid}] table[x=chance, y=exact] {chance_text.dat};
+\addlegendentry{Words exactly right}
+\nextgroupplot[title={With timing}]
+\addplot[black!40, dashed, thin, forget plot] coordinates {(0,0) (100,100)};
+\addplot[seriesblue, thick, mark=*, mark size=1.3pt] table[x=chance, y=removed] {chance_pause.dat};
+\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.2pt, mark options={solid}] table[x=chance, y=exact] {chance_pause.dat};
+\end{groupplot}
+\end{tikzpicture}\\[1pt]
+\pgfplotslegendfromname{chancelegend}
+\caption{Test gaps grouped by the classifier's chance of a removal (horizontal axis, \%). The diagonal marks perfect calibration.}
+\label{fig:chance}
 \end{figure}
 
-What the classifier adds to the threshold is names for some of the words. By class (Table~\ref{tab:restclass}), repetitions gain the most, from 12.28 to 41.90, and hesitation fillers rise from 18.50 to 34.67. A likely reason is that a repeated word can be copied from the words that follow, once the model knows that something is missing. Repairs reach 8.78, and false starts are never restored. Even with the time between words, about seven in ten removed words are not restored with the right word and class. With the untuned setting, this version also lowers the word error rate from 14.89 to 13.31. This is the first clear improvement over leaving the transcript as it is.
+\subsection{Timing leaves a trace}
+
+Durations of the two neighbouring words raise the typed word F1 of the frozen classifier from 14.87 to 17.92 (Table~\ref{tab:restore}). This gain is fair, since those words remain in the transcript. Adding the time between the words lifts the gap F1 to 73.74 and the typed word F1 to 30.29. Most of this comes from the time itself: a threshold of 0.2~s inside utterances and 1~s at their start, with no model, reaches a gap F1 of 71.54. Inside utterances, 93\% of gaps with nothing removed have at most 0.02~s between words, whereas every gap with a removal has more (median 0.51~s).
+
+
+What the model adds to the threshold is names for some of the words. Repetitions gain most (typed F1 12.28 for vectors only, 41.90 with time), probably because a repeated word can be copied once the model knows something is missing; hesitations rise from 18.50 to 34.67, repairs reach 8.78 and false starts are never restored. About seven in ten removed words are still not restored correctly. Examples are given in Appendix~\ref{app:examples}.
+
+\section{Inside the models}
+\label{sec:inside}
+
+\subsection{Where the information forms}
+
+Figure~\ref{fig:inside}c follows linear probes through the layers. In the fine-tuned tagger, false starts become readable late and sharply, from 0.85 AUC at layer 6 to 0.95 at layer 8, repairs reach about 0.90 by layer 6, and repetitions are already at 0.93 by layer 4; later layers add little. Pretrained BERT holds comparable information early but \emph{loses} it with depth, falling to 0.68 for repairs and 0.76 for false starts at the last layer. Fine-tuning therefore does two things: it raises the information in the middle of the network and it keeps it to the top, where the output layer reads it. The restorer's probes for insertion peak lower, at 0.77 around layer 8, but were run on an earlier set of windows without utterance boundaries and are indicative only. At each other's task, the two fine-tuned encoders stay close to pretrained BERT.
+
+\begin{figure*}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[name=a, paper, width=0.314\textwidth, height=4.0cm, xmin=0, xmax=11, ymin=0, ymax=1.5, ytick={0,0.5,1},
+  xtick={0,2,4,6,8,10}, xlabel={Patched layer}, ylabel={Effect restored},
+  title={(a) Residual patching}, legend style={at={(0.5,0.99)}, anchor=north}, legend columns=2]
+\addplot[seriesblue, thick, mark=*, mark size=1.2pt] table[x=layer, y=R] {patching.dat};
+\addlegendentry{abandoned}
+\addplot[seriesorange, thick, densely dashed, mark=square*, mark size=1.1pt, mark options={solid}] table[x=layer, y=S] {patching.dat};
+\addlegendentry{restart}
+\end{axis}
+\begin{axis}[name=b, at={(a.right of south east)}, xshift=1.05cm, anchor=left of south west, paper,
+  width=0.314\textwidth, height=4.0cm, ymin=0, ymax=1.05, xtick={0,...,6}, xticklabels={1,2,3,5,10,20,40},
+  xlabel={Heads removed}, ylabel={Effect destroyed}, title={(b) Head ablation},
+  legend pos=north west]
+\addplot[seriesblue, thick, mark=*, mark size=1.2pt] table[x=i, y=top] {ablation.dat};
+\addlegendentry{top-ranked}
+\addplot[black!55, thick, densely dashed, mark=triangle*, mark size=1.3pt, mark options={solid}] table[x=i, y=random] {ablation.dat};
+\addlegendentry{random}
+\end{axis}
+\begin{axis}[name=c, at={(b.right of south east)}, xshift=1.05cm, anchor=left of south west, paper,
+  width=0.314\textwidth, height=4.0cm, xmin=0, xmax=12, ymin=0.5, ymax=1.0,
+  xtick={0,2,4,6,8,10,12}, xlabel={Layer}, ylabel={Probe AUC}, title={(c) Linear probes},
+  legend to name=probelegend, legend columns=4]
+\addplot[seriesblue, thick, mark=*, mark size=1.1pt] table[x=layer, y=REPETITIONtagger] {probes.dat};
+\addlegendentry{repetition}
+\addplot[seriesorange, thick, mark=square*, mark size=1.1pt] table[x=layer, y=REPAIRtagger] {probes.dat};
+\addlegendentry{repair}
+\addplot[seriesgreen, thick, mark=triangle*, mark size=1.3pt] table[x=layer, y=FALSESTARTtagger] {probes.dat};
+\addlegendentry{false start}
+\addlegendimage{black!60, densely dashed, thick}
+\addlegendentry{pretrained BERT}
+\addplot[seriesblue, densely dashed, forget plot] table[x=layer, y=REPETITIONbase] {probes.dat};
+\addplot[seriesorange, densely dashed, forget plot] table[x=layer, y=REPAIRbase] {probes.dat};
+\addplot[seriesgreen, densely dashed, forget plot] table[x=layer, y=FALSESTARTbase] {probes.dat};
+\end{axis}
+\end{tikzpicture}\\[1pt]
+\hfill\pgfplotslegendfromname{probelegend}
+\caption{Inside the tagger. (a) Activations from a sentence with an exact copy are patched into one with a different restart; the signal moves from the restart to the abandoned words between layers 2 and 7. (b) Removing the top-ranked heads for the same effect, against random heads. (c) Linear probes for abandoned words by layer; solid lines are the fine-tuned tagger, dashed lines pretrained BERT.}
+\label{fig:inside}
+\end{figure*}
+
+\subsection{How the tagger finds abandoned words}
+
+A word is part of a reparandum only because of what follows it, so the tagger must look to the right. In templates such as \w{we went we went}, the probability that the first two words are disfluent is 0.997 with an exact copy and about 0.01 when the restart changes one of its words. Residual patching shows where this travels (Figure~\ref{fig:inside}a): at the restart words the patched signal explains the whole effect in layers 0 and 1 and then fades, while at the abandoned words it climbs through layers 2 to 7 and reaches 0.99 at layer 7. The ``a copy follows'' information is thus written backwards onto the earlier words in the middle of the network.
+
+No single head is responsible (Figure~\ref{fig:inside}b). The top head removes 0.11 of the effect, the top ten 0.63 and the top forty 0.96, against 0.19 for forty random heads. On natural utterances, mean-ablating the ten template heads, spread over layers 3 to 9, costs 0.35 of repetition recall, 0.34 of repair recall and 0.45 of false-start recall, while ten random heads cost at most 0.05 (Appendix~\ref{app:tables}). Fillers and partial words are untouched, and so are discourse markers, which also depend on right context, so these heads serve reparanda specifically.
+
+
+\subsection{The tagger follows its labelling rules}
+\label{sec:rules}
+
+On generated sentences the tagger agrees with the text part of the rules in 81\% of cases for repetitions, 79\% for repairs and 87\% for false starts. Fillers between two copies leave repetition tagging intact, a content word between them does not, and a near-copy without a cue is almost never tagged as a repair. Editing natural utterances one element at a time (Table~\ref{tab:cues}) shows that each class rests on its rule's cue. The deviations are in rare cases: one-word fragments are tagged as false starts, and long near-copies without a cue are not tagged as repairs. On natural gold words the tagger recovers about what the rule recovers; half the gold repairs are found by neither, which suggests that much of the missing repair information is not in the text.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.3cm}rr}
+\toprule
+Edit to a natural utterance & $\Delta P$ & Tagged \\
+\midrule
+Repetition: insert \w{uh} between copies & 0.00 & 0.85 \\
+Repetition: insert \w{dog} between copies & $-$0.81 & 0.06 \\
+Repair: delete the cue words & $-$0.37 & 0.00 \\
+Repair: control, delete last word & $-$0.07 & 0.27 \\
+False start: delete the partial word & $-$0.66 & 0.00 \\
+False start: restart word $\to$ \w{dog} & $-$0.63 & 0.07 \\
+False start: control, last word $\to$ \w{dog} & $-$0.09 & 0.58 \\
+\bottomrule
+\end{tabular}
+\caption{Change in the probability of the gold tag, and the share still tagged, after one edit (42 to 140 runs per row).}
+\label{tab:cues}
+\end{table}
+
+Patching one cue word at a time separates two groups of heads. Repair and false start share a late group (L7H8, L8H0, L9H10, L8H9, L11H2): L7H8 puts 95\% of the abandoned words' attention on the filler of a repair, and L11H2 puts 92\% on the partial word of a false start. Neither attends to the clause starter, which seems to reach the reparandum through the partial word; this last step is inferred rather than tested. Repetition instead relies on early heads (L2H0, L2H6, L2H9, L3H0, L5H0) that attend to the earlier copy, and shares only a few late readout heads. In a held-out test, the heads chosen for repair remove 0.90 of repair recall and 0.92 of false-start recall but 0.16 of repetition recall (Appendix~\ref{app:heads}). The repair results rest on only 17 pairs and are the weakest.
+
+\subsection{What fine-tuning added}
+
+The frozen-vector tagger has the same data and labels over an untrained encoder, so it serves as a control (Table~\ref{tab:frozenint}). It does not follow the rules. It tags a repeated function word (\w{the the}, 1.00) but rarely a repeated content word (\w{went went}, 0.08), is disturbed by a filler between copies, and almost never tags a false start. Pretrained BERT is not blank, however. Its heads L2H0 and L2H9 already put 0.79 of the run's attention on the earlier copy, and the same heads appear in the fine-tuned tagger's list. What changes is how the work is shared. Ten heads remove 0.84 of the frozen tagger's repetition recall (and, less specifically, 0.75 of its partial-word recall), but only 0.31 to 0.43 of the fine-tuned tagger's. Pretraining supplies copy matching; fine-tuning adds the rule's conditions, a reliable late readout of the cues and redundancy.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrr}
+\toprule
+ & Frozen & Fine-tuned \\
+\midrule
+Rule agreement: repetition & 0.46 & 0.81 \\
+Rule agreement: repair & 0.53 & 0.79 \\
+Rule agreement: false start & 0.51 & 0.87 \\
+Two-word copy with \w{uh} between & 0.12 & 1.00 \\
+Repair with \w{you know} cue & 0.04 & 1.00 \\
+False start, three words & 0.03 & 1.00 \\
+Natural repair recall & 0.05 & 0.36 \\
+Natural false-start recall & 0.03 & 0.65 \\
+Repetition recall lost, ten heads & 0.84 & .31--.43 \\
+\bottomrule
+\end{tabular}
+\caption{The frozen-vector tagger against the fine-tuned tagger: rule agreement, tag rates on generated sentences, and recall.}
+\label{tab:frozenint}
+\end{table}
+
+\subsection{What the restorer reads}
+
+Utterance starts are 7\% of gaps but hold 44\% of removals, including 1,251 of 1,266 backchannels. For backchannels the restorer's AUC (0.986) hardly exceeds that of a rule that sees only the utterance start (0.977), and removing the separator between utterances lowers gap F1 from 49.1 to 38.7. For other types it does better than lookups (Table~\ref{tab:gapauc}), and masking the context shows that most of that gain comes from the two adjacent words: AUC rises from 0.78 with the right word alone to 0.85 with one word on each side and 0.885 with the full window.
+
+\begin{table}[t]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Gap detection (AUC) & All & Hesit. & Backch. & Repet. \\
+\midrule
+Restorer & .882 & .879 & .986 & .816 \\
+Next word + utterance start & .807 & .778 & .984 & .749 \\
+Next word only & .721 & .672 & .820 & .731 \\
+Utterance start only & .704 & .697 & .977 & .565 \\
+\midrule
+Right class, if gold gap & -- & .38 & .53 & .18 \\
+\bottomrule
+\end{tabular}
+\caption{The fine-tuned restorer against lookup tables at telling gaps with a removal from empty ones, and the share of gold gaps where its first unit has the right class.}
+\label{tab:gapauc}
+\end{table}
+
+Knowing where is not knowing what. The right class is chosen for no repair (0 of 219) and no false start (0 of 91), although something is inserted in about half of those gaps. Copying is also tied to the identity of the next word: at gaps whose gold unit copies it, the pointer is chosen in 18\% of cases with the original word, 25\% with another common word and in 1 of 2,474 with a nonce word. The few correct insertions depend on a small set of mid-layer heads (L7H4, L6H11, L6H3), different from the tagger's; ablating the twenty selected heads removes 0.16 of a hesitation recall of 0.29, against 0.03 for random heads.
+
+\subsection{The restorer with timing detects time gaps}
+
+
+Replacing its time features, by their mean or by another gap's values, lowers the AUC of the timing restorer from 0.98 to between 0.67 and 0.74, below the 0.86 of the text-only classifier, while replacing both BERT vectors costs it only 0.01 (Appendix~\ref{app:tables}). The cue is nearly deterministic: 98\% of removals leave time between the kept words (10,456 of 10,631), but so do 9,552 silences and 587 noise markers, and 91\% of the model's false insertions fall in silences. Swapping time features between gaps shows that a time gap is necessary and close to sufficient: with none, the model inserts nowhere whatever the words; given the time features of a removed word, 81\% of gaps that never had a time gap receive an insertion. A 20~ms rule scores a gap F1 of 66.7; of the model's further 7 points, about 4 come from the length of the gap and 3 from the words.
+
+At equal gap length, the words that matter are mostly the next one. A linear probe on its identity reaches a within-length AUC of 0.62, and on its BERT vector 0.64, against 0.73 for the model's own score. Silences fall before conjunctions and discourse starters (\w{so}, \w{well}, \w{but}), and removals before pronouns and function words (\w{it}, \w{i}, \w{of}). Substituting the word tests this causally (Figure~\ref{fig:subst}). Swapping a conjunction for a function word raises insertions at silences in all four restorers, including the fine-tuned one, which never sees time. That model also inserts 3.5 times as often at silences as at gaps without time between words (0.16 against 0.04). The word prior and the time gap point to the same places; the timing restorer simply observes the gap directly.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}
+\begin{axis}[paper, ybar, width=\columnwidth, height=3.5cm, bar width=7pt, ymin=0, ymax=0.8,
+  symbolic x coords={Text,Durations,Time,Fine-tuned}, xtick=data, enlarge x limits=0.18,
+  ylabel={Insertion rate}, ymajorgrids, xmajorgrids=false, area legend, legend columns=3,
+  legend style={at={(0.5,1.02)}, anchor=south}]
+\addplot[fill=black!30, draw=none] coordinates {(Text,0.27) (Durations,0.28) (Time,0.24) (Fine-tuned,0.07)};
+\addplot[fill=seriesblue, draw=none] coordinates {(Text,0.33) (Durations,0.28) (Time,0.26) (Fine-tuned,0.09)};
+\addplot[fill=seriesorange, draw=none] coordinates {(Text,0.56) (Durations,0.49) (Time,0.65) (Fine-tuned,0.33)};
+\legend{original, other conjunction, function word}
+\end{axis}
+\end{tikzpicture}
+\caption{Insertion rate at 1,108 silent gaps before a conjunction or discourse starter, when that word is kept, replaced by another of its class, or replaced by a pronoun or function word.}
+\label{fig:subst}
+\end{figure}
 
 \begin{table*}[t]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrrrrrr}
+\begin{tabular}{>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{8.9cm}}
 \toprule
-Class & Words removed & Frequency table & Fine-tuned BERT & Vectors only & + durations & + time \\
+Behaviour & What the internal evidence shows \\
 \midrule
-Hesitation filler & 4,683 & 17.36 & 22.56 & 18.50 & 25.90 & 34.67 \\
-Backchannel filler & 2,714 & 6.30 & 16.12 & 15.82 & 16.50 & 28.21 \\
-Discourse-marker filler & 5,901 & 7.27 & 16.17 & 14.05 & 14.75 & 21.80 \\
-Repetition & 4,271 & 4.12 & 13.67 & 12.28 & 17.16 & 41.90 \\
-Repair & 702 & 0.00 & 0.00 & 0.00 & 1.66 & 8.78 \\
-False start & 353 & 0.00 & 0.00 & 0.00 & 0.00 & 0.00 \\
-Partial word & 1,331 & 0.00 & 0.74 & 2.01 & 1.43 & 1.58 \\
+Only fine-tuned BERT tags repairs and false starts & Fine-tuning keeps the information to the top and adds late cue readers \\
+High tagging F1 on rule-derived classes & The tagger reproduces the rules, including the cue each one needs \\
+Text restorer barely beats the start rule on gaps & It depends on the utterance boundary and the adjacent words \\
+Restorer rarely names the words, never repairs & Copy pointers are chosen from a prior on the next word \\
+Time between words lifts gap F1 from 42.7 to 73.7 & A time gap is necessary and nearly sufficient; errors are silences \\
 \bottomrule
 \end{tabular}
-\caption{Typed word F1 by class on the test set, with the tuned setting.}
-\label{tab:restclass}
+\caption{How the behavioural results and the interpretability results fit together.}
+\label{tab:synthesis}
 \end{table*}
 
-\subsection{What the outputs look like}
+\subsection{Two encoders, two solutions}
 
-Table~\ref{tab:examples} shows three test utterances, picked by hand to show typical successes and errors. From text alone, the classifier fills likely places with common fillers. With the time between words it finds the places more reliably, and sometimes the words. In the first example it recovers the repeated \w{i've} but writes \w{uh} where the speaker said \w{you know} and \w{um}. In the third it finds the right place and adds one word too many.
+Both fine-tuned encoders stay close to pretrained BERT in weight space (relative change 2.7\% for the tagger, 3.2\% for the restorer) but move in nearly orthogonal directions (cosine 0.07 to 0.10 per layer). Their representations agree in the lower layers and diverge towards the top: at the last layer CKA is 0.34 between tagger and BERT, 0.43 between restorer and BERT and only 0.24 between the two. Within each model, the heads whose weights changed most include its own important heads (layer-matched permutation test, $p=0.0006$ for the tagger and $0.007$ for the restorer). Ablating the other model's top ten heads mostly does what random heads do, with one exception, tagger repair recall (0.15 against 0.02).
+
+Attention changed most in layers 10 and 11, yet probes lose at most 0.03 AUC when those layers are replaced, even by the other model's. Use is a different matter. Removing all 24 heads of these layers costs the tagger 0.46 of false-start recall, and installing the restorer's layers drops it from 0.65 to 0.21. Patching narrows the cue reading to four heads of layer 11 (L11H2, L11H3, L11H4, L11H8), which restore about 0.42 of the false-start effect. Swapping those four alone reproduces only a small part of the loss, so they work as part of a larger circuit (Appendix~\ref{app:swaps}). Information that remains linearly readable is thus not necessarily information the trained model can use.
+
+
+\section{Discussion}
+
+\subsection{Connecting behaviour and mechanism}
+
+Table~\ref{tab:synthesis} sets the two halves side by side. Tagging is strong where the evidence is on the page, and the tagger can be seen reading it: a copy, a filler, a partial word. Restoration is weak because those cues are exactly what has been deleted. What remains is the position in the turn, the next word and, for one model, a time gap left by an alignment that already knew the answer. Neither strong score shows why a speaker broke off.
+
+\subsection{Recognition and prediction}
+
+Disfluencies are far from random. Their patterns set how likely a disfluency is, but whether one happened here, and in what form, stays open. Restoring them from text is therefore close to asking a language model to guess deleted words, whereas a speech recogniser takes its evidence from the sound. The timing restorer improves most because it receives a trace of what happened in time, and uses that trace more than any better modelling of language. We expect reliable restoration to need the audio. Inside the models, the next test is whether grafting the four layer-11 heads gives the frozen tagger false starts.
+
+\section{Conclusion}
+
+Fine-tuned BERT finds written disfluencies well and restores removed ones poorly. Habits make removals predictable in rate but rarely in words. Inside the models, fine-tuning turns pretrained copy matching into a distributed, rule-following mechanism for tagging, while the restorers rely on turn boundaries, the next word and the time that deleted words leave behind. Restoring disfluencies is largely a matter of recognising them, from evidence in the speech.
+
+\section*{Limitations}
+
+Several classes are rule-derived, some rules read pauses and durations, and we did not check labels against human annotation. Word times and utterance boundaries come from processing that saw the full speech. Each model was trained once, so intervals cover sampling only. The utterances used for interpretation may overlap the training data, head-level repair analyses rest on 17 pairs, and the restorer-side probe, transfer and swap tests use older windows without utterance boundaries. Probes show what is linearly available, and ablation and patching show what a model uses on these inputs, not that no other route exists. We study one corpus of English telephone speech and ran no significance tests on the behavioural scores.
+
+\bibliography{references}
+
+\appendix
+
+\section{Example restorations}
+\label{app:examples}
 
 \begin{table*}[t]
 \centering
@@ -457,51 +499,49 @@ Text vectors & \rem{and know} and \rem{uh they} do they just paper train it or s
 \label{tab:examples}
 \end{table*}
 
-\section{What the models use}
+\section{Supporting tables}
+\label{app:tables}
 
-To see how the models reach their answers, we opened the fine-tuned tagger and restorer, the frozen-BERT tagger and the three frozen-BERT restorers (text only, durations, and time between words). The tests run on generated sentences, on test utterances, and on all 2,952 test windows of the restoration task with their utterance boundaries. The code and the full tables are in the repository.
-
-\subsection{Tests}
-
-Activation patching copies the internal activations from one input into another and watches how the output changes \citep{vig2020,meng2022}. We use it on pairs of sentences in which only the restart differs. Head ablation replaces the output of a set of attention heads by its mean, and we compare the effect with the same number of random heads \citep{michel2019,voita2019}. We also compare the weights of the models and their layers with linear CKA \citep{kornblith2019}, fit linear probes, and change the input words or the time features to see how the output moves. Each model was trained once, so the intervals cover sampling and not training.
-
-\subsection{The tagger follows its labelling rules}
-
-The tagger needs the words that come after a repeated or abandoned stretch. About ten attention heads, mostly in layers 7 to 11, mark the earlier words as abandoned. Removing them removes the tag and leaves fillers and partial words alone. The labels come from rules, and the tagger follows them. On generated sentences it agrees with the rule in 81\% of the cases for repetitions, 79\% for repairs and 87\% for false starts. Deleting the cue that a rule depends on removes the tag: a copy for a repetition, a filler and a partly matching restart for a repair, a cut-off word and a clause starter for a false start. In the late layers one head puts 95\% of its attention on the filler of a repair, and another puts 92\% on the partial word of a false start. Repetitions use early heads in layers 2 to 5 that find the earlier copy. Only 17 repair pairs could be tested at head level, so the repair results are the weakest.
-
-\subsection{Fine-tuning added the rules}
-
-The frozen-BERT tagger has the same labels and inputs but an encoder that is not trained, so it shows what fine-tuning added (Table~\ref{tab:frozenint}). It does not follow the rules. It tags a repeated function word (\w{the the}, 1.00) but rarely a repeated content word (\w{went went}, 0.08), and a filler between the two copies disturbs it, which the rule ignores. On natural text it finds 5\% of the repairs and 3\% of the false starts, against 36\% and 65\% for the fine-tuned tagger. The early copy heads of layer 2 are already in pretrained BERT, and they lead the lists of both taggers. But the ten heads chosen for repetition remove 0.84 of the frozen tagger's repetition recall and only 0.31 to 0.43 for the fine-tuned tagger. Fine-tuning kept these heads and spread the work over many more. In short, pretraining supplies the copy matching, and fine-tuning supplies the rules.
-
-\begin{table}[t]
+\begin{table}[h]
 \centering
 \small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{lrr}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrr}
 \toprule
- & Frozen & Fine-tuned \\
+Class & Recall & Top ten & Random ten \\
 \midrule
-Agreement with the rule, repetition & 0.46 & 0.81 \\
-Agreement with the rule, repair & 0.53 & 0.79 \\
-Agreement with the rule, false start & 0.51 & 0.87 \\
-Recall on natural repairs & 0.05 & 0.36 \\
-Recall on natural false starts & 0.03 & 0.65 \\
-Repetition recall lost when ten copy heads are removed & 0.84 & 0.31--0.43 \\
+Repetition & 0.81 & 0.35 [.26, .44] & 0.02 \\
+Repair & 0.36 & 0.34 [.21, .47] & 0.02 \\
+False start & 0.65 & 0.45 [.35, .55] & 0.05 \\
+Hesitation filler & 1.00 & 0.00 & 0.00 \\
+Partial word & 1.00 & 0.00 & 0.00 \\
+Discourse marker & 0.75 & 0.00 & 0.00 \\
 \bottomrule
 \end{tabular}
-\caption{The frozen-BERT tagger against the fine-tuned tagger, on generated sentences and on spot-check text.}
-\label{tab:frozenint}
+\caption{Drop in recall on natural utterances when ten heads found on templates are mean-ablated (95\% intervals).}
+\label{tab:natural}
 \end{table}
 
-\subsection{The restorer reads the utterance boundary and the next word}
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{5cm}rr}
+\toprule
+How the places were picked & Removal & Exact \\
+\midrule
+All sides, own favourite filling of first half & 36.1 & 5.0 \\
+Heaviest tenth of sides, same & 45.6 & 6.9 \\
+Training counts above 50\% for the next word & 54.4 & 9.9 \\
+Text classifier above 50\% & 67.0 & 9.2 \\
+With time between words, above 50\% & 74.7 & 19.4 \\
+\bottomrule
+\end{tabular}
+\caption{Share of likely places where something was removed, and where it was exactly the expected words (\%).}
+\label{tab:likely}
+\end{table}
 
-On all test windows the interpretation code reproduces the reported scores (gap F1 49.14, typed word F1 16.39). Utterance starts are 7\% of the gaps but hold 44\% of the removals, and backchannels are almost all there (1,251 of 1,266). The area under the ROC curve (AUC) of the restorer for backchannels is 0.986, and a rule that looks only at the utterance start gets 0.977. Taking out the separator between utterances lowers the gap F1 from 49.1 to 38.7. Inside utterances the restorer beats a lookup on the next word (AUC 0.882 against 0.807), mostly through the nearest words. What it inserts is weak. For repairs and false starts it never chooses the right class (0 of 219 and 0 of 91 gaps), and it copies a following word only if that word is a real word: a nonce word after a repetition gap removes the copy. A few mid-layer heads matter for the few correct insertions, and they are not the tagger's heads.
-
-\subsection{The restorer with timing detects time gaps}
-
-The restorer with the time between words is the best one (gap F1 73.74). Replacing its time inputs, by their mean or by the values of other gaps, lowers its AUC for finding the places from 0.98 to between 0.67 and 0.74, below the 0.86 of the text-only classifier, while replacing both BERT vectors changes it by 0.01 (Table~\ref{tab:pauseint}). The time between the words alone has an AUC of 0.97 to 0.98.
-
-\begin{table}[t]
+\begin{table}[h]
 \centering
 \small
 \setlength{\tabcolsep}{3pt}
@@ -509,68 +549,96 @@ The restorer with the time between words is the best one (gap F1 73.74). Replaci
 \toprule
 Inputs replaced & Text & Dur. & Time \\
 \midrule
-None & 0.86 & 0.89 & 0.98 \\
-Both BERT vectors & 0.70 / 0.59 & 0.83 / 0.70 & 0.97 / 0.97 \\
-Time between words & & & 0.74 / 0.67 \\
-All timing inputs & & 0.86 / 0.83 & 0.70 / 0.63 \\
+None & .86 & .89 & .98 \\
+Both BERT vectors & .70 / .59 & .83 / .70 & .97 / .97 \\
+Time between words & -- & -- & .74 / .67 \\
+All timing inputs & -- & .86 / .83 & .70 / .63 \\
 \bottomrule
 \end{tabular}
-\caption{AUC for finding the places where something was removed, when a group of inputs is replaced by its mean or by the values of another gap (shown as mean / other gap). Dur. is the classifier with durations and Time the one with durations and the time between words.}
+\caption{AUC for finding removals in the three frozen-vector restorers when inputs are replaced by their mean / by another gap's values.}
 \label{tab:pauseint}
 \end{table}
 
-The reason is the trace. Of the gaps with a removal, 98\% have time between the two kept words (10,456 of 10,631), because the deleted word keeps its time. But time also stays where nothing was removed. In the test set 9,552 gaps hold only silence and 587 only a noise marker, against 10,456 with a removed word, and 91\% of the false insertions of the model fall in silence gaps. When we give a gap the time inputs of another gap, the effect is clear. With no time between the words the model inserts nothing, whatever the words are. With the time of a removed word, 81\% of the gaps that had no time gap get an insertion. A rule that inserts wherever the time exceeds 20 milliseconds gets a gap F1 of 66.7, and the tuned thresholds of Table~\ref{tab:timing} get 71.5, against 73.7 for the model. Of the 7 points above the 20 millisecond rule, about 4 come from how long the time is and about 3 from the words.
+\section{Held-out head ablation}
+\label{app:heads}
 
-The words still matter. At the same length of time the model separates removals from silences mainly through the next word. Silences come in front of conjunctions and discourse starters (\w{so}, \w{well}, \w{but}, \w{and}), and removed words in front of pronouns and function words (\w{it}, \w{i}, \w{a}, \w{of}). Replacing the next word by a function word raises the share of insertions at silences before a conjunction from 0.24 to 0.65 for this model, and from 0.07 to 0.33 for the fine-tuned text-only restorer. The word prior is real in all the restorers. The fine-tuned restorer never sees time, yet it inserts 3.5 times more often at silences inside utterances than where there is no time gap (0.16 against 0.04), because silences fall at the places where fillers are likely anyway.
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lrrrr}
+\toprule
+Heads ablated (ten) & Rep. & Repair & FS$_{\text{partial}}$ & FS$_{\text{restart}}$ \\
+\midrule
+chosen for repetition & .41 & .50 & .39 & .42 \\
+chosen for repair & .16 & .90 & .92 & .91 \\
+chosen for FS, partial word & .00 & .70 & .92 & .91 \\
+template top ten & .43 & .85 & .64 & .67 \\
+random & .02 & .04 & .07 & .07 \\
+\bottomrule
+\end{tabular}
+\caption{Drop in recall on held-out single-cue pairs of the tagger. Heads are chosen on one half of the pairs; the repair column rests on about eight test pairs.}
+\end{table}
 
-\subsection{Two encoders, two solutions}
+\section{Restorer heads by insertion type}
 
-Both fine-tuned encoders stay close to pretrained BERT (relative weight change 2.7\% for the tagger and 3.2\% for the restorer), but they move in nearly orthogonal directions (cosine 0.07 to 0.10 per layer), and their last layers differ (CKA 0.24). Their important heads are different heads, and ablating the other model's top ten does about what random heads do, with one exception: the restorer's heads dent the tagger's repair recall. The tagger's false-start computation uses four heads in layer 11 (L11H2, L11H3, L11H4, L11H8) that read the partial word, and they are not needed by the restorer.
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lrrrr}
+\toprule
+Gold type & Recall & Top 5 & Top 20 & Rand. 20 \\
+\midrule
+Hesitation & .29 & .12 & .16 & .03 \\
+Discourse marker & .11 & .03 & .08 & .01 \\
+Backchannel & .15 & .04 & .15 & .02 \\
+Repetition & .20 & .07 & .13 & .01 \\
+\bottomrule
+\end{tabular}
+\caption{Recall of the gold class and its drop when heads selected on even windows are mean-ablated on odd windows. Repair and false start are never produced, so they cannot be tested.}
+\end{table}
 
-\section{Discussion}
+\section{Layer swaps between the encoders}
+\label{app:swaps}
 
-\subsection{Why the text is not enough}
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{lr}
+\toprule
+Change to the tagger & FS recall drop \\
+\midrule
+Restorer's layers 10--11, complete & .45 \\
+Restorer's attention heads, layers 10--11 & .19 \\
+Restorer's L11H2, H3, H4, H8 & .07 \\
+Four random heads of layers 10--11 & .03 \\
+Mean-ablate all heads of layer 10 & .08 \\
+Mean-ablate all heads of layer 11 & .40 \\
+Pretrained BERT's heads, layer 11 & .11 \\
+\bottomrule
+\end{tabular}
+\caption{False-start recall lost (from 0.65) under changes to the top layers. Layer 11 carries the function, but much of it can be supplied by the heads of another encoder; the large loss with complete restorer layers arises from their attention and other parts acting together.}
+\end{table}
 
-Disfluencies show how a message was produced, for instance when the speaker stopped to plan or changed course. This depends on the speaker, the listener, the task and the moment, and little of that is in the surrounding words.
+\section{Insertion rates of all restorers by kind of gap}
 
-Disfluencies are far from random. They follow patterns, and our models learn some of them. Turns often open with a filler, some speakers prefer \w{um}, and some repeat more than others. These patterns set how likely a disfluency is. Whether one happened at this point, and in what form, stays open. Even the same speaker, at the same kind of place, rarely does it the same way again.
-
-\subsection{Recognition and prediction}
-
-Speech recognition offers a useful comparison. A recogniser writes down the words that were spoken. If we deleted words from a transcript and asked a language model to guess them back, we would expect many errors, even where some guesses are far more likely than others. Disfluencies make this problem harder still. They are mostly optional, and the speaker could have left them out or said them another way. A text model that restores them is guessing from habit.
-
-The inside view fits this too. The best restorer is mostly a detector of the time gaps that deleted words leave behind, and the text-only restorers rely on the utterance start and on which word comes next. Our results fit this view. The model does well when the words are in front of it and poorly when it has to supply them. It improves when it is given some trace of what happened in time, and most when that trace comes close to the missing word itself. We expect that reliable restoration needs the sound.
-
-\subsection{What text models can still do}
-
-Detection from text works well when the words are present, so a verbatim transcript can be tagged automatically with good accuracy for most classes. A text model's estimate of where disfluencies are likely is also useful in itself, for instance when adding natural disfluencies to written text \citep{yang2020,passali2022}. That is a generation task, where any natural choice will do.
-
-\subsection{Next steps}
-
-The natural next step is to align phones recognised from audio with the transcript, so that unmatched phones point to missing material. A fair test needs alignments made without knowing the full transcript.
-
-\section{Limitations}
-
-\subsection{Labels}
-
-Several classes are derived by rules, and some rules read pauses and durations. The timing inputs may therefore partly recover the rules, and part of the tagging score measures how well the rules were learned. We have not checked the labels against human annotation.
-
-\subsection{Timing}
-
-All word times come from an alignment of the full transcript, so the results with the time between words are optimistic. Utterance boundaries follow the segmentation of the corpus, which also used the audio, and utterances made only of deleted words leave no boundary behind.
-
-\subsection{Interpretation}
-
-The tests on heads rest on small sets: 17 repair pairs, spot-check text that may overlap the training data, and one trained model of each kind. Ablation and patching show what the models use in these inputs and not that no other route exists. The probes show what is linearly available, not what is used. The substituted words in the word-class test can make the text ungrammatical, and the replaced word keeps its original duration inputs. The notebooks and scripts that make the numbers are in the repository.
-
-\subsection{Scope and design}
-
-We study one corpus of English telephone speech from the early 1990s. Claims about other settings rest on earlier work. The release has no speaker identities, so a side stands for one speaker in one call. The restorers predict at most three words per gap, while 9\% of the test gaps with a removal hold more. Apart from the hidden-word task, each model was trained once on one split, and we ran no significance tests.
-
-\section{Conclusion}
-
-A fine-tuned BERT model finds written disfluencies well and restores removed ones poorly. Speakers have steady habits, and a model can estimate the chance of a removal, but the removed words are rarely the expected ones. The durations of neighbouring words help a little, and the time left behind by a deleted word helps much more. Inside the models, the tagger follows the rules that made its labels, which fine-tuning added, and the best restorer mostly reads the gaps that deleted words leave in time. We conclude that restoring disfluencies is mainly a matter of recognising them, and that the evidence for this has to come from the speech.
-
-\bibliography{references}
+\begin{table}[h]
+\centering
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+Gaps inside utterances & Text & Dur. & Time & Fine-t. \\
+\midrule
+No time between words (93,181) & .121 & .081 & .000 & .044 \\
+Silence only (6,544) & .335 & .376 & .502 & .156 \\
+Noise only (290) & .341 & .400 & .710 & .169 \\
+Removed words (5,822) & .469 & .514 & .863 & .293 \\
+\bottomrule
+\end{tabular}
+\caption{Share of gaps where each restorer inserts something, by what the original token stream holds there.}
+\end{table}
 
 \end{document}
