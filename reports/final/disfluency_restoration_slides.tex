@@ -2,6 +2,7 @@
 
 \usepackage[T1]{fontenc}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{xcolor}
 \usepackage{pgfplots}
 \pgfplotsset{compat=1.16}
@@ -51,15 +52,24 @@
 \end{frame}
 
 \begin{frame}[t]{A turn from Switchboard}
-  \begin{quote}
-    \w{i'm surprised they don't do it \rem{you know in uh} in my organization}
-  \end{quote}
-  \vspace{0.6em}
-  \begin{itemize}
-    \item A clean transcript keeps only the words outside the brackets.
-    \item It is easier to read.
-    \item It has lost the planning, the false start and the restart.
-  \end{itemize}
+  \small
+  \begin{tabular}{@{}ll}
+    \textbf{Spoken} & \w{i'm surprised they don't do it \rem{you know in uh} in my organization} \\[5pt]
+    \textbf{Clean} & \w{i'm surprised they don't do it in my organization}
+  \end{tabular}
+
+  \vspace{1.1em}
+  \begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{7.4cm}}
+    \toprule
+    Removed & Class & Role in the turn \\
+    \midrule
+    \rem{you know} & discourse-marker filler & a set phrase that adds nothing to the content of the sentence \\[3pt]
+    \rem{in} & repetition (reparandum) & the first attempt at the phrase, broken off and then repeated \\[3pt]
+    \rem{uh} & hesitation filler & fills the break between the two attempts and signals a delay \\
+    \bottomrule
+  \end{tabular}
+
+  \finding{From the clean line alone, can a model recover \textbf{where} words were removed, \textbf{which} words they were and of \textbf{what class}? The word times keep one clue: 1.75\,s pass between \w{it} and the \w{in} that remains.}
 \end{frame}
 
 \begin{frame}[t]{Two questions, studied together}
